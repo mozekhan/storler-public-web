@@ -74,10 +74,10 @@ import {
 } from "lucide-react";
 
 const links = [
-  { href: "#features", label: "Features" },
-  { href: "#how-it-works", label: "How it works" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#faq", label: "FAQ" },
+  { href: "/#features", label: "Features" },
+  { href: "/#how-it-works", label: "How it works" },
+  { href: "/#pricing", label: "Pricing" },
+  { href: "/#faq", label: "FAQ" },
 ];
 
 export function PublicNav() {
@@ -120,7 +120,7 @@ export function PublicNav() {
           ))}
 
           <a
-            href="#download"
+            href="/#download"
             className="flex items-center gap-2 text-sm font-semibold text-gray-600 transition-colors hover:text-[#5145CD]"
           >
             <Download size={16} />
@@ -176,7 +176,7 @@ export function PublicNav() {
             ))}
 
             <a
-              href="#download"
+              href="/#download"
               onClick={() => setOpen(false)}
               className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-gray-700 hover:bg-indigo-50 hover:text-[#5145CD]"
             >

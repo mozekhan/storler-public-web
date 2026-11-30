@@ -135,7 +135,8 @@ export default function LoginPage() {
         );
       }
 
-      router.push("/app");
+      const enterpriseUrl = process.env.NEXT_PUBLIC_ENTERPRISE_URL || "http://localhost:3001";
+      window.location.href = enterpriseUrl;
     } catch (err: any) {
       setError(
         err.response?.data?.message ||

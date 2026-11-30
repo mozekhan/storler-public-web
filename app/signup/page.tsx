@@ -504,6 +504,9 @@ export default function SignupPage() {
       );
 
       const biz = bizRes.data.data;
+      if (biz?._id) {
+        localStorage.setItem("activeBusinessId", biz._id);
+      }
 
       // STEP 3: CREATE FIRST STORE
       await api.post(
@@ -654,13 +657,13 @@ export default function SignupPage() {
             </a>
           </div>
 
-          <Link
-            href="/app"
+          <a
+            href={process.env.NEXT_PUBLIC_ENTERPRISE_URL || "http://localhost:3001"}
             className="mt-7 flex w-full items-center justify-center gap-3 rounded-xl bg-[#5145CD] px-6 py-4 font-bold text-white shadow-lg shadow-indigo-200 transition hover:bg-[#4035B5]"
           >
             Go to your dashboard
             <ArrowRight size={19} />
-          </Link>
+          </a>
 
           <p className="mt-5 text-xs text-gray-400">
             Account registered with {account.email}

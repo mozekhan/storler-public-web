@@ -106,16 +106,8 @@ export default function PrivacyPage() {
             How Storler collects, uses, and protects information.
           </p>
           <p className="mt-6 text-sm text-white/50">
-            Effective date: [Insert effective date]
+            Last updated: November 2026
           </p>
-        </div>
-
-        <div className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-7 text-amber-900">
-          <strong>Publication note:</strong> This is a draft policy. Before
-          publishing, confirm your actual data practices, service providers,
-          retention periods, international data transfers, and privacy contact
-          details. Obtain legal review for compliance with applicable Nigerian
-          data protection requirements.
         </div>
 
         <article className="mt-8 rounded-3xl border border-gray-100 bg-white p-7 shadow-sm md:p-12">
