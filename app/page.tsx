@@ -1,267 +1,10 @@
-// import Link from 'next/link';
-// import {
-//   BarChart3, Boxes, Shield, Zap, Users, Package, Receipt,
-//   Globe, Check, ArrowRight,
-// } from 'lucide-react';
-
-// export default function HomePage() {
-//   return (
-//     <>
-//       {/* HERO */}
-//       <section className="relative overflow-hidden bg-gradient-to-br from-primary-50 via-white to-white">
-//         <div className="container-wide py-20 md:py-32">
-//           <div className="max-w-3xl">
-//             <div className="inline-flex items-center gap-2 bg-primary/10 text-primary rounded-full px-4 py-1.5 text-sm font-medium mb-6">
-//               <Zap size={14} />
-//               Built for growing businesses
-//             </div>
-//             <h1 className="text-5xl md:text-6xl font-bold tracking-tight text-gray-900 mb-6">
-//               Run your whole business <span className="text-primary">from one place</span>
-//             </h1>
-//             <p className="text-xl text-gray-600 mb-8 max-w-2xl">
-//               Sales, inventory, staff, customers, and analytics — all in one app.
-//               Start free, scale to multiple stores as you grow.
-//             </p>
-//             <div className="flex flex-col sm:flex-row gap-4">
-//               <Link href="/signup" className="btn-primary text-lg px-8 py-4">
-//                 Start free <ArrowRight size={20} />
-//               </Link>
-//               <a href="#how-it-works" className="btn-outline text-lg px-8 py-4">
-//                 See how it works
-//               </a>
-//             </div>
-//             <p className="text-sm text-gray-500 mt-6">No credit card required · Free plan available forever</p>
-//           </div>
-//         </div>
-//       </section>
-
-//       {/* FEATURES */}
-//       <section id="features" className="section">
-//         <div className="container-wide">
-//           <h2 className="section-heading">Everything you need to run your business</h2>
-//           <p className="section-subheading">
-//             Stop juggling spreadsheets and disconnected tools. Store Management brings
-//             your entire operation into one clean, fast app.
-//           </p>
-
-//           <div className="grid md:grid-cols-3 gap-8">
-//             <Feature icon={BarChart3} title="Real-time analytics" description="See sales, revenue, and inventory in real-time. Know what's selling before the day ends." />
-//             <Feature icon={Package} title="Smart inventory" description="Low-stock alerts, automatic reorder points, and full stock history for every product." />
-//             <Feature icon={Receipt} title="Instant receipts" description="Print, share, or email professional receipts — with a scannable QR code on every sale." />
-//             <Feature icon={Users} title="Team & roles" description="Add staff, assign roles, and control what each person can see and do." />
-//             <Feature icon={Boxes} title="Multi-store ready" description="Manage one shop or a hundred branches from a single dashboard." />
-//             <Feature icon={Shield} title="Enterprise security" description="Bank-grade encryption, audit logs, and optional 2FA for complete peace of mind." />
-//           </div>
-//         </div>
-//       </section>
-
-//       {/* HOW IT WORKS */}
-//       <section id="how-it-works" className="section bg-gray-50">
-//         <div className="container-narrow">
-//           <h2 className="section-heading">Get started in 3 steps</h2>
-//           <p className="section-subheading">
-//             You'll be up and running in under 5 minutes.
-//           </p>
-
-//           <div className="space-y-12">
-//             <Step number={1} title="Create your account" description="Sign up with your email in seconds. No credit card needed to start." />
-//             <Step number={2} title="Add your business" description="Enter your business name, pick your category, and add your first store." />
-//             <Step number={3} title="Start selling" description="Add products, invite staff, and start recording sales right away." />
-//           </div>
-//         </div>
-//       </section>
-
-//       {/* PRICING */}
-//       <section id="pricing" className="section">
-//         <div className="container-wide">
-//           <h2 className="section-heading">Simple, honest pricing</h2>
-//           <p className="section-subheading">
-//             Start free. Upgrade when you grow. Cancel anytime.
-//           </p>
-
-//           <div className="grid md:grid-cols-4 gap-6">
-//             <PricingCard
-//               name="Free"
-//               price="₦0"
-//               period="forever"
-//               description="For individual shop owners just getting started."
-//               features={[
-//                 '1 business, 1 store',
-//                 'Up to 30 products',
-//                 'Unlimited sales',
-//                 'Basic reports',
-//                 'Digital receipts',
-//               ]}
-//               cta="Start free"
-//             />
-//             <PricingCard
-//               name="Basic"
-//               price="₦3,500"
-//               period="per month"
-//               description="For growing shops that need more room."
-//               features={[
-//                 'Up to 500 products',
-//                 '3 staff members',
-//                 'Full inventory management',
-//                 'Customer & supplier tracking',
-//                 'CSV exports',
-//               ]}
-//               cta="Start free trial"
-//             />
-//             <PricingCard
-//               name="Professional"
-//               price="₦8,500"
-//               period="per month"
-//               description="For multi-branch businesses that need it all."
-//               highlighted
-//               features={[
-//                 'Up to 3 stores',
-//                 'Unlimited products',
-//                 '10 staff members',
-//                 'Full warehouse management',
-//                 'Advanced analytics',
-//                 'Priority support',
-//               ]}
-//               cta="Start free trial"
-//             />
-//             <PricingCard
-//               name="Enterprise"
-//               price="₦20,000"
-//               period="per month"
-//               description="For chains, distributors, and franchises."
-//               features={[
-//                 'Unlimited stores',
-//                 'Unlimited products',
-//                 'Unlimited staff',
-//                 'Enterprise web dashboard',
-//                 'API access',
-//                 'Dedicated account manager',
-//               ]}
-//               cta="Contact sales"
-//             />
-//           </div>
-//         </div>
-//       </section>
-
-//       {/* FAQ */}
-//       <section id="faq" className="section bg-gray-50">
-//         <div className="container-narrow">
-//           <h2 className="section-heading">Common questions</h2>
-//           <div className="space-y-4 mt-12">
-//             <Faq question="Is there really a free plan?" answer="Yes — the Free plan is genuinely free forever. No credit card, no trial period, no surprises. You only upgrade if you outgrow it." />
-//             <Faq question="Can I try it before paying?" answer="Absolutely. Every paid plan comes with a 14-day free trial. If you don't love it, downgrade back to Free anytime." />
-//             <Faq question="Do you support multiple currencies?" answer="Yes. We support NGN, USD, GBP, EUR, KES, and GHS. You can set a currency per business." />
-//             <Faq question="What happens if I downgrade?" answer="Your data is never deleted. If you're over the Free plan limit, you'll see the oldest records archived (recoverable anytime) until you fit the limit." />
-//             <Faq question="Is my data secure?" answer="We use bank-grade AES-256 encryption, secure httpOnly cookies, and full audit logs. Optional 2FA is available on all accounts." />
-//             <Faq question="Can I export my data?" answer="Yes. Paid plans include CSV and Excel exports of sales, inventory, and financial data. You own your data, always." />
-//           </div>
-//         </div>
-//       </section>
-
-//       {/* CTA */}
-//       <section className="section bg-primary">
-//         <div className="container-narrow text-center">
-//           <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-//             Ready to grow your business?
-//           </h2>
-//           <p className="text-xl text-primary-100 mb-10">
-//             Join thousands of businesses already using Store Management.
-//           </p>
-//           <Link href="/signup" className="inline-flex items-center gap-2 bg-white text-primary rounded-lg px-8 py-4 text-lg font-semibold hover:bg-gray-50">
-//             Start free today <ArrowRight size={20} />
-//           </Link>
-//         </div>
-//       </section>
-//     </>
-//   );
-// }
-
-// function Feature({ icon: Icon, title, description }: any) {
-//   return (
-//     <div className="card p-8">
-//       <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-5">
-//         <Icon size={24} className="text-primary" />
-//       </div>
-//       <h3 className="text-lg font-semibold text-gray-900 mb-2">{title}</h3>
-//       <p className="text-gray-600 leading-relaxed">{description}</p>
-//     </div>
-//   );
-// }
-
-// function Step({ number, title, description }: any) {
-//   return (
-//     <div className="flex gap-6 items-start">
-//       <div className="flex-shrink-0 w-14 h-14 rounded-full bg-primary text-white flex items-center justify-center text-2xl font-bold">
-//         {number}
-//       </div>
-//       <div className="pt-1">
-//         <h3 className="text-2xl font-semibold text-gray-900 mb-2">{title}</h3>
-//         <p className="text-lg text-gray-600">{description}</p>
-//       </div>
-//     </div>
-//   );
-// }
-
-// function PricingCard({ name, price, period, description, features, cta, highlighted = false }: any) {
-//   return (
-//     <div className={`card p-8 relative ${highlighted ? 'ring-2 ring-primary' : ''}`}>
-//       {highlighted && (
-//         <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-white text-xs font-semibold px-3 py-1 rounded-full">
-//           MOST POPULAR
-//         </div>
-//       )}
-//       <h3 className="text-xl font-bold text-gray-900 mb-2">{name}</h3>
-//       <div className="mb-4">
-//         <span className="text-4xl font-bold text-gray-900">{price}</span>
-//         <span className="text-gray-500 text-sm ml-1">/ {period}</span>
-//       </div>
-//       <p className="text-sm text-gray-600 mb-6 min-h-[40px]">{description}</p>
-//       <ul className="space-y-3 mb-6">
-//         {features.map((f: string) => (
-//           <li key={f} className="flex items-start gap-2 text-sm text-gray-700">
-//             <Check size={18} className="text-green-600 flex-shrink-0 mt-0.5" />
-//             {f}
-//           </li>
-//         ))}
-//       </ul>
-//       <Link
-//         href="/signup"
-//         className={highlighted ? 'btn-primary w-full' : 'btn-outline w-full'}
-//       >
-//         {cta}
-//       </Link>
-//     </div>
-//   );
-// }
-
-// function Faq({ question, answer }: any) {
-//   return (
-//     <details className="card p-6 group">
-//       <summary className="font-semibold text-gray-900 cursor-pointer list-none flex items-center justify-between">
-//         {question}
-//         <span className="text-primary group-open:rotate-45 transition-transform text-2xl leading-none">+</span>
-//       </summary>
-//       <p className="text-gray-600 mt-4 leading-relaxed">{answer}</p>
-//     </details>
-//   );
-// }
-
-
-
-
-
-
-
-
-
-
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
+import api from "@/lib/api";
+import { APP_DOWNLOADS } from "@/lib/app-downloads";
 import {
-  Menu,
-  X,
   ArrowRight,
   ArrowUpRight,
   BarChart3,
@@ -277,861 +20,1085 @@ import {
   Download,
   Store,
   TrendingUp,
-  Clock,
   ChevronDown,
   Play,
-  Headphones,
-  Layers,
   Wallet,
-  Truck,
+  Sparkles,
+  BookOpen,
+  FileText,
+  Brain,
+  Crown,
+  Camera,
+  ArrowRightCircle,
+  QrCode,
+  Printer,
+  CreditCard,
+  Building2,
+  Pill,
+  Cpu,
+  Shirt,
+  Hammer,
+  ShoppingCart,
 } from "lucide-react";
 
-// ==========================================
-// STORLER APP DOWNLOAD CONFIGURATION
-// Replace these links with your actual URLs.
-// ==========================================
-
-const APP_DOWNLOADS = {
-  googlePlay:
-    "https://play.google.com/store/apps/details?id=YOUR_PACKAGE_NAME",
-
-  appleStore:
-    "https://apps.apple.com/app/idYOUR_APP_ID",
-
-  apk: "/downloads/storler.apk",
-};
-
-// ==========================================
-// NAVIGATION
-// ==========================================
-
-const navigation = [
-  { label: "Features", href: "#features" },
-  { label: "How it works", href: "#how-it-works" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "FAQ", href: "#faq" },
+const FALLBACK_PLANS = [
+  {
+    code: "FREE",
+    name: "Free",
+    priceNGN: 0,
+    priceUSD: 0,
+    interval: "forever",
+    description: "For individual shop owners getting started.",
+    featuresList: [
+      "1 business, 1 store",
+      "Up to 30 products",
+      "Unlimited POS sales & QR receipts",
+      "58mm & 80mm Bluetooth thermal printing",
+      "Basic sales & stock reports",
+    ],
+    cta: "Start free",
+  },
+  {
+    code: "BASIC",
+    name: "Basic",
+    priceNGN: 3500,
+    priceUSD: 5,
+    interval: "per month",
+    description: "For growing shops needing team & credit control.",
+    featuresList: [
+      "Up to 500 products & 3 staff",
+      "Full inventory & expense tracking",
+      "Customer & supplier credit ledger",
+      "4-stage QR payment & release workflow",
+      "CSV exports & 14-day free trial",
+    ],
+    cta: "Start 14-day trial",
+  },
+  {
+    code: "PRO",
+    name: "Professional",
+    priceNGN: 8500,
+    priceUSD: 12,
+    interval: "per month",
+    highlighted: true,
+    description: "For multi-branch businesses scaling with AI & BI.",
+    featuresList: [
+      "Up to 3 stores & 3 warehouses",
+      "Unlimited products & 10 staff",
+      "AI Product Studio (50 enhancements/mo)",
+      "AI Business Intelligence & Advisor",
+      "Custom product fields & multi-branch analytics",
+    ],
+    cta: "Upgrade to Pro",
+  },
+  {
+    code: "ENTERPRISE",
+    name: "Enterprise",
+    priceNGN: 20000,
+    priceUSD: 30,
+    interval: "per month",
+    description: "For chains, distributors, wholesalers & franchises.",
+    featuresList: [
+      "Unlimited stores, warehouses & staff",
+      "AI Product Studio (500+ enhancements/mo)",
+      "Document Design Studio: 15+ PDF Catalogues & AI",
+      "Quotation Designer & 1-click Sale conversion",
+      "Enterprise Web Portal, API access & Tax Center",
+    ],
+    cta: "Start Enterprise",
+  },
 ];
 
-// ==========================================
-// MAIN PAGE
-// ==========================================
+const CORE_FEATURES = [
+  {
+    icon: ShoppingCart,
+    title: "Fast Point of Sale (POS)",
+    tag: "Core",
+    description:
+      "Record cash, card, bank transfer, mobile money, and credit sales in seconds on Android, iOS, or Web with automatic totals, tax, and change calculation.",
+  },
+  {
+    icon: QrCode,
+    title: "4-Stage QR Anti-Theft Workflow",
+    tag: "Security",
+    description:
+      "HMAC-signed QR codes connect Sales -> Finance -> Warehouse -> Final Invoice so no item leaves your store without verified payment and staff accountability.",
+  },
+  {
+    icon: Printer,
+    title: "58mm & 80mm Bluetooth Printing",
+    tag: "Hardware",
+    description:
+      "Connect Classic or BLE thermal printers directly from the mobile app to print aligned 58mm/80mm receipts with crisp, scannable ESC/POS QR codes.",
+  },
+  {
+    icon: Boxes,
+    title: "Multi-Store & Warehouse Inventory",
+    tag: "Operations",
+    description:
+      "Track real-time stock across every branch and warehouse with low-stock alerts, reorder levels, partial-release tracking, and inter-branch stock transfers.",
+  },
+  {
+    icon: Sparkles,
+    title: "Storler AI Product Studio",
+    tag: "Pro & Enterprise",
+    description:
+      "Snap raw counter photos on your phone and render crisp 1200x1200 studio visuals across 12 retail profiles while preserving 100% of real labels and packaging.",
+  },
+  {
+    icon: BookOpen,
+    title: "Product Catalogue Design Studio",
+    tag: "Enterprise",
+    description:
+      "Generate print-ready multi-page PDF catalogues from 15+ industry templates or AI-generated designs with your logo, brand colours, live pricing, and stock filters.",
+  },
+  {
+    icon: FileText,
+    title: "Quotation Designer & 1-Click Sale",
+    tag: "Enterprise",
+    description:
+      "Create branded business proposals with tax, discounts, and validity dates, share live approval links, and convert accepted quotes into POS sales in one click.",
+  },
+  {
+    icon: Brain,
+    title: "AI Business Intelligence & Accounting",
+    tag: "Pro & Enterprise",
+    description:
+      "Monitor true COGS profit margins, cash liquidity, expenses, dead stock, and receivables—paired with an AI Advisor grounded directly in your real records.",
+  },
+  {
+    icon: Wallet,
+    title: "Customer & Credit Ledger",
+    tag: "Finance",
+    description:
+      "Manage customer profiles, purchase history, credit balances, partial repayments, and supplier payables with clear aging and collection tracking.",
+  },
+  {
+    icon: Users,
+    title: "Role-Based Access Control (RBAC)",
+    tag: "Teams",
+    description:
+      "Assign dedicated roles—Super Admin, Store Manager, Sales Attendant, Finance/Cashier, and Warehouse Staff—with strict store isolation and audit trails.",
+  },
+  {
+    icon: Globe,
+    title: "Multi-Business & Multi-Currency",
+    tag: "Scale",
+    description:
+      "Run multiple businesses under one login with per-business currency settings (NGN, USD, GBP, EUR, KES, GHS), tax rules, and branded receipts.",
+  },
+  {
+    icon: Smartphone,
+    title: "Mobile App + Enterprise Web Portal",
+    tag: "Omnichannel",
+    description:
+      "Equip floor staff with the Android/iOS app for POS, QR scanning, and printing while executives run analytics, catalogues, and quotations from the web portal.",
+  },
+];
+
+const QR_PIPELINE_STEPS = [
+  {
+    step: "01",
+    role: "Sales Attendant",
+    title: "Create Sale & Print Sales QR",
+    detail:
+      "Staff adds items in POS, confirms quantities, and prints a 58mm/80mm receipt carrying a signed Sales QR code.",
+    color: "bg-indigo-50 text-[#5145CD]",
+  },
+  {
+    step: "02",
+    role: "Finance / Cashier",
+    title: "Scan Sales QR & Collect Payment",
+    detail:
+      "Cashier scans the Sales QR, records Cash, Card, Transfer, or Credit payment, and issues a signed Payment QR receipt.",
+    color: "bg-emerald-50 text-emerald-700",
+  },
+  {
+    step: "03",
+    role: "Warehouse Staff",
+    title: "Scan Payment QR & Release Stock",
+    detail:
+      "Warehouse scans the Payment QR to verify payment, releases full or partial items, and auto-deducts real-time inventory.",
+    color: "bg-amber-50 text-amber-700",
+  },
+  {
+    step: "04",
+    role: "Customer & Audit",
+    title: "Final Verified Invoice & BI Sync",
+    detail:
+      "Final invoice is issued, revenue and COGS update live in Business Intelligence, and every handoff is logged permanently.",
+    color: "bg-blue-50 text-blue-700",
+  },
+];
+
+const INDUSTRIES = [
+  {
+    icon: ShoppingCart,
+    name: "Supermarkets & Retail",
+    detail: "Fast POS checkout, barcode/SKU lookup, thermal receipts, and promo catalogues.",
+  },
+  {
+    icon: Building2,
+    name: "Wholesalers & Distributors",
+    detail: "Bulk price lists, B2B quotations, warehouse release verification, and credit ledgers.",
+  },
+  {
+    icon: Pill,
+    name: "Pharmacies & Healthcare",
+    detail: "Clean-white product imagery, strict stock control, multi-branch inventory, and audit logs.",
+  },
+  {
+    icon: Cpu,
+    name: "Electronics & Phones",
+    detail: "High-value QR payment verification, spec-rich catalogues, and warranty invoices.",
+  },
+  {
+    icon: Shirt,
+    name: "Fashion & Lifestyle",
+    detail: "AI Product Studio lookbooks, variant tracking, and shareable WhatsApp PDF catalogues.",
+  },
+  {
+    icon: Hammer,
+    name: "Building Materials & Hardware",
+    detail: "Partial stock release tracking (collect balance later), proforma quotes, and multi-yard stock.",
+  },
+];
+
+const FAQS = [
+  {
+    question: "What is Storler and what businesses is it built for?",
+    answer:
+      "Storler is an all-in-one AI business management platform for retail shops, supermarkets, wholesalers, distributors, pharmacies, electronics stores, fashion boutiques, and multi-branch chains. It combines POS, 4-stage QR transaction verification, 58mm/80mm Bluetooth thermal printing, multi-store inventory, AI Product Studio, Enterprise PDF Catalogue & Quotation Design Studio, and AI Business Intelligence.",
+  },
+  {
+    question: "How does Storler's 4-stage QR verification prevent theft and stock shrinkage?",
+    answer:
+      "Every transaction flows through tamper-proof HMAC-signed QR codes: Sales creates an order (Sales QR) -> Finance scans to collect payment (Payment QR) -> Warehouse scans to verify payment before releasing stock (Release QR) -> Final Invoice is issued. Warehouse staff can also record partial releases while automatically tracking the remaining balance owed.",
+  },
+  {
+    question: "Does Storler work with Bluetooth thermal receipt printers?",
+    answer:
+      "Yes. The Storler mobile app connects directly to both Bluetooth Classic (SPP) and Bluetooth Low Energy (BLE) thermal printers, supporting aligned 58mm (32-char) and 80mm (48-char) receipt layouts with scannable native ESC/POS QR codes.",
+  },
+  {
+    question: "Is there really a free plan?",
+    answer:
+      "Yes. Storler's Free plan is free forever with no credit card required—ideal for single-store owners getting started with POS, QR receipts, and basic reports. Paid plans also include a 14-day free trial.",
+  },
+  {
+    question: "What is Storler AI Product Studio?",
+    answer:
+      "Included on Professional and Enterprise plans, AI Product Studio converts raw phone counter photos into crisp 1200x1200 studio product images across 12 retail profiles—removing clutter and balancing lighting while strictly preserving real packaging, logos, and label text.",
+  },
+  {
+    question: "How does the Document Design Studio (Catalogues & Quotations) work?",
+    answer:
+      "Available on Enterprise plans across mobile and web, the Document Design Studio offers 15+ professionally designed Product Catalogue templates and Quotation templates, brand colour & logo customization, AI template generation/editing, live preview, print-ready PDF export, and 1-click conversion of accepted quotations into live POS sales.",
+  },
+  {
+    question: "Can I manage multiple stores, warehouses, and currencies?",
+    answer:
+      "Yes. You can manage multiple branches and warehouses from one dashboard, transfer stock between locations, switch between multiple businesses, and configure NGN, USD, GBP, EUR, KES, or GHS per business.",
+  },
+  {
+    question: "Does Storler AI Business Intelligence use my real business records?",
+    answer:
+      "Yes. Storler BI computes revenue, true COGS profit, cash liquidity, dead stock, receivables, and branch performance directly from your recorded sales, expenses, purchases, and stock movements—never fabricated estimates.",
+  },
+];
 
 export default function HomePage() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [studioTab, setStudioTab] = useState<"after" | "before">("after");
+  const [studioStyle, setStudioStyle] = useState("AUTO STUDIO");
+  const [catalogueTpl, setCatalogueTpl] = useState("CLASSIC BUSINESS");
+  const [livePlans, setLivePlans] = useState<any[]>(FALLBACK_PLANS);
+
+  useEffect(() => {
+    api
+      .get("/public/plans")
+      .then((res) => {
+        const rows = res.data?.data;
+        if (Array.isArray(rows) && rows.length > 0) {
+          const mapped = rows.map((p: any) => {
+            const fb = FALLBACK_PLANS.find((f) => f.code === p.code);
+            const feats = p.features || {};
+            const lims = p.limits || {};
+            const list: string[] = [];
+            list.push(
+              lims.stores === -1
+                ? "Unlimited stores & warehouses"
+                : `Up to ${lims.stores ?? 1} store${lims.stores === 1 ? "" : "s"}`
+            );
+            list.push(
+              lims.products === -1
+                ? "Unlimited products"
+                : `Up to ${lims.products ?? 30} products`
+            );
+            if (feats.aiProductStudio) {
+              const q = lims.aiEnhancementsPerMonth;
+              list.push(
+                q === -1
+                  ? "Unlimited AI Product Studio"
+                  : `AI Product Studio (${q || 50}/mo)`
+              );
+            }
+            if (feats.productCatalogue)
+              list.push("Document Design Studio (15+ PDF Catalogues & AI)");
+            if (feats.quotationManagement)
+              list.push("Quotation Designer & 1-Click Sale Conversion");
+            if (feats.advancedReports)
+              list.push("AI Business Intelligence & Financial Suite");
+            if (feats.apiAccess) list.push("Enterprise Web Portal & API access");
+            return {
+              code: p.code,
+              name: p.name || fb?.name || p.code,
+              priceNGN: p.priceNGN ?? fb?.priceNGN ?? 0,
+              priceUSD: p.priceUSD ?? fb?.priceUSD ?? 0,
+              interval:
+                p.code === "FREE"
+                  ? "forever"
+                  : (p.interval || "MONTHLY")
+                      .toLowerCase()
+                      .replace("monthly", "per month")
+                      .replace("yearly", "per year"),
+              description: p.description || fb?.description || "",
+              highlighted: p.code === "PRO",
+              featuresList: list.length >= 3 ? list : fb?.featuresList || [],
+              cta: fb?.cta || "Get started",
+            };
+          });
+          setLivePlans(mapped);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   return (
     <main className="min-h-screen bg-white text-[#172033]">
-
-      {/* HERO SECTION */}
+      {/* ============================================================
+          HERO SECTION — Compact, High-Conversion, SEO-Rich
+         ============================================================ */}
       <section className="relative overflow-hidden bg-[#F7F7FF]">
-        <div className="pointer-events-none absolute -right-40 -top-40 h-[550px] w-[550px] rounded-full bg-indigo-200/40 blur-[100px]" />
-        <div className="pointer-events-none absolute -bottom-40 -left-40 h-[450px] w-[450px] rounded-full bg-purple-200/30 blur-[100px]" />
+        <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-indigo-200/40 blur-[90px]" />
+        <div className="pointer-events-none absolute -bottom-32 -left-32 h-80 w-80 rounded-full bg-purple-200/30 blur-[90px]" />
 
-        {/* <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 py-20 lg:grid-cols-2 lg:px-8 lg:py-28"> */}
-        {/* <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pt-6 pb-20 lg:grid-cols-2 lg:px-8 lg:pt-8 lg:pb-28"> */}
-        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pt-0 pb-20 lg:grid-cols-2 lg:px-8 lg:pt-4 lg:pb-28">
-
-          {/* HERO TEXT */}
+        <div className="container-wide relative grid items-center gap-8 py-10 lg:grid-cols-2 lg:gap-10 lg:py-14">
+          {/* HERO COPY */}
           <div className="relative z-10">
-            {/* <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-white px-4 py-2 text-sm font-semibold text-[#5145CD] shadow-sm">
-              <Zap size={15} />
-              Your business. One powerful platform.
-            </div> */}
+            <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-white px-3 py-1 text-[11px] font-bold text-[#5145CD] shadow-xs">
+              <Sparkles size={13} />
+              POS · 4-Stage QR Security · AI Studio · Catalogues · Quotations · BI
+            </div>
 
-            <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.12] tracking-tight text-[#172033] sm:text-4xl lg:text-[48px]">
-              Run your entire business.
-              <span className="block text-[#5145CD]">
-                Smarter with Storler.
-              </span>
+            <h1 className="max-w-xl text-3xl font-extrabold leading-[1.14] tracking-tight text-[#172033] sm:text-4xl lg:text-[40px]">
+              Run your entire retail &amp; wholesale business.{" "}
+              <span className="text-[#5145CD]">Smarter with AI.</span>
             </h1>
 
-            <p className="mt-7 max-w-xl text-lg leading-8 text-gray-600">
-              Manage sales, inventory, staff, customers and multiple
-              stores from one powerful application. Everything your
-              business needs, beautifully connected.
+            <p className="mt-3.5 max-w-lg text-sm leading-6 text-gray-600 sm:text-[15px]">
+              Storler unites fast Point of Sale, tamper-proof QR payment &amp;
+              warehouse release verification, 58mm/80mm Bluetooth thermal
+              printing, multi-branch inventory, AI Product Studio, branded PDF
+              catalogues &amp; quotations, and real-time AI Business Intelligence
+              in one connected mobile + web platform.
             </p>
 
-            <div className="mt-9 flex flex-col gap-4 sm:flex-row">
+            <div className="mt-5 flex flex-wrap items-center gap-3">
               <Link
                 href="/signup"
-                className="inline-flex items-center justify-center gap-3 rounded-xl bg-[#5145CD] px-8 py-4 text-base font-bold text-white shadow-xl shadow-indigo-200 transition hover:-translate-y-1 hover:bg-[#4035B5]"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#5145CD] px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-indigo-200 transition hover:bg-[#4035B5]"
               >
-                Start for free
-                <ArrowRight size={19} />
+                Start free forever
+                <ArrowRight size={16} />
               </Link>
 
               <a
-                href="#features"
-                className="inline-flex items-center justify-center gap-3 rounded-xl border border-gray-200 bg-white px-8 py-4 font-semibold text-gray-700 transition hover:border-[#5145CD] hover:text-[#5145CD]"
+                href="#how-it-works"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-gray-700 transition hover:border-[#5145CD] hover:text-[#5145CD]"
               >
-                Explore features
-                <ArrowUpRight size={18} />
+                See how it works
+                <ArrowUpRight size={15} />
               </a>
             </div>
 
-            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-gray-500">
-              <span className="flex items-center gap-2">
-                <Check size={17} className="text-green-600" />
-                Free plan available
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-gray-500">
+              <span className="flex items-center gap-1.5">
+                <Check size={14} className="text-emerald-600" />
+                Free plan forever
               </span>
-              <span className="flex items-center gap-2">
-                <Check size={17} className="text-green-600" />
-                Easy to use
+              <span className="flex items-center gap-1.5">
+                <Check size={14} className="text-emerald-600" />
+                No credit card required
               </span>
-              <span className="flex items-center gap-2">
-                <Check size={17} className="text-green-600" />
-                Built to scale
+              <span className="flex items-center gap-1.5">
+                <Check size={14} className="text-emerald-600" />
+                Android, iOS &amp; Enterprise Web
               </span>
             </div>
 
-            {/* QUICK APP DOWNLOAD */}
-            <div className="mt-10 border-t border-indigo-100 pt-7">
-              <p className="mb-4 text-xs font-bold uppercase tracking-widest text-gray-500">
-                Get Storler on your device
-              </p>
-
-              <div className="flex flex-wrap gap-3">
-                <a
-                  href={APP_DOWNLOADS.googlePlay}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#172033] px-4 py-3 text-white transition hover:bg-[#303D56]"
-                >
-                  <Play size={19} fill="white" />
-                  <span className="text-left">
-                    <span className="block text-[10px] text-gray-300">
-                      GET IT ON
-                    </span>
-                    <span className="block text-sm font-bold">
-                      Google Play
-                    </span>
-                  </span>
-                </a>
-
-                <a
-                  href={APP_DOWNLOADS.appleStore}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#172033] px-4 py-3 text-white transition hover:bg-[#303D56]"
-                >
-                  <Smartphone size={21} />
-                  <span className="text-left">
-                    <span className="block text-[10px] text-gray-300">
-                      DOWNLOAD ON THE
-                    </span>
-                    <span className="block text-sm font-bold">
-                      App Store
-                    </span>
-                  </span>
-                </a>
-
-                <a
-                  href={APP_DOWNLOADS.apk}
-                  download
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#5145CD] bg-white px-4 py-3 text-[#5145CD] transition hover:bg-indigo-50"
-                >
-                  <Download size={19} />
-                  <span className="text-left">
-                    <span className="block text-[10px]">
-                      DIRECT DOWNLOAD
-                    </span>
-                    <span className="block text-sm font-bold">
-                      Android APK
-                    </span>
-                  </span>
-                </a>
-              </div>
-            </div>
-          </div>
-
-         {/* HERO SLIDING PRODUCT IMAGES */}
-<div className="relative mx-auto w-full max-w-[620px]">
-  {/* Soft background glow */}
-  <div className="pointer-events-none absolute inset-10 rounded-full bg-[#5145CD]/20 blur-[90px]" />
-
-  {/* Image container - no border, no card, no visible frame */}
-  <div className="relative aspect-[5/4] w-full overflow-hidden bg-transparent">
-
-    <div className="hero-slide hero-slide-one">
-      <img
-        src="/images/storler-dashboard.png"
-        alt="Storler business dashboard"
-        className="h-full w-full object-contain"
-      />
-    </div>
-
-    <div className="hero-slide hero-slide-two">
-      <img
-        src="/images/storler-inventory.png"
-        alt="Storler inventory management"
-        className="h-full w-full object-contain"
-      />
-    </div>
-
-    <div className="hero-slide hero-slide-three">
-      <img
-        src="/images/storler-sales.png"
-        alt="Storler sales management"
-        className="h-full w-full object-contain"
-      />
-    </div>
-
-    {/* Soft fade around image edges */}
-    <div className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_center,transparent_55%,#F7F7FF_100%)]" />
-  </div>
-
-  {/* FLOATING FEATURE CARDS */}
-  <div className="absolute -left-8 top-14 z-20 hidden items-center gap-3 rounded-2xl border border-gray-100 bg-white p-4 shadow-xl sm:flex">
-    <div className="rounded-xl bg-green-100 p-3 text-green-700">
-      <TrendingUp size={23} />
-    </div>
-    <div>
-      <p className="text-xs text-gray-500">Business management</p>
-      <p className="font-bold text-[#172033]">All in one place</p>
-    </div>
-  </div>
-
-  <div className="absolute -bottom-8 -right-3 z-20 hidden items-center gap-3 rounded-2xl border border-gray-100 bg-white p-4 shadow-xl sm:flex">
-    <div className="rounded-xl bg-indigo-100 p-3 text-[#5145CD]">
-      <ShieldCheck size={23} />
-    </div>
-    <div>
-      <p className="text-xs text-gray-500">Your business data</p>
-      <p className="font-bold text-[#172033]">Securely managed</p>
-    </div>
-  </div>
-</div>
-        </div>
-      </section>
-
-      {/* FEATURES */}
-      <section id="features" className="scroll-mt-24 py-24">
-        <div className="mx-auto max-w-7xl px-5 lg:px-8">
-
-          <div className="mx-auto mb-16 max-w-2xl text-center">
-            <span className="text-sm font-bold uppercase tracking-widest text-[#5145CD]">
-              Powerful features
-            </span>
-
-            <h2 className="mt-4 text-4xl font-extrabold tracking-tight text-[#172033] sm:text-5xl">
-              Everything your business needs.
-            </h2>
-
-            <p className="mt-5 text-lg leading-8 text-gray-500">
-              From your first sale to managing multiple branches,
-              Storler gives you the tools to stay in control.
-            </p>
-          </div>
-
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-
-            <Feature
-              icon={BarChart3}
-              title="Real-time analytics"
-              description="Monitor sales, revenue and business performance. Make better decisions with meaningful reports."
-            />
-
-            <Feature
-              icon={Package}
-              title="Smart inventory"
-              description="Manage stock levels, track product movements and stay informed when products run low."
-            />
-
-            <Feature
-              icon={Receipt}
-              title="Professional receipts"
-              description="Generate, print and share professional digital receipts with QR codes for your transactions."
-            />
-
-            <Feature
-              icon={Users}
-              title="Staff management"
-              description="Add employees, assign roles and permissions, and manage your team with confidence."
-            />
-
-            <Feature
-              icon={Boxes}
-              title="Multi-store management"
-              description="Manage multiple branches, stores and warehouses from one connected platform."
-            />
-
-            <Feature
-              icon={ShieldCheck}
-              title="Business security"
-              description="Keep your business operations protected with access controls and secure account management."
-            />
-
-            <Feature
-              icon={Wallet}
-              title="Sales management"
-              description="Record transactions, manage sales and maintain accurate business records."
-            />
-
-            <Feature
-              icon={Globe}
-              title="Flexible business setup"
-              description="Configure your business and currency settings to suit your operations."
-            />
-
-            <Feature
-              icon={Truck}
-              title="Warehouse management"
-              description="Organize stock across your storage locations and manage inventory movement."
-            />
-
-          </div>
-        </div>
-      </section>
-
-      {/* PRODUCT SHOWCASE */}
-      <section className="overflow-hidden bg-[#F7F7FF] py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 lg:grid-cols-2 lg:px-8">
-
-          <div>
-            <span className="text-sm font-bold uppercase tracking-widest text-[#5145CD]">
-              One connected platform
-            </span>
-
-            <h2 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-[#172033] sm:text-5xl">
-              Spend less time managing.
-              <span className="block text-[#5145CD]">
-                Spend more time growing.
-              </span>
-            </h2>
-
-            <p className="mt-6 text-lg leading-8 text-gray-600">
-              Storler brings the essential parts of your business
-              together, giving you a clearer picture of what is
-              happening across your operations.
-            </p>
-
-            <div className="mt-9 space-y-6">
-              <ShowcaseItem
-                icon={Layers}
-                title="Everything connected"
-                description="Sales, products, stock and staff management work together."
-              />
-
-              <ShowcaseItem
-                icon={Clock}
-                title="Save valuable time"
-                description="Reduce repetitive administrative work and simplify daily operations."
-              />
-
-              <ShowcaseItem
-                icon={TrendingUp}
-                title="Make informed decisions"
-                description="Understand your business performance with organized reports."
-              />
-            </div>
-
-            <Link
-              href="/signup"
-              className="mt-10 inline-flex items-center gap-2 rounded-xl bg-[#5145CD] px-7 py-4 font-bold text-white transition hover:bg-[#4035B5]"
-            >
-              Start managing smarter
-              <ArrowRight size={18} />
-            </Link>
-          </div>
-
-          <div className="relative">
-            <div className="absolute inset-0 rounded-full bg-indigo-200/50 blur-3xl" />
-
-            <div className="relative rounded-3xl border border-white bg-white p-3 shadow-2xl">
-              <img
-                src="/images/storler-dashboard.png"
-                alt="Storler business management dashboard preview"
-                className="w-full rounded-2xl object-cover"
-              />
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      {/* HOW IT WORKS */}
-      <section id="how-it-works" className="scroll-mt-24 py-24">
-        <div className="mx-auto max-w-7xl px-5 lg:px-8">
-
-          <div className="mx-auto mb-16 max-w-2xl text-center">
-            <span className="text-sm font-bold uppercase tracking-widest text-[#5145CD]">
-              Simple onboarding
-            </span>
-
-            <h2 className="mt-4 text-4xl font-extrabold text-[#172033] sm:text-5xl">
-              Get started in three steps.
-            </h2>
-
-            <p className="mt-5 text-lg text-gray-500">
-              Setting up your business shouldn't be complicated.
-            </p>
-          </div>
-
-          <div className="grid gap-10 md:grid-cols-3">
-            <Step
-              number="01"
-              icon={Users}
-              title="Create your account"
-              description="Register your account and get started with Storler."
-            />
-
-            <Step
-              number="02"
-              icon={Store}
-              title="Set up your business"
-              description="Add your business information, products, stores and staff."
-            />
-
-            <Step
-              number="03"
-              icon={Zap}
-              title="Start managing"
-              description="Record sales, manage inventory and monitor your business."
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* DOWNLOAD APP SECTION */}
-      <section id="download" className="relative overflow-hidden bg-[#17152F] py-24">
-        <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-indigo-500/30 blur-[100px]" />
-        <div className="absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-purple-500/20 blur-[100px]" />
-
-        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 lg:grid-cols-2 lg:px-8">
-
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-indigo-200">
-              <Smartphone size={16} />
-              Storler mobile app
-            </span>
-
-            <h2 className="mt-7 text-4xl font-extrabold leading-tight text-white sm:text-5xl">
-              Your business.
-              <span className="block text-indigo-300">
-                In your pocket.
-              </span>
-            </h2>
-
-            <p className="mt-6 max-w-xl text-lg leading-8 text-gray-300">
-              Take control of your business wherever you go.
-              Download Storler and manage your daily operations
-              from your mobile device.
-            </p>
-
-            <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
-
+            {/* QUICK APP DOWNLOADS */}
+            <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-indigo-100 pt-4">
               <a
                 href={APP_DOWNLOADS.googlePlay}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 rounded-xl bg-white px-5 py-4 text-[#172033] transition hover:-translate-y-1 hover:bg-gray-100"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#172033] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#303D56]"
               >
-                <Play size={25} fill="currentColor" />
-                <span>
-                  <span className="block text-xs text-gray-500">
-                    GET IT ON
-                  </span>
-                  <span className="font-bold">Google Play</span>
-                </span>
+                <Play size={13} fill="white" />
+                Google Play
               </a>
 
               <a
                 href={APP_DOWNLOADS.appleStore}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 rounded-xl bg-white px-5 py-4 text-[#172033] transition hover:-translate-y-1 hover:bg-gray-100"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#172033] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#303D56]"
               >
-                <Smartphone size={25} />
-                <span>
-                  <span className="block text-xs text-gray-500">
-                    DOWNLOAD ON THE
-                  </span>
-                  <span className="font-bold">App Store</span>
-                </span>
+                <Smartphone size={13} />
+                App Store
               </a>
 
-            </div>
-
-            <div className="mt-6">
               <a
                 href={APP_DOWNLOADS.apk}
                 download
-                className="inline-flex items-center gap-2 font-semibold text-indigo-300 transition hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#5145CD]/40 bg-white px-3 py-2 text-xs font-semibold text-[#5145CD] transition hover:bg-indigo-50"
               >
-                <Download size={19} />
-                Download Android APK directly
-                <ArrowUpRight size={16} />
+                <Download size={13} />
+                Android APK
               </a>
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-md">
-            <div className="absolute inset-0 rounded-full bg-indigo-500/30 blur-3xl" />
+          {/* HERO SLIDESHOW PREVIEW */}
+          <div className="relative mx-auto w-full max-w-[520px]">
+            <div className="pointer-events-none absolute inset-8 rounded-full bg-[#5145CD]/15 blur-[70px]" />
+            <div className="relative aspect-[5/4] w-full overflow-hidden">
+              <div className="hero-slide hero-slide-one">
+                <img
+                  src="/images/storler-dashboard.png"
+                  alt="Storler multi-store business dashboard and real-time analytics"
+                  className="h-full w-full object-contain"
+                />
+              </div>
+              <div className="hero-slide hero-slide-two">
+                <img
+                  src="/images/storler-inventory.png"
+                  alt="Storler multi-branch inventory and stock alert management"
+                  className="h-full w-full object-contain"
+                />
+              </div>
+              <div className="hero-slide hero-slide-three">
+                <img
+                  src="/images/storler-sales.png"
+                  alt="Storler POS checkout, QR receipt verification, and thermal printing"
+                  className="h-full w-full object-contain"
+                />
+              </div>
+              <div className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_center,transparent_58%,#F7F7FF_100%)]" />
+            </div>
 
-            <div className="relative mx-auto max-w-[310px] rounded-[40px] border-[7px] border-[#3B3859] bg-white p-3 shadow-2xl">
-              <div className="overflow-hidden rounded-[29px] bg-[#F7F7FF]">
-                <div className="flex items-center justify-between bg-white px-5 py-5">
-                  <div className="flex items-center gap-2">
-                    <div className="rounded-lg bg-[#5145CD] p-2 text-white">
-                      <Store size={19} />
+            <div className="absolute -left-4 top-8 z-20 hidden items-center gap-2.5 rounded-xl border border-gray-100 bg-white px-3.5 py-2.5 shadow-lg sm:flex">
+              <div className="rounded-lg bg-emerald-100 p-2 text-emerald-700">
+                <QrCode size={16} />
+              </div>
+              <div>
+                <p className="text-[10px] font-medium text-gray-500">4-Stage QR Security</p>
+                <p className="text-xs font-bold text-[#172033]">Zero Unverified Exits</p>
+              </div>
+            </div>
+
+            <div className="absolute -bottom-3 right-0 z-20 hidden items-center gap-2.5 rounded-xl border border-gray-100 bg-white px-3.5 py-2.5 shadow-lg sm:flex">
+              <div className="rounded-lg bg-indigo-100 p-2 text-[#5145CD]">
+                <TrendingUp size={16} />
+              </div>
+              <div>
+                <p className="text-[10px] font-medium text-gray-500">AI Business Intelligence</p>
+                <p className="text-xs font-bold text-[#172033]">Live Profit &amp; Stock Sync</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+          ALL STORLER FEATURES (12 MODULES)
+         ============================================================ */}
+      <section id="features" className="scroll-mt-16 py-12 lg:py-16">
+        <div className="container-wide">
+          <div className="mx-auto mb-8 max-w-2xl text-center">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#5145CD]">
+              Complete Platform Capabilities
+            </span>
+            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#172033] sm:text-3xl">
+              Every tool your business needs — connected in one OS.
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-gray-500">
+              Replace disconnected POS apps, spreadsheets, photo editors, and PDF
+              builders with one unified platform engineered for modern commerce.
+            </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {CORE_FEATURES.map((f) => {
+              const Icon = f.icon;
+              return (
+                <article
+                  key={f.title}
+                  className="group rounded-xl border border-gray-100 bg-white p-5 transition duration-200 hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md hover:shadow-indigo-100/50"
+                >
+                  <div className="mb-3 flex items-center justify-between">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-[#5145CD] transition group-hover:bg-[#5145CD] group-hover:text-white">
+                      <Icon size={19} />
                     </div>
-                    <span className="font-extrabold text-[#172033]">
-                      storler.
+                    <span className="rounded-full bg-gray-100 px-2.5 py-0.5 text-[10px] font-bold text-gray-600">
+                      {f.tag}
                     </span>
                   </div>
-                  <Menu size={20} className="text-gray-500" />
-                </div>
 
-                <div className="p-5">
-                  <p className="text-sm text-gray-500">
-                    Business overview
+                  <h3 className="text-base font-bold text-[#172033]">{f.title}</h3>
+                  <p className="mt-1.5 text-xs leading-5 text-gray-600">
+                    {f.description}
                   </p>
-                  <h3 className="mt-1 text-2xl font-extrabold text-[#172033]">
-                    Welcome back!
-                  </h3>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
-                  <div className="mt-6 rounded-2xl bg-[#5145CD] p-5 text-white">
-                    <p className="text-sm text-indigo-200">
-                      Manage your business
-                    </p>
-                    <div className="mt-4 flex items-center justify-between">
-                      <Store size={32} />
-                      <ArrowUpRight size={23} />
+      {/* ============================================================
+          HOW STORLER WORKS — 4-STAGE QR PIPELINE + 3-STEP ONBOARDING
+         ============================================================ */}
+      <section
+        id="how-it-works"
+        className="scroll-mt-16 border-y border-indigo-100/70 bg-[#F8F9FE] py-12 lg:py-16"
+      >
+        <div className="container-wide">
+          <div className="mx-auto mb-8 max-w-2xl text-center">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#5145CD]">
+              How Storler Works
+            </span>
+            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#172033] sm:text-3xl">
+              End-to-end QR verification from checkout to warehouse release.
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-gray-500">
+              Eliminate unverified exits, cashier discrepancies, and stock
+              leakage with Storler&apos;s cryptographic 4-stage order workflow.
+            </p>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {QR_PIPELINE_STEPS.map((s) => (
+              <div
+                key={s.step}
+                className="rounded-xl border border-gray-200/70 bg-white p-5 shadow-xs"
+              >
+                <div className="flex items-center justify-between">
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${s.color}`}
+                  >
+                    {s.role}
+                  </span>
+                  <span className="text-xl font-extrabold text-indigo-100">
+                    {s.step}
+                  </span>
+                </div>
+                <h3 className="mt-3 text-sm font-bold text-[#172033]">
+                  {s.title}
+                </h3>
+                <p className="mt-1.5 text-xs leading-5 text-gray-600">
+                  {s.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* 3-Step Onboarding Strip */}
+          <div className="mt-8 rounded-2xl border border-indigo-100 bg-white p-5 sm:p-6">
+            <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+              <div>
+                <span className="text-[11px] font-bold uppercase tracking-widest text-[#5145CD]">
+                  Go live in under 5 minutes
+                </span>
+                <h3 className="mt-1 text-lg font-extrabold text-[#172033]">
+                  Three steps to launch your workspace
+                </h3>
+              </div>
+
+              <div className="grid flex-1 gap-3 sm:grid-cols-3 lg:max-w-2xl">
+                {[
+                  { n: "1", t: "Create free account", d: "Sign up & register your business." },
+                  { n: "2", t: "Add products & staff", d: "Set stock, prices & team roles." },
+                  { n: "3", t: "Sell, print & scale", d: "Print QR receipts & track live BI." },
+                ].map((item) => (
+                  <div
+                    key={item.n}
+                    className="flex items-start gap-2.5 rounded-lg bg-[#F7F7FF] p-3"
+                  >
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#5145CD] text-xs font-bold text-white">
+                      {item.n}
+                    </span>
+                    <div>
+                      <p className="text-xs font-bold text-[#172033]">{item.t}</p>
+                      <p className="text-[11px] text-gray-500">{item.d}</p>
                     </div>
-                    <p className="mt-4 text-lg font-bold">
-                      Your business, organized.
-                    </p>
                   </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-                  <div className="mt-5 grid grid-cols-2 gap-3">
-                    {[
-                      { icon: Receipt, label: "Sales" },
-                      { icon: Package, label: "Inventory" },
-                      { icon: Users, label: "Staff" },
-                      { icon: BarChart3, label: "Reports" },
-                    ].map((item) => {
-                      const Icon = item.icon;
-                      return (
-                        <div
-                          key={item.label}
-                          className="rounded-xl border border-gray-100 bg-white p-4"
-                        >
-                          <Icon size={22} className="text-[#5145CD]" />
-                          <p className="mt-3 text-sm font-semibold text-gray-700">
-                            {item.label}
-                          </p>
-                        </div>
-                      );
-                    })}
-                  </div>
+      {/* ============================================================
+          AI & ENTERPRISE STUDIO SUITE (Interactive)
+         ============================================================ */}
+      <section className="py-12 lg:py-16">
+        <div className="container-wide space-y-8">
+          {/* 1. AI PRODUCT STUDIO */}
+          <div className="grid items-center gap-6 rounded-2xl border border-indigo-100 bg-[#F8F9FE] p-6 lg:grid-cols-2 lg:p-8">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-100 px-2.5 py-0.5 text-[11px] font-bold text-[#5145CD]">
+                <Sparkles size={12} /> PRO &amp; ENTERPRISE
+              </span>
+              <h2 className="mt-2.5 text-2xl font-extrabold text-[#172033]">
+                Storler AI Product Studio. Studio photography from any phone.
+              </h2>
+              <p className="mt-2 text-xs leading-6 text-gray-600 sm:text-sm">
+                Snap a product on your shop counter. Storler detects the
+                category across 12 retail profiles, removes background clutter,
+                balances studio lighting, and renders crisp 1200×1200 images—
+                while preserving 100% of your real packaging, logos, and text.
+              </p>
+
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {[
+                  "AUTO STUDIO",
+                  "CLEAN WHITE",
+                  "PREMIUM STUDIO",
+                  "NATURAL LIGHTING",
+                  "LIFESTYLE",
+                ].map((st) => (
+                  <button
+                    key={st}
+                    type="button"
+                    onClick={() => setStudioStyle(st)}
+                    className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition ${
+                      studioStyle === st
+                        ? "bg-[#5145CD] text-white"
+                        : "border border-gray-200 bg-white text-gray-700 hover:border-indigo-300"
+                    }`}
+                  >
+                    {st}
+                  </button>
+                ))}
+              </div>
+
+              <ul className="mt-4 space-y-1.5 text-xs text-gray-600">
+                <li className="flex items-center gap-2">
+                  <Check size={14} className="text-emerald-600" />
+                  Pharmaceuticals &amp; regulated goods default to strict clean white
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check size={14} className="text-emerald-600" />
+                  Before / After review with Approve, Regenerate, or Restore Original
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check size={14} className="text-emerald-600" />
+                  Feeds directly into POS, Product Catalogues, and Quotations
+                </li>
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-indigo-100 bg-white p-5 shadow-md">
+              <div className="mb-3 flex items-center justify-between">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-gray-500">
+                  Studio Preview · {studioStyle}
+                </span>
+                <div className="inline-flex rounded-lg bg-gray-100 p-0.5 text-[11px] font-bold">
+                  <button
+                    type="button"
+                    onClick={() => setStudioTab("before")}
+                    className={`rounded-md px-2.5 py-1 ${
+                      studioTab === "before"
+                        ? "bg-white text-gray-900 shadow-xs"
+                        : "text-gray-500"
+                    }`}
+                  >
+                    Before
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setStudioTab("after")}
+                    className={`rounded-md px-2.5 py-1 ${
+                      studioTab === "after"
+                        ? "bg-[#5145CD] text-white shadow-xs"
+                        : "text-gray-500"
+                    }`}
+                  >
+                    AI Studio
+                  </button>
+                </div>
+              </div>
+
+              <div
+                className={`flex h-48 flex-col items-center justify-center rounded-xl border p-4 text-center transition ${
+                  studioTab === "after"
+                    ? "border-indigo-200 bg-gradient-to-b from-white to-indigo-50/60"
+                    : "border-dashed border-gray-300 bg-amber-50/40"
+                }`}
+              >
+                <Camera
+                  size={30}
+                  className={
+                    studioTab === "after" ? "text-[#5145CD]" : "text-gray-400"
+                  }
+                />
+                <p className="mt-2.5 text-sm font-bold text-[#172033]">
+                  {studioTab === "after"
+                    ? `1200×1200 ${studioStyle} Render`
+                    : "Raw Countertop Mobile Photo"}
+                </p>
+                <p className="mt-1 max-w-xs text-xs text-gray-500">
+                  {studioTab === "after"
+                    ? "Clutter removed · Balanced studio light · Soft pedestal shadow · Real packaging preserved"
+                    : "Uneven shelf lighting and busy background analyzed automatically before enhancement"}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* 2. DOCUMENT DESIGN STUDIO (CATALOGUES + QUOTATIONS) */}
+          <div className="grid gap-5 lg:grid-cols-2">
+            <div className="rounded-2xl border border-indigo-100 bg-white p-6 shadow-xs">
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">
+                <Crown size={12} /> ENTERPRISE DESIGN STUDIO
+              </span>
+              <h3 className="mt-2.5 text-xl font-extrabold text-[#172033]">
+                Product Catalogue Designer (15+ Templates &amp; AI)
+              </h3>
+              <p className="mt-1.5 text-xs leading-5 text-gray-600">
+                Build print-ready multi-page PDF product catalogues customized
+                with your brand logo, colours, typography, and AI-generated
+                layouts—filtered by category, branch, or in-stock items.
+              </p>
+
+              <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {[
+                  "CLASSIC BUSINESS",
+                  "PREMIUM LUXURY",
+                  "WHOLESALE LIST",
+                  "SUPERMARKET",
+                  "PHARMACY",
+                  "CUSTOM AI DESIGN",
+                ].map((tpl) => (
+                  <button
+                    key={tpl}
+                    type="button"
+                    onClick={() => setCatalogueTpl(tpl)}
+                    className={`rounded-lg border px-2.5 py-2 text-left text-[11px] font-bold transition ${
+                      catalogueTpl === tpl
+                        ? "border-[#5145CD] bg-indigo-50 text-[#5145CD]"
+                        : "border-gray-200 text-gray-700 hover:border-indigo-200"
+                    }`}
+                  >
+                    {tpl}
+                  </button>
+                ))}
+              </div>
+
+              <p className="mt-3 text-xs text-gray-500">
+                Active template:{" "}
+                <strong className="text-[#172033]">{catalogueTpl}</strong> —
+                includes branded cover, live pricing, SKU/variant specs, and
+                WhatsApp/email PDF sharing.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-indigo-100 bg-white p-6 shadow-xs">
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">
+                <Crown size={12} /> ENTERPRISE DESIGN STUDIO
+              </span>
+              <h3 className="mt-2.5 text-xl font-extrabold text-[#172033]">
+                Quotation Designer &amp; 1-Click Sale Conversion
+              </h3>
+              <p className="mt-1.5 text-xs leading-5 text-gray-600">
+                Issue branded proforma quotations with discounts, VAT/tax,
+                validity dates, and custom layouts. Track customer approvals and
+                convert accepted quotes into live POS transactions in one click.
+              </p>
+
+              <div className="mt-4 space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs">
+                <div className="flex items-center justify-between font-bold text-[#172033]">
+                  <span>QT-2026-000142 · Corporate Proposal</span>
+                  <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] text-emerald-700">
+                    ACCEPTED
+                  </span>
+                </div>
+                <div className="flex justify-between text-gray-600">
+                  <span>B2B Wholesale Restock · 12 SKUs</span>
+                  <span className="font-semibold text-[#172033]">Brand PDF Ready</span>
+                </div>
+                <div className="flex items-center justify-between border-t border-slate-200 pt-2">
+                  <span className="text-[11px] text-gray-500">
+                    Synced with inventory &amp; QR receipting
+                  </span>
+                  <span className="inline-flex items-center gap-1 font-bold text-[#5145CD]">
+                    <ArrowRightCircle size={14} /> 1-Click Convert to Sale
+                  </span>
                 </div>
               </div>
             </div>
           </div>
 
-        </div>
-      </section>
+          {/* 3. AI BUSINESS INTELLIGENCE */}
+          <div className="grid items-center gap-6 rounded-2xl bg-[#172033] p-6 text-white lg:grid-cols-2 lg:p-8">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/20 px-2.5 py-0.5 text-[11px] font-bold text-indigo-300">
+                <Brain size={13} /> STORLER AI BUSINESS INTELLIGENCE
+              </span>
+              <h3 className="mt-2.5 text-2xl font-extrabold">
+                Ask your live business data anything.
+              </h3>
+              <p className="mt-2 text-xs leading-6 text-slate-300 sm:text-sm">
+                Track true COGS profit margins, cash liquidity, dead stock,
+                staff accountability, customer receivables, and multi-branch
+                comparisons—paired with an AI Advisor grounded directly in your
+                real transactions.
+              </p>
+            </div>
 
-      {/* PRICING */}
-      <section id="pricing" className="scroll-mt-24 bg-[#F8F9FC] py-24">
-        <div className="mx-auto max-w-7xl px-5 lg:px-8">
-
-          <div className="mx-auto mb-16 max-w-2xl text-center">
-            <span className="text-sm font-bold uppercase tracking-widest text-[#5145CD]">
-              Flexible plans
-            </span>
-
-            <h2 className="mt-4 text-4xl font-extrabold text-[#172033] sm:text-5xl">
-              The right plan for your growth.
-            </h2>
-
-            <p className="mt-5 text-lg text-gray-500">
-              Start free. Upgrade when your business needs more.
-            </p>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-
-            <PricingCard
-              name="Free"
-              price="₦0"
-              period="forever"
-              description="For individual shop owners getting started."
-              features={[
-                "1 business, 1 store",
-                "Up to 30 products",
-                "Unlimited sales",
-                "Basic reports",
-                "Digital receipts",
-              ]}
-            />
-
-            <PricingCard
-              name="Basic"
-              price="₦3,500"
-              period="per month"
-              description="For growing businesses that need more room."
-              features={[
-                "Up to 500 products",
-                "3 staff members",
-                "Full inventory management",
-                "Customer & supplier tracking",
-                "CSV exports",
-              ]}
-            />
-
-            <PricingCard
-              name="Professional"
-              price="₦8,500"
-              period="per month"
-              description="For multi-branch businesses that need more control."
-              highlighted
-              features={[
-                "Up to 3 stores",
-                "Unlimited products",
-                "10 staff members",
-                "Full warehouse management",
-                "Advanced analytics",
-                "Priority support",
-              ]}
-            />
-
-            <PricingCard
-              name="Enterprise"
-              price="₦20,000"
-              period="per month"
-              description="For chains, distributors and franchises."
-              features={[
-                "Unlimited stores",
-                "Unlimited products",
-                "Unlimited staff",
-                "Enterprise web dashboard",
-                "API access",
-                "Dedicated account manager",
-              ]}
-              cta="Contact sales"
-            />
-
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section id="faq" className="scroll-mt-24 py-24">
-        <div className="mx-auto max-w-3xl px-5">
-
-          <div className="mb-14 text-center">
-            <span className="text-sm font-bold uppercase tracking-widest text-[#5145CD]">
-              Frequently asked questions
-            </span>
-
-            <h2 className="mt-4 text-4xl font-extrabold text-[#172033]">
-              Got questions?
-            </h2>
-
-            <p className="mt-4 text-gray-500">
-              Here's what you need to know about Storler.
-            </p>
-          </div>
-
-          <div className="space-y-4">
-            <Faq
-              question="Is there really a free plan?"
-              answer="Yes. The Free plan is available without a subscription fee. You can upgrade when your business needs additional features."
-            />
-
-            <Faq
-              question="Can I try Storler before paying?"
-              answer="Yes. Paid plans include a 14-day free trial. You can explore the available features before deciding which plan works for your business."
-            />
-
-            <Faq
-              question="Can I manage multiple stores?"
-              answer="Yes. Storler supports multiple stores depending on your subscription plan, helping you manage different branches from one platform."
-            />
-
-            <Faq
-              question="Which currencies are supported?"
-              answer="Storler supports NGN, USD, GBP, EUR, KES and GHS. You can configure the currency for your business."
-            />
-
-            <Faq
-              question="Can I download Storler on Android?"
-              answer="Yes. You can download Storler through Google Play when available, or use the direct Android APK download provided on this website."
-            />
-
-            <Faq
-              question="Is my business data secure?"
-              answer="Storler is designed with secure account access, protected business operations and access controls to help safeguard your information."
-            />
-
-            <Faq
-              question="Can I export my business data?"
-              answer="Yes. Paid plans include CSV and Excel export capabilities for supported business records."
-            />
-          </div>
-
-        </div>
-      </section>
-
-      {/* FINAL CTA */}
-      <section className="px-5 pb-24">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[32px] bg-[#5145CD] px-6 py-20 text-center sm:px-12">
-
-          <div className="absolute -right-20 -top-40 h-96 w-96 rounded-full bg-white/10 blur-3xl" />
-          <div className="absolute -bottom-40 -left-20 h-96 w-96 rounded-full bg-purple-300/20 blur-3xl" />
-
-          <div className="relative mx-auto max-w-3xl">
-            <h2 className="text-4xl font-extrabold leading-tight text-white sm:text-5xl">
-              Your business deserves better management.
-            </h2>
-
-            <p className="mx-auto mt-6 max-w-xl text-lg leading-8 text-indigo-100">
-              Simplify your operations, stay organized and take
-              your business to the next level with Storler.
-            </p>
-
-            <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
-              <Link
-                href="/signup"
-                className="inline-flex items-center justify-center gap-3 rounded-xl bg-white px-8 py-4 font-bold text-[#5145CD] shadow-xl transition hover:-translate-y-1 hover:bg-gray-100"
-              >
-                Create your free account
-                <ArrowRight size={19} />
-              </Link>
-
-              <a
-                href="#download"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/40 px-8 py-4 font-semibold text-white transition hover:bg-white/10"
-              >
-                Download the app
-                <Download size={18} />
-              </a>
+            <div className="rounded-xl border border-white/10 bg-white/5 p-4">
+              <div className="mb-3 flex items-center justify-between">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-300">
+                  Executive BI Snapshot
+                </span>
+                <span className="rounded bg-white/10 px-2 py-0.5 text-[10px] text-slate-300">
+                  Live Record Metrics
+                </span>
+              </div>
+              <div className="grid grid-cols-3 gap-2.5 text-center">
+                <div className="rounded-lg bg-white/5 p-3">
+                  <div className="text-[10px] text-slate-400">Net Margin</div>
+                  <div className="mt-0.5 text-base font-extrabold text-emerald-400">
+                    Real COGS
+                  </div>
+                </div>
+                <div className="rounded-lg bg-white/5 p-3">
+                  <div className="text-[10px] text-slate-400">Dead Stock</div>
+                  <div className="mt-0.5 text-base font-extrabold text-white">
+                    Auto-Flagged
+                  </div>
+                </div>
+                <div className="rounded-lg bg-white/5 p-3">
+                  <div className="text-[10px] text-slate-400">Receivables</div>
+                  <div className="mt-0.5 text-base font-extrabold text-amber-300">
+                    Tracked
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* HERO SLIDESHOW ANIMATIONS */}
-      <style jsx>{`
-        .hero-slide {
-          position: absolute;
-          inset: 0;
-          opacity: 0;
-          animation: heroSlideshow 15s infinite;
-        }
+      {/* ============================================================
+          INDUSTRIES SERVED (SEO & AI Discovery)
+         ============================================================ */}
+      <section
+        id="industries"
+        className="scroll-mt-16 border-y border-gray-100 bg-[#F7F7FF] py-12 lg:py-16"
+      >
+        <div className="container-wide">
+          <div className="mx-auto mb-8 max-w-2xl text-center">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#5145CD]">
+              Built For Every Commerce Model
+            </span>
+            <h2 className="mt-2 text-2xl font-extrabold text-[#172033] sm:text-3xl">
+              Tailored workflows for retail, wholesale &amp; multi-branch chains.
+            </h2>
+          </div>
 
-        .hero-slide-one {
-          animation-delay: 0s;
-        }
-
-        .hero-slide-two {
-          animation-delay: 5s;
-        }
-
-        .hero-slide-three {
-          animation-delay: 10s;
-        }
-
-        @keyframes heroSlideshow {
-          0% {
-            opacity: 0;
-            transform: translateX(35px) scale(1.03);
-          }
-          5% {
-            opacity: 1;
-            transform: translateX(0) scale(1);
-          }
-          30% {
-            opacity: 1;
-            transform: translateX(0) scale(1);
-          }
-          36% {
-            opacity: 0;
-            transform: translateX(-35px) scale(0.98);
-          }
-          100% {
-            opacity: 0;
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .hero-slide {
-            animation: none;
-          }
-
-          .hero-slide-one {
-            opacity: 1;
-          }
-        }
-      `}</style>
-
-    </main>
-  );
-}
-
-// ==========================================
-// REUSABLE COMPONENTS
-// ==========================================
-
-function Feature({ icon: Icon, title, description }: any) {
-  return (
-    <div className="group rounded-2xl border border-gray-100 bg-white p-8 transition duration-300 hover:-translate-y-2 hover:border-indigo-100 hover:shadow-xl hover:shadow-indigo-100/50">
-      <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-[#5145CD] transition group-hover:bg-[#5145CD] group-hover:text-white">
-        <Icon size={26} />
-      </div>
-
-      <h3 className="text-xl font-bold text-[#172033]">
-        {title}
-      </h3>
-
-      <p className="mt-3 leading-7 text-gray-500">
-        {description}
-      </p>
-    </div>
-  );
-}
-
-function ShowcaseItem({ icon: Icon, title, description }: any) {
-  return (
-    <div className="flex items-start gap-4">
-      <div className="rounded-xl bg-indigo-100 p-3 text-[#5145CD]">
-        <Icon size={23} />
-      </div>
-
-      <div>
-        <h3 className="font-bold text-[#172033]">
-          {title}
-        </h3>
-        <p className="mt-1 leading-6 text-gray-500">
-          {description}
-        </p>
-      </div>
-    </div>
-  );
-}
-
-function Step({ number, icon: Icon, title, description }: any) {
-  return (
-    <div className="relative rounded-2xl border border-gray-100 bg-white p-8 transition hover:-translate-y-2 hover:shadow-xl">
-      <div className="flex items-center justify-between">
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-[#5145CD]">
-          <Icon size={26} />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {INDUSTRIES.map((ind) => {
+              const Icon = ind.icon;
+              return (
+                <div
+                  key={ind.name}
+                  className="flex items-start gap-3.5 rounded-xl border border-indigo-100/70 bg-white p-4 shadow-xs"
+                >
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-[#5145CD]">
+                    <Icon size={18} />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-bold text-[#172033]">
+                      {ind.name}
+                    </h3>
+                    <p className="mt-1 text-xs leading-5 text-gray-600">
+                      {ind.detail}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
+      </section>
 
-        <span className="text-4xl font-extrabold text-indigo-100">
-          {number}
-        </span>
-      </div>
+      {/* ============================================================
+          PRICING
+         ============================================================ */}
+      <section id="pricing" className="scroll-mt-16 bg-white py-12 lg:py-16">
+        <div className="container-wide">
+          <div className="mx-auto mb-8 max-w-2xl text-center">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#5145CD]">
+              Transparent Pricing
+            </span>
+            <h2 className="mt-2 text-2xl font-extrabold text-[#172033] sm:text-3xl">
+              Start free. Scale without limits.
+            </h2>
+            <p className="mt-2 text-sm text-gray-500">
+              Every paid plan includes a 14-day free trial. Upgrade or cancel
+              anytime.
+            </p>
+          </div>
 
-      <h3 className="mt-8 text-xl font-bold text-[#172033]">
-        {title}
-      </h3>
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+            {livePlans.map((p) => (
+              <PricingCard
+                key={p.code}
+                name={p.name}
+                price={
+                  p.priceNGN === 0
+                    ? "₦0"
+                    : `₦${Number(p.priceNGN).toLocaleString()}`
+                }
+                period={p.interval}
+                description={p.description}
+                highlighted={Boolean(p.highlighted)}
+                features={p.featuresList}
+                cta={p.cta}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
 
-      <p className="mt-3 leading-7 text-gray-500">
-        {description}
-      </p>
-    </div>
+      {/* ============================================================
+          MOBILE APP DOWNLOAD
+         ============================================================ */}
+      <section
+        id="download"
+        className="relative overflow-hidden bg-[#17152F] py-12 lg:py-14"
+      >
+        <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-indigo-500/25 blur-[90px]" />
+
+        <div className="container-wide relative flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
+          <div className="max-w-xl">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-bold text-indigo-200">
+              <Smartphone size={13} />
+              STORLER MOBILE APP (ANDROID &amp; iOS)
+            </span>
+            <h2 className="mt-3 text-2xl font-extrabold text-white sm:text-3xl">
+              Sell, scan QR codes &amp; print receipts from your pocket.
+            </h2>
+            <p className="mt-2 text-xs leading-6 text-gray-300 sm:text-sm">
+              Built for shop floors, cashiers, and warehouse teams—with instant
+              Bluetooth 58mm/80mm thermal printing and live sync to the
+              Enterprise Web Portal.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-2.5">
+            <a
+              href={APP_DOWNLOADS.googlePlay}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-xs font-bold text-[#172033] transition hover:bg-gray-100"
+            >
+              <Play size={16} fill="currentColor" />
+              Google Play
+            </a>
+            <a
+              href={APP_DOWNLOADS.appleStore}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-xs font-bold text-[#172033] transition hover:bg-gray-100"
+            >
+              <Smartphone size={16} />
+              App Store
+            </a>
+            <a
+              href={APP_DOWNLOADS.apk}
+              download
+              className="inline-flex items-center gap-2 rounded-lg border border-indigo-400/50 bg-indigo-500/15 px-4 py-2.5 text-xs font-bold text-indigo-200 transition hover:bg-indigo-500/25"
+            >
+              <Download size={16} />
+              Download APK
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+          FAQ (AEO / Google Rich Results)
+         ============================================================ */}
+      <section id="faq" className="scroll-mt-16 py-12 lg:py-16">
+        <div className="mx-auto max-w-3xl px-5">
+          <div className="mb-8 text-center">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#5145CD]">
+              Frequently Asked Questions
+            </span>
+            <h2 className="mt-2 text-2xl font-extrabold text-[#172033] sm:text-3xl">
+              Everything you need to know about Storler.
+            </h2>
+          </div>
+
+          <div className="space-y-3">
+            {FAQS.map((item) => (
+              <Faq
+                key={item.question}
+                question={item.question}
+                answer={item.answer}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+          FINAL CTA
+         ============================================================ */}
+      <section className="px-5 pb-12">
+        <div className="container-wide relative overflow-hidden rounded-2xl bg-[#5145CD] px-6 py-10 text-center sm:px-10">
+          <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
+          <div className="relative mx-auto max-w-2xl">
+            <h2 className="text-2xl font-extrabold text-white sm:text-3xl">
+              Ready to run your business smarter with Storler?
+            </h2>
+            <p className="mx-auto mt-2.5 max-w-lg text-xs leading-6 text-indigo-100 sm:text-sm">
+              Launch your POS, QR-verified warehouse workflow, AI Product
+              Studio, and Enterprise Document Designer in minutes.
+            </p>
+            <div className="mt-5 flex flex-wrap justify-center gap-3">
+              <Link
+                href="/signup"
+                className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-bold text-[#5145CD] shadow-md transition hover:bg-gray-100"
+              >
+                Create free account
+                <ArrowRight size={16} />
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/40 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10"
+              >
+                Talk to sales
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }
 
@@ -1146,41 +1113,40 @@ function PricingCard({
 }: any) {
   return (
     <div
-      className={`relative flex flex-col rounded-2xl p-7 transition duration-300 hover:-translate-y-2 ${
+      className={`relative flex flex-col rounded-xl p-5 transition duration-200 ${
         highlighted
-          ? "border-2 border-[#5145CD] bg-white shadow-2xl shadow-indigo-100"
-          : "border border-gray-200 bg-white hover:shadow-xl"
+          ? "border-2 border-[#5145CD] bg-white shadow-xl shadow-indigo-100/60"
+          : "border border-gray-200 bg-white hover:shadow-md"
       }`}
     >
       {highlighted && (
-        <div className="absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#5145CD] px-5 py-2 text-xs font-bold tracking-wide text-white shadow-lg">
+        <div className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#5145CD] px-3 py-0.5 text-[10px] font-bold tracking-wide text-white">
           MOST POPULAR
         </div>
       )}
 
-      <h3 className="text-xl font-bold text-[#172033]">
-        {name}
-      </h3>
+      <h3 className="text-base font-bold text-[#172033]">{name}</h3>
 
-      <div className="mt-5">
-        <span className="text-4xl font-extrabold tracking-tight text-[#172033]">
+      <div className="mt-3">
+        <span className="text-3xl font-extrabold tracking-tight text-[#172033]">
           {price}
         </span>
-        <span className="ml-1 text-sm text-gray-500">
-          / {period}
-        </span>
+        <span className="ml-1 text-xs text-gray-500">/ {period}</span>
       </div>
 
-      <p className="mt-4 min-h-[48px] text-sm leading-6 text-gray-500">
+      <p className="mt-2 min-h-[36px] text-xs leading-5 text-gray-500">
         {description}
       </p>
 
-      <div className="my-7 h-px bg-gray-100" />
+      <div className="my-4 h-px bg-gray-100" />
 
-      <ul className="mb-8 flex-1 space-y-4">
+      <ul className="mb-5 flex-1 space-y-2.5">
         {features.map((feature: string) => (
-          <li key={feature} className="flex items-start gap-3 text-sm text-gray-600">
-            <Check size={18} className="mt-0.5 shrink-0 text-green-600" />
+          <li
+            key={feature}
+            className="flex items-start gap-2 text-xs text-gray-600"
+          >
+            <Check size={15} className="mt-0.5 shrink-0 text-emerald-600" />
             {feature}
           </li>
         ))}
@@ -1188,31 +1154,29 @@ function PricingCard({
 
       <Link
         href="/signup"
-        className={`inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-4 text-sm font-bold transition ${
+        className={`inline-flex w-full items-center justify-center gap-1.5 rounded-lg px-4 py-2.5 text-xs font-bold transition ${
           highlighted
-            ? "bg-[#5145CD] text-white shadow-lg shadow-indigo-200 hover:bg-[#4035B5]"
+            ? "bg-[#5145CD] text-white shadow-sm shadow-indigo-200 hover:bg-[#4035B5]"
             : "border border-gray-200 bg-white text-[#172033] hover:border-[#5145CD] hover:text-[#5145CD]"
         }`}
       >
         {cta}
-        <ArrowRight size={17} />
+        <ArrowRight size={14} />
       </Link>
     </div>
   );
 }
 
-function Faq({ question, answer }: any) {
+function Faq({ question, answer }: { question: string; answer: string }) {
   return (
-    <details className="group rounded-xl border border-gray-200 bg-white p-6 transition open:border-indigo-200 open:shadow-md">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-5 font-semibold text-[#172033]">
+    <details className="group rounded-xl border border-gray-200 bg-white px-5 py-4 transition open:border-indigo-200 open:shadow-xs">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-[#172033]">
         {question}
-
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-[#5145CD] transition group-open:rotate-180">
-          <ChevronDown size={19} />
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-[#5145CD] transition group-open:rotate-180">
+          <ChevronDown size={16} />
         </span>
       </summary>
-
-      <p className="mt-5 border-t border-gray-100 pt-4 leading-7 text-gray-500">
+      <p className="mt-3 border-t border-gray-100 pt-3 text-xs leading-6 text-gray-600">
         {answer}
       </p>
     </details>

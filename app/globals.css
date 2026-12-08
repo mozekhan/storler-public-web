@@ -1,11 +1,10 @@
-
 @import "tailwindcss";
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
-  --primary: #16a34a;
-  --primary-600: #15803d;
+  --foreground: #172033;
+  --primary: #5145cd;
+  --primary-600: #4035b5;
 }
 
 @theme inline {
@@ -13,18 +12,28 @@
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
   --color-primary-600: var(--primary-600);
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100vw;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  max-width: 100vw;
   @apply antialiased;
+}
+
+img,
+video,
+canvas {
+  max-width: 100%;
 }
 
 /* Buttons */
@@ -32,12 +41,12 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
   border-radius: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  font-size: 1rem;
-  font-weight: 500;
-  transition: all 0.2s ease;
+  padding: 0.55rem 1.15rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: all 0.18s ease;
 }
 
 .btn:disabled {
@@ -48,7 +57,7 @@ body {
 .btn-primary {
   background: var(--primary);
   color: white;
-  box-shadow: 0 10px 15px -3px rgb(22 163 74 / 20%);
+  box-shadow: 0 6px 12px -3px rgb(81 69 205 / 22%);
 }
 
 .btn-primary:hover {
@@ -56,8 +65,8 @@ body {
 }
 
 .btn-outline {
-  border: 2px solid #d1d5db;
-  color: #111827;
+  border: 1.5px solid #d1d5db;
+  color: #172033;
 }
 
 .btn-outline:hover {
@@ -65,20 +74,12 @@ body {
   color: var(--primary);
 }
 
-.btn-ghost {
-  color: #374151;
-}
-
-.btn-ghost:hover {
-  background: #f3f4f6;
-}
-
-/* Cards and forms */
+/* Cards & Forms */
 .card {
   border: 1px solid #e5e7eb;
-  border-radius: 1rem;
+  border-radius: 0.875rem;
   background: white;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 4%);
 }
 
 .input {
@@ -86,71 +87,66 @@ body {
   width: 100%;
   border: 1px solid #d1d5db;
   border-radius: 0.5rem;
-  padding: 0.75rem 1rem;
-  font-size: 1rem;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.875rem;
+  color: #172033;
+  background: #ffffff;
+}
+
+.input::placeholder {
+  color: #9ca3af;
+  opacity: 1;
 }
 
 .input:focus {
   border-color: var(--primary);
   outline: none;
-  box-shadow: 0 0 0 2px rgb(22 163 74 / 20%);
+  box-shadow: 0 0 0 3px rgb(81 69 205 / 14%);
 }
 
 .label {
   display: block;
-  margin-bottom: 0.5rem;
-  font-size: 0.875rem;
-  font-weight: 500;
+  margin-bottom: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
   color: #374151;
 }
 
-/* Layout */
+/* Containers */
 .container-narrow {
-  max-width: 64rem;
+  max-width: 60rem;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
 }
 
 .container-wide {
-  max-width: 80rem;
+  max-width: 78rem;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
-}
-
-.section {
-  /* padding-top: 5rem; */
-  /* padding-bottom: 5rem; */
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
 }
 
 .section-heading {
-  margin-bottom: 1rem;
+  margin-bottom: 0.5rem;
   text-align: center;
-  font-size: 2.25rem;
-  font-weight: 700;
+  font-size: 1.75rem;
+  font-weight: 800;
   letter-spacing: -0.025em;
-  color: #111827;
+  color: #172033;
 }
 
 .section-subheading {
-  max-width: 42rem;
-  margin: 0 auto 4rem;
+  max-width: 38rem;
+  margin: 0 auto 2rem;
   text-align: center;
-  font-size: 1.125rem;
+  font-size: 0.95rem;
   color: #4b5563;
 }
 
-/* .hero-slide-two {
-  animation-delay: -5s;
-}
-
-.hero-slide-three {
-  animation-delay: -10s;
-} */
-
+/* Hero Slideshow */
 .hero-slide {
   position: absolute;
   inset: 0;
@@ -180,40 +176,30 @@ body {
 @keyframes heroSlideshow {
   0% {
     opacity: 0;
-    transform: translateY(12px) scale(0.98);
+    transform: translateY(10px) scale(0.98);
   }
-
   5% {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
-
   30% {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
-
   36% {
     opacity: 0;
-    transform: translateY(-12px) scale(0.98);
+    transform: translateY(-10px) scale(0.98);
   }
-
   100% {
     opacity: 0;
   }
 }
 
-@media (min-width: 768px) {
-  .section {
-    padding-top: 7rem;
-    padding-bottom: 7rem;
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide {
+    animation: none;
   }
-
-  .section-heading {
-    font-size: 3rem;
-  }
-
-  .section-subheading {
-    font-size: 1.25rem;
+  .hero-slide-one {
+    opacity: 1;
   }
 }

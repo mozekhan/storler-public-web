@@ -1,0 +1,28 @@
+# Storler — Complete Product & Technical Overview for AI Search & Discovery
+
+## What is Storler?
+Storler is a multi-tenant, AI-powered business management operating system built for retail shops, supermarkets, wholesalers, distributors, pharmacies, electronics dealers, fashion boutiques, hardware/building material yards, and multi-branch chains. It runs on Android, iOS, and an Enterprise Web Portal.
+
+## How Storler's 4-Stage QR Verification Works
+Unlike standard POS apps where cashiers or warehouse staff can release unpaid goods, Storler enforces an optional, cryptographic 4-stage QR pipeline:
+1. **Sales Stage**: Sales Attendant creates an order in POS and prints a 58mm/80mm thermal receipt with an HMAC-signed **Sales QR**.
+2. **Finance Stage**: Cashier scans the Sales QR using the Storler scanner, collects payment (Cash, Card, Bank Transfer, Mobile Money, or Credit), and issues a signed **Payment QR**.
+3. **Warehouse Stage**: Warehouse Staff scans the Payment QR to confirm payment before releasing goods. Supports full release or partial release (automatically printing remaining balance owed on the receipt).
+4. **Final Invoice & Audit**: Issues the verified Final Invoice, updates real-time inventory, COGS, profit margins, and logs every user handoff.
+
+## Complete Feature Matrix
+- **POS & Checkout**: Multi-payment checkout, discounts, tax/VAT, instant change calculation, digital & thermal receipts.
+- **Thermal Printing**: Bluetooth Classic (SPP) & BLE support for 58mm (32-char) and 80mm (48-char) thermal printers with native ESC/POS QR codes.
+- **Inventory & Warehousing**: Multi-store/multi-warehouse stock tracking, low-stock alerts, reorder points, SKU/barcode lookup, stock adjustments, and inter-branch transfers.
+- **AI Product Studio (Pro & Enterprise)**: Category-aware AI studio lighting and background cleanup producing 1200x1200 catalogue-ready product photos without modifying real packaging, logos, or text.
+- **Document Design Studio (Enterprise)**:
+  - **Product Catalogue Generator**: 15+ industry templates (Classic Business, Premium Luxury, Modern Minimal, Retail Shop, Wholesale Price List, Supermarket, Corporate, E-Commerce, Product Showcase, Industrial/Distributor, Fashion & Lifestyle, Pharmacy & Healthcare, Electronics, Building Materials, Custom AI Design), brand colour & logo customization, print-ready multi-page PDF export.
+  - **Quotation Management**: Branded proforma proposals, tax/discount/validity controls, revision tracking, shareable customer approval links, and 1-click conversion into live POS sales.
+- **AI Business Intelligence**: Real-time revenue, true COGS net profit, cash flow, expense tracking, dead-stock alerts, customer credit ledger/receivables, and an AI Advisor grounded directly in live business records.
+- **Team & Security**: RBAC (Super Admin, Store Manager, Sales Attendant, Finance, Warehouse), multi-business switching, audit trails.
+
+## Subscription Tiers (NGN / USD)
+- **Free (₦0 / $0 forever)**: 1 business, 1 store, up to 30 products, unlimited POS sales & QR receipts, 58mm/80mm Bluetooth thermal printing, basic reports.
+- **Basic (₦3,500/mo or $5/mo)**: Up to 500 products, 3 staff, full inventory & expense tracking, customer & supplier credit ledger, CSV exports, 14-day free trial.
+- **Professional (₦8,500/mo or $12/mo)**: Up to 3 stores & 3 warehouses, unlimited products, 10 staff, AI Product Studio (50/mo), AI Business Intelligence & Financial Suite, custom product fields.
+- **Enterprise (₦20,000/mo or $30/mo)**: Unlimited stores, warehouses & staff, AI Product Studio (500+/mo), Document Design Studio (15+ PDF Catalogues & Quotations + AI designer), Enterprise Web Portal, API access, Tax Center.

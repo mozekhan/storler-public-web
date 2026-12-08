@@ -1,347 +1,6 @@
-// 'use client';
-// import { useState } from 'react';
-// import { useRouter } from 'next/navigation';
-// import { Check, ArrowRight, CheckCircle2 } from 'lucide-react';
-// import { api } from '@/lib/api';
-
-// const STEPS = ['Account', 'Business', 'Store'];
-
-// export default function SignupPage() {
-//   const router = useRouter();
-//   const [step, setStep] = useState(0);
-//   const [loading, setLoading] = useState(false);
-//   const [error, setError] = useState<string | null>(null);
-//   const [done, setDone] = useState(false);
-
-//   const [account, setAccount] = useState({
-//     firstName: '',
-//     lastName: '',
-//     email: '',
-//     phone: '',
-//     password: '',
-//     confirmPassword: '',
-//   });
-
-//   const [business, setBusiness] = useState({
-//     name: '',
-//     category: 'retail',
-//     currency: 'NGN',
-//   });
-
-//   const [store, setStore] = useState({
-//     name: '',
-//     code: '',
-//     phone: '',
-//     email: '',
-//     street: '',
-//     city: '',
-//     state: '',
-//     country: 'Nigeria',
-//   });
-
-//   const next = () => {
-//     setError(null);
-//     if (step === 0) {
-//       if (!account.firstName || !account.lastName || !account.email) {
-//         setError('Please fill all required fields');
-//         return;
-//       }
-//       if (account.password.length < 8) {
-//         setError('Password must be at least 8 characters');
-//         return;
-//       }
-//       if (account.password !== account.confirmPassword) {
-//         setError('Passwords do not match');
-//         return;
-//       }
-//     }
-//     if (step === 1) {
-//       if (!business.name.trim()) {
-//         setError('Please enter your business name');
-//         return;
-//       }
-//     }
-//     if (step === 2) {
-//       submit();
-//       return;
-//     }
-//     setStep(step + 1);
-//   };
-
-//   const submit = async () => {
-//     setLoading(true);
-//     setError(null);
-//     try {
-//       // Step 1: register
-//       const regRes = await api.post('/auth/register', {
-//         firstName: account.firstName,
-//         lastName: account.lastName,
-//         email: account.email,
-//         phone: account.phone,
-//         password: account.password,
-//       });
-//       const { user, accessToken } = regRes.data.data;
-
-//       // Store token for subsequent calls
-//       localStorage.setItem('accessToken', accessToken);
-
-//       // Step 2: create business
-//       const bizRes = await api.post(
-//         '/businesses',
-//         {
-//           name: business.name,
-//           category: business.category,
-//           currency: business.currency,
-//         },
-//         { headers: { Authorization: `Bearer ${accessToken}` } },
-//       );
-//       const biz = bizRes.data.data;
-
-//       // Step 3: create first store
-//       await api.post(
-//         '/stores',
-//         {
-//           businessId: biz._id,
-//           name: store.name || 'Main Store',
-//           code: store.code || 'MAIN',
-//           phone: store.phone,
-//           email: store.email,
-//           address: {
-//             street: store.street,
-//             city: store.city,
-//             state: store.state,
-//             country: store.country,
-//           },
-//         },
-//         { headers: { Authorization: `Bearer ${accessToken}` } },
-//       );
-
-//       // Success
-//       setDone(true);
-//     } catch (err: any) {
-//       setError(err.response?.data?.message || 'Signup failed. Please try again.');
-//     } finally {
-//       setLoading(false);
-//     }
-//   };
-
-//   if (done) {
-//     return (
-//       <div className="min-h-screen flex items-center justify-center bg-gray-50 px-6">
-//         <div className="max-w-md w-full text-center">
-//           <div className="w-24 h-24 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-6">
-//             <CheckCircle2 size={48} className="text-green-600" />
-//           </div>
-//           <h1 className="text-3xl font-bold text-gray-900 mb-3">Welcome to Store Management!</h1>
-//           <p className="text-gray-600 mb-8">
-//             Your business <strong>{business.name}</strong> is ready. Download the mobile app to start selling.
-//           </p>
-//           <div className="space-y-3">
-//             <a href="#" className="btn-primary w-full">
-//               Download for iOS
-//             </a>
-//             <a href="#" className="btn-outline w-full">
-//               Download for Android
-//             </a>
-//             <a href="/login" className="block text-sm text-primary hover:underline pt-2">
-//               Or sign in to the web dashboard →
-//             </a>
-//           </div>
-//           <p className="text-xs text-gray-500 mt-8">
-//             Check your email ({account.email}) for a welcome message with next steps.
-//           </p>
-//         </div>
-//       </div>
-//     );
-//   }
-
-//   return (
-//     <div className="min-h-screen bg-gray-50 py-16 px-6">
-//       <div className="max-w-2xl mx-auto">
-//         {/* Progress */}
-//         <div className="flex items-center justify-center gap-2 mb-12">
-//           {STEPS.map((s, i) => (
-//             <div key={s} className="flex items-center gap-2">
-//               <div
-//                 className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold transition-colors ${
-//                   i < step
-//                     ? 'bg-green-500 text-white'
-//                     : i === step
-//                     ? 'bg-primary text-white'
-//                     : 'bg-gray-200 text-gray-500'
-//                 }`}
-//               >
-//                 {i < step ? <Check size={16} /> : i + 1}
-//               </div>
-//               <span className={`text-sm font-medium hidden sm:block ${i === step ? 'text-gray-900' : 'text-gray-500'}`}>
-//                 {s}
-//               </span>
-//               {i < STEPS.length - 1 && <div className="w-8 h-0.5 bg-gray-200" />}
-//             </div>
-//           ))}
-//         </div>
-
-//         <div className="card p-10">
-//           {error && (
-//             <div className="mb-6 p-4 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm">
-//               {error}
-//             </div>
-//           )}
-
-//           {step === 0 && (
-//             <>
-//               <h1 className="text-3xl font-bold text-gray-900 mb-2">Create your account</h1>
-//               <p className="text-gray-600 mb-8">Free forever. No credit card required.</p>
-
-//               <div className="grid grid-cols-2 gap-4 mb-4">
-//                 <div>
-//                   <label className="label">First Name *</label>
-//                   <input className="input" value={account.firstName} onChange={(e) => setAccount({ ...account, firstName: e.target.value })} />
-//                 </div>
-//                 <div>
-//                   <label className="label">Last Name *</label>
-//                   <input className="input" value={account.lastName} onChange={(e) => setAccount({ ...account, lastName: e.target.value })} />
-//                 </div>
-//               </div>
-//               <div className="mb-4">
-//                 <label className="label">Email *</label>
-//                 <input type="email" className="input" value={account.email} onChange={(e) => setAccount({ ...account, email: e.target.value })} />
-//               </div>
-//               <div className="mb-4">
-//                 <label className="label">Phone</label>
-//                 <input type="tel" className="input" value={account.phone} onChange={(e) => setAccount({ ...account, phone: e.target.value })} placeholder="+234 801 234 5678" />
-//               </div>
-//               <div className="mb-4">
-//                 <label className="label">Password *</label>
-//                 <input type="password" className="input" value={account.password} onChange={(e) => setAccount({ ...account, password: e.target.value })} />
-//                 <p className="text-xs text-gray-500 mt-1">At least 8 characters</p>
-//               </div>
-//               <div className="mb-6">
-//                 <label className="label">Confirm Password *</label>
-//                 <input type="password" className="input" value={account.confirmPassword} onChange={(e) => setAccount({ ...account, confirmPassword: e.target.value })} />
-//               </div>
-//             </>
-//           )}
-
-//           {step === 1 && (
-//             <>
-//               <h1 className="text-3xl font-bold text-gray-900 mb-2">Your business</h1>
-//               <p className="text-gray-600 mb-8">Tell us a bit about what you do.</p>
-
-//               <div className="mb-4">
-//                 <label className="label">Business Name *</label>
-//                 <input className="input" value={business.name} onChange={(e) => setBusiness({ ...business, name: e.target.value })} placeholder="e.g. ABC Supermarket" />
-//               </div>
-//               <div className="mb-4">
-//                 <label className="label">Category *</label>
-//                 <select className="input" value={business.category} onChange={(e) => setBusiness({ ...business, category: e.target.value })}>
-//                   <option value="retail">Retail Shop</option>
-//                   <option value="supermarket">Supermarket</option>
-//                   <option value="wholesale">Wholesale</option>
-//                   <option value="pharmacy">Pharmacy</option>
-//                   <option value="fashion">Fashion</option>
-//                   <option value="electronics">Electronics</option>
-//                   <option value="distributor">Distributor</option>
-//                   <option value="other">Other</option>
-//                 </select>
-//               </div>
-//               <div className="mb-6">
-//                 <label className="label">Currency *</label>
-//                 <select className="input" value={business.currency} onChange={(e) => setBusiness({ ...business, currency: e.target.value })}>
-//                   <option value="NGN">Nigerian Naira (₦)</option>
-//                   <option value="USD">US Dollar ($)</option>
-//                   <option value="GBP">British Pound (£)</option>
-//                   <option value="EUR">Euro (€)</option>
-//                   <option value="KES">Kenyan Shilling</option>
-//                   <option value="GHS">Ghanaian Cedi</option>
-//                 </select>
-//               </div>
-//             </>
-//           )}
-
-//           {step === 2 && (
-//             <>
-//               <h1 className="text-3xl font-bold text-gray-900 mb-2">Your first store</h1>
-//               <p className="text-gray-600 mb-8">Add a physical location for {business.name}.</p>
-
-//               <div className="grid grid-cols-2 gap-4 mb-4">
-//                 <div>
-//                   <label className="label">Store Name *</label>
-//                   <input className="input" value={store.name} onChange={(e) => setStore({ ...store, name: e.target.value })} placeholder="Main Store" />
-//                 </div>
-//                 <div>
-//                   <label className="label">Store Code</label>
-//                   <input className="input uppercase" value={store.code} onChange={(e) => setStore({ ...store, code: e.target.value.toUpperCase() })} placeholder="MAIN" />
-//                 </div>
-//               </div>
-//               <div className="mb-4">
-//                 <label className="label">Phone</label>
-//                 <input className="input" value={store.phone} onChange={(e) => setStore({ ...store, phone: e.target.value })} />
-//               </div>
-//               <div className="mb-6">
-//                 <label className="label">Email</label>
-//                 <input type="email" className="input" value={store.email} onChange={(e) => setStore({ ...store, email: e.target.value })} />
-//               </div>
-//               <div className="mb-4">
-//                 <label className="label">Address</label>
-//                 <input className="input mb-2" value={store.street} onChange={(e) => setStore({ ...store, street: e.target.value })} placeholder="Street address" />
-//                 <div className="grid grid-cols-2 gap-3">
-//                   <input className="input" value={store.city} onChange={(e) => setStore({ ...store, city: e.target.value })} placeholder="City" />
-//                   <input className="input" value={store.state} onChange={(e) => setStore({ ...store, state: e.target.value })} placeholder="State" />
-//                 </div>
-//               </div>
-//             </>
-//           )}
-
-//           <div className="flex justify-between mt-8">
-//             {step > 0 ? (
-//               <button className="btn-outline" onClick={() => setStep(step - 1)} disabled={loading}>
-//                 Back
-//               </button>
-//             ) : (
-//               <div />
-//             )}
-//             <button className="btn-primary" onClick={next} disabled={loading}>
-//               {loading ? 'Creating…' : step === 2 ? 'Create Business' : 'Continue'}
-//               {!loading && <ArrowRight size={18} />}
-//             </button>
-//           </div>
-//         </div>
-
-//         <p className="text-center text-sm text-gray-500 mt-8">
-//           Already have an account?{' '}
-//           <a href="/login" className="text-primary font-medium hover:underline">
-//             Sign in
-//           </a>
-//         </p>
-//       </div>
-//     </div>
-//   );
-// }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   Check,
@@ -369,14 +28,12 @@ import { api } from "@/lib/api";
 import { APP_DOWNLOADS } from "@/lib/app-downloads";
 
 const STEPS = [
-  { title: "Account", subtitle: "Your personal details", icon: User },
-  { title: "Business", subtitle: "About your business", icon: Building2 },
-  { title: "Store", subtitle: "Your first location", icon: Store },
+  { title: "Account", icon: User },
+  { title: "Business", icon: Building2 },
+  { title: "Store", icon: Store },
 ];
 
 export default function SignupPage() {
-  const router = useRouter();
-
   const [step, setStep] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -410,21 +67,14 @@ export default function SignupPage() {
     country: "Nigeria",
   });
 
-  const updateAccount = (field: string, value: string) => {
+  const updateAccount = (field: string, value: string) =>
     setAccount((prev) => ({ ...prev, [field]: value }));
-  };
 
-  const updateBusiness = (field: string, value: string) => {
+  const updateBusiness = (field: string, value: string) =>
     setBusiness((prev) => ({ ...prev, [field]: value }));
-  };
 
-  const updateStore = (field: string, value: string) => {
+  const updateStore = (field: string, value: string) =>
     setStore((prev) => ({ ...prev, [field]: value }));
-  };
-
-  // ========================================
-  // VALIDATION
-  // ========================================
 
   const next = () => {
     setError(null);
@@ -440,14 +90,12 @@ export default function SignupPage() {
         setError("Please complete all required account fields.");
         return;
       }
-
       if (account.password.length < 8) {
-        setError("Your password must contain at least 8 characters.");
+        setError("Password must contain at least 8 characters.");
         return;
       }
-
       if (account.password !== account.confirmPassword) {
-        setError("Your passwords do not match.");
+        setError("Passwords do not match.");
         return;
       }
     }
@@ -465,17 +113,11 @@ export default function SignupPage() {
     setStep((prev) => prev + 1);
   };
 
-  // ========================================
-  // REGISTRATION
-  // Existing backend workflow preserved.
-  // ========================================
-
   const submit = async () => {
     setLoading(true);
     setError(null);
 
     try {
-      // STEP 1: REGISTER USER
       const regRes = await api.post("/auth/register", {
         firstName: account.firstName,
         lastName: account.lastName,
@@ -485,10 +127,8 @@ export default function SignupPage() {
       });
 
       const { accessToken } = regRes.data.data;
-
       localStorage.setItem("accessToken", accessToken);
 
-      // STEP 2: CREATE BUSINESS
       const bizRes = await api.post(
         "/businesses",
         {
@@ -496,11 +136,7 @@ export default function SignupPage() {
           category: business.category,
           currency: business.currency,
         },
-        {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        }
+        { headers: { Authorization: `Bearer ${accessToken}` } }
       );
 
       const biz = bizRes.data.data;
@@ -508,7 +144,6 @@ export default function SignupPage() {
         localStorage.setItem("activeBusinessId", biz._id);
       }
 
-      // STEP 3: CREATE FIRST STORE
       await api.post(
         "/stores",
         {
@@ -524,19 +159,13 @@ export default function SignupPage() {
             country: store.country,
           },
         },
-        {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        }
+        { headers: { Authorization: `Bearer ${accessToken}` } }
       );
 
       setDone(true);
-
     } catch (err: any) {
       setError(
-        err.response?.data?.message ||
-        "Registration failed. Please try again."
+        err.response?.data?.message || "Registration failed. Please try again."
       );
     } finally {
       setLoading(false);
@@ -544,310 +173,229 @@ export default function SignupPage() {
   };
 
   // ========================================
-  // SUCCESS SCREEN
+  // SUCCESS SCREEN (fits 1 viewport)
   // ========================================
-
   if (done) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#F7F7FF] px-5 py-16">
-
-        <div className="w-full max-w-xl rounded-3xl border border-gray-100 bg-white p-8 text-center shadow-2xl shadow-indigo-100 sm:p-12">
-
-          <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-green-50 text-green-600">
-            <CheckCircle2 size={52} />
+      <main className="flex min-h-screen items-center justify-center bg-[#F7F7FF] px-4 py-6 lg:h-screen lg:overflow-hidden">
+        <div className="w-full max-w-md rounded-2xl border border-gray-200/80 bg-white p-6 text-center shadow-xl shadow-indigo-100/50">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+            <CheckCircle2 size={32} />
           </div>
 
-          <span className="mt-8 inline-flex rounded-full bg-green-50 px-4 py-2 text-xs font-bold uppercase tracking-widest text-green-700">
-            Registration successful
+          <span className="mt-3 inline-flex rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-emerald-700">
+            Workspace Ready
           </span>
 
-          <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-[#172033]">
+          <h1 className="mt-2.5 text-2xl font-extrabold text-[#172033]">
             Welcome to Storler!
           </h1>
 
-          <p className="mt-5 leading-7 text-gray-500">
-            Your business{" "}
-            <strong className="text-[#172033]">{business.name}</strong>{" "}
-            has been created successfully. You're ready to start
-            organizing your business with Storler.
+          <p className="mt-2 text-xs leading-5 text-gray-500">
+            <strong className="text-[#172033]">{business.name}</strong> is live
+            and ready for sales, inventory, and team management.
           </p>
 
-          <div className="mt-8 rounded-2xl bg-[#F7F7FF] p-5 text-left">
-            <div className="flex items-center gap-3">
-              <div className="rounded-xl bg-indigo-100 p-3 text-[#5145CD]">
-                <Store size={23} />
-              </div>
-
-              <div>
-                <p className="text-xs text-gray-500">Your business</p>
-                <p className="font-bold text-[#172033]">
-                  {business.name}
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-5 space-y-3 border-t border-indigo-100 pt-5">
-              {[
-                "Account created",
-                "Business registered",
-                "First store created",
-              ].map((item) => (
-                <div key={item} className="flex items-center gap-3 text-sm text-gray-600">
-                  <CheckCircle2 size={17} className="text-green-600" />
-                  {item}
-                </div>
-              ))}
+          <div className="mt-4 rounded-xl bg-[#F7F7FF] p-3.5 text-left">
+            <div className="flex flex-wrap gap-2 text-xs text-gray-600">
+              {["Account created", "Business registered", "First store ready"].map(
+                (item) => (
+                  <span
+                    key={item}
+                    className="inline-flex items-center gap-1.5 rounded-md bg-white px-2.5 py-1 font-medium"
+                  >
+                    <CheckCircle2 size={13} className="text-emerald-600" />
+                    {item}
+                  </span>
+                )
+              )}
             </div>
           </div>
 
-          <div className="mt-9 text-left">
-            <h2 className="text-lg font-bold text-[#172033]">
-              Get the Storler app
-            </h2>
-
-            <p className="mt-2 text-sm leading-6 text-gray-500">
-              Download Storler to manage your business on the go.
-            </p>
-
-            <div className="mt-5 grid gap-3 sm:grid-cols-2">
-
-              <a
-                href={APP_DOWNLOADS.googlePlay}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-3 rounded-xl bg-[#172033] p-4 text-white transition hover:bg-gray-700"
-              >
-                <Play size={21} fill="white" />
-                <span className="text-left">
-                  <span className="block text-[10px] text-gray-300">
-                    GET IT ON
-                  </span>
-                  <span className="text-sm font-bold">
-                    Google Play
-                  </span>
-                </span>
-              </a>
-
-              <a
-                href={APP_DOWNLOADS.appleStore}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-3 rounded-xl bg-[#172033] p-4 text-white transition hover:bg-gray-700"
-              >
-                <Smartphone size={22} />
-                <span className="text-left">
-                  <span className="block text-[10px] text-gray-300">
-                    DOWNLOAD ON
-                  </span>
-                  <span className="text-sm font-bold">
-                    App Store
-                  </span>
-                </span>
-              </a>
-
-            </div>
-
+          <div className="mt-4 grid grid-cols-2 gap-2.5">
             <a
-              href={APP_DOWNLOADS.apk}
-              download
-              className="mt-4 flex items-center justify-center gap-2 rounded-xl border border-[#5145CD] bg-white p-4 text-sm font-bold text-[#5145CD] transition hover:bg-indigo-50"
+              href={APP_DOWNLOADS.googlePlay}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 rounded-lg bg-[#172033] px-3 py-2.5 text-xs font-bold text-white transition hover:bg-gray-800"
             >
-              <Download size={19} />
-              Download Android APK directly
+              <Play size={14} fill="white" />
+              Google Play
+            </a>
+            <a
+              href={APP_DOWNLOADS.appleStore}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 rounded-lg bg-[#172033] px-3 py-2.5 text-xs font-bold text-white transition hover:bg-gray-800"
+            >
+              <Smartphone size={14} />
+              App Store
             </a>
           </div>
 
           <a
-            href={process.env.NEXT_PUBLIC_ENTERPRISE_URL || "http://localhost:3001"}
-            className="mt-7 flex w-full items-center justify-center gap-3 rounded-xl bg-[#5145CD] px-6 py-4 font-bold text-white shadow-lg shadow-indigo-200 transition hover:bg-[#4035B5]"
+            href={APP_DOWNLOADS.apk}
+            download
+            className="mt-2.5 flex items-center justify-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50/50 py-2 text-xs font-bold text-[#5145CD] transition hover:bg-indigo-50"
           >
-            Go to your dashboard
-            <ArrowRight size={19} />
+            <Download size={14} />
+            Download Android APK directly
           </a>
 
-          <p className="mt-5 text-xs text-gray-400">
-            Account registered with {account.email}
-          </p>
+          <a
+            href={process.env.NEXT_PUBLIC_ENTERPRISE_URL || "http://localhost:3001"}
+            className="mt-4 flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#5145CD] px-4 text-sm font-bold text-white shadow-md shadow-indigo-200 transition hover:bg-[#4035B5]"
+          >
+            Open Dashboard
+            <ArrowRight size={16} />
+          </a>
 
+          <p className="mt-3 text-[11px] text-gray-400">
+            Registered as {account.email}
+          </p>
         </div>
       </main>
     );
   }
 
   // ========================================
-  // MAIN SIGNUP PAGE
+  // MAIN SIGNUP PAGE — 1 viewport desktop fit
   // ========================================
-
-  const CurrentIcon = STEPS[step].icon;
-
   return (
-    <main className="min-h-screen bg-[#F7F7FF]">
+    <main className="min-h-screen bg-[#F7F7FF] lg:h-screen lg:overflow-hidden">
+      <div className="grid min-h-screen lg:h-screen lg:grid-cols-[0.82fr_1.18fr]">
+        {/* LEFT BRANDING PANEL — compact */}
+        <aside className="relative hidden overflow-hidden bg-[#17152F] px-8 py-7 text-white lg:flex lg:flex-col lg:justify-between xl:px-11">
+          <div className="pointer-events-none absolute -right-32 top-10 h-80 w-80 rounded-full bg-indigo-500/20 blur-[90px]" />
+          <div className="pointer-events-none absolute -bottom-32 -left-32 h-72 w-72 rounded-full bg-purple-500/20 blur-[90px]" />
 
-      <div className="grid min-h-screen lg:grid-cols-[0.85fr_1.15fr]">
+          <div className="relative z-10 flex items-center justify-between">
+            <Link href="/" className="flex items-center gap-2.5">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#5145CD]">
+                <Sparkles size={18} />
+              </div>
+              <span className="text-xl font-extrabold tracking-tight">
+                storler<span className="text-indigo-400">.</span>
+              </span>
+            </Link>
 
-        {/* LEFT BRANDING */}
-        <aside className="relative hidden overflow-hidden bg-[#17152F] px-10 py-12 text-white lg:flex lg:flex-col lg:justify-between xl:px-16">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-200 transition hover:text-white"
+            >
+              <ArrowLeft size={14} />
+              Back
+            </Link>
+          </div>
 
-          <div className="absolute -right-40 top-20 h-[450px] w-[450px] rounded-full bg-indigo-500/20 blur-[100px]" />
-          <div className="absolute -bottom-40 -left-40 h-[450px] w-[450px] rounded-full bg-purple-500/20 blur-[100px]" />
-
-          <Link href="/" className="relative z-10 flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#5145CD]">
-              <Sparkles size={24} />
-            </div>
-
-            <span className="text-3xl font-extrabold">
-              storler<span className="text-indigo-400">.</span>
+          <div className="relative z-10 my-auto max-w-md py-4">
+            <span className="inline-flex rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-indigo-200">
+              Free forever plan
             </span>
-          </Link>
 
-          <div className="relative z-10 max-w-lg">
-
-            <span className="inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-indigo-200">
-              Start your journey
-            </span>
-
-            <h1 className="mt-8 text-5xl font-extrabold leading-tight xl:text-6xl">
-              Build a better way to manage your business.
+            <h1 className="mt-4 text-3xl font-extrabold leading-tight xl:text-[34px]">
+              Build a smarter way to run your business.
             </h1>
 
-            <p className="mt-7 text-lg leading-8 text-gray-300">
-              Join Storler and bring your business operations
-              together in one powerful platform.
+            <p className="mt-3 text-sm leading-6 text-gray-300">
+              Set up your account, business profile, and first store in under 2
+              minutes. No credit card required.
             </p>
 
-            <div className="mt-12 space-y-6">
-
+            <div className="mt-6 space-y-3.5">
               {[
                 {
                   icon: BarChart3,
-                  title: "Understand your business",
-                  text: "Make informed decisions with organized reports.",
+                  title: "Real-time POS & AI BI",
+                  text: "Live sales, margins, and AI insights grounded in your data.",
                 },
                 {
                   icon: Package,
-                  title: "Stay in control",
-                  text: "Manage products, sales and inventory.",
+                  title: "Multi-store & QR control",
+                  text: "Verify payments and stock releases with signed QR receipts.",
                 },
                 {
                   icon: ShieldCheck,
-                  title: "Grow with confidence",
-                  text: "Organize your business and your team.",
+                  title: "Studio, Catalogues & Quotes",
+                  text: "AI product photos, PDF catalogues, and 1-click quote conversion.",
                 },
               ].map((item) => {
                 const Icon = item.icon;
-
                 return (
-                  <div key={item.title} className="flex gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/10 text-indigo-300">
-                      <Icon size={22} />
+                  <div key={item.title} className="flex items-start gap-3">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/10 text-indigo-300">
+                      <Icon size={16} />
                     </div>
-
                     <div>
-                      <h3 className="font-bold">{item.title}</h3>
-                      <p className="mt-1 text-sm text-gray-400">
-                        {item.text}
-                      </p>
+                      <h3 className="text-xs font-bold text-white xl:text-sm">
+                        {item.title}
+                      </h3>
+                      <p className="mt-0.5 text-xs text-gray-400">{item.text}</p>
                     </div>
                   </div>
                 );
               })}
-
             </div>
-
           </div>
 
-          <p className="relative z-10 text-xs text-gray-500">
+          <p className="relative z-10 text-[11px] text-gray-500">
             © {new Date().getFullYear()} Storler. All rights reserved.
           </p>
         </aside>
 
-        {/* RIGHT SIGNUP */}
-        <section className="flex items-center justify-center px-4 py-10 sm:px-8 lg:px-12">
-
-          <div className="w-full max-w-[620px]">
-
-            {/* MOBILE BRAND */}
-            <Link href="/" className="mb-9 flex items-center gap-3 lg:hidden">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#5145CD] text-white">
-                <Sparkles size={22} />
-              </div>
-
-              <span className="text-2xl font-extrabold text-[#172033]">
-                storler<span className="text-[#5145CD]">.</span>
-              </span>
-            </Link>
-
-            {/* HEADER */}
-            <div className="mb-8">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#5145CD]">
-                Account registration
-              </span>
-
-              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#172033] sm:text-4xl">
-                Let's get you started.
-              </h2>
-
-              <p className="mt-3 text-sm leading-6 text-gray-500">
-                Create your account and set up your business
-                in just a few steps.
-              </p>
+        {/* RIGHT SIGNUP FORM — compact, fits 1 viewport */}
+        <section className="flex items-center justify-center px-4 py-5 sm:px-8">
+          <div className="w-full max-w-[540px]">
+            {/* Mobile Brand */}
+            <div className="mb-4 flex items-center justify-between lg:hidden">
+              <Link href="/" className="flex items-center gap-2">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#5145CD] text-white">
+                  <Sparkles size={16} />
+                </div>
+                <span className="text-lg font-extrabold text-[#172033]">
+                  storler<span className="text-[#5145CD]">.</span>
+                </span>
+              </Link>
+              <Link
+                href="/login"
+                className="text-xs font-bold text-[#5145CD] hover:underline"
+              >
+                Sign in
+              </Link>
             </div>
 
-            {/* PROGRESS INDICATOR */}
-            <div className="mb-8 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
-
-              <div className="mb-5 flex items-center justify-between">
-                <span className="text-sm font-bold text-[#172033]">
-                  Setup progress
-                </span>
-
-                <span className="text-xs font-bold text-[#5145CD]">
-                  Step {step + 1} of 3
-                </span>
+            {/* Compact Header + Inline Stepper */}
+            <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="text-xl font-extrabold tracking-tight text-[#172033] sm:text-2xl">
+                  Create your Storler account
+                </h2>
+                <p className="text-xs text-gray-500">
+                  Step {step + 1} of 3 —{" "}
+                  {step === 0
+                    ? "Your personal account"
+                    : step === 1
+                    ? "Business details"
+                    : "First store location"}
+                </p>
               </div>
 
-              <div className="mb-6 h-1.5 overflow-hidden rounded-full bg-gray-100">
-                <div
-                  className="h-full rounded-full bg-[#5145CD] transition-all duration-500"
-                  style={{ width: `${((step + 1) / 3) * 100}%` }}
-                />
-              </div>
-
-              <div className="grid grid-cols-3 gap-2">
+              <div className="flex items-center gap-1.5">
                 {STEPS.map((item, i) => {
                   const Icon = item.icon;
-
                   return (
-                    <div key={item.title} className="flex flex-col items-center gap-2 text-center">
-
-                      <div
-                        className={`flex h-11 w-11 items-center justify-center rounded-xl transition ${
-                          i < step
-                            ? "bg-green-100 text-green-600"
-                            : i === step
-                            ? "bg-[#5145CD] text-white shadow-lg shadow-indigo-200"
-                            : "bg-gray-100 text-gray-400"
-                        }`}
-                      >
-                        {i < step ? (
-                          <Check size={20} />
-                        ) : (
-                          <Icon size={20} />
-                        )}
-                      </div>
-
-                      <div>
-                        <p className={`text-xs font-bold ${
-                          i === step ? "text-[#5145CD]" : "text-gray-600"
-                        }`}>
-                          {item.title}
-                        </p>
-                        <p className="hidden text-[10px] text-gray-400 sm:block">
-                          {item.subtitle}
-                        </p>
-                      </div>
-
+                    <div
+                      key={item.title}
+                      className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold transition ${
+                        i < step
+                          ? "bg-emerald-100 text-emerald-700"
+                          : i === step
+                          ? "bg-[#5145CD] text-white"
+                          : "bg-gray-200/70 text-gray-500"
+                      }`}
+                    >
+                      {i < step ? <Check size={12} /> : <Icon size={12} />}
+                      <span className="hidden sm:inline">{item.title}</span>
                     </div>
                   );
                 })}
@@ -855,12 +403,11 @@ export default function SignupPage() {
             </div>
 
             {/* FORM CARD */}
-            <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-xl shadow-indigo-100/40 sm:p-9">
-
+            <div className="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-lg shadow-indigo-100/40 sm:p-6">
               {error && (
                 <div
                   role="alert"
-                  className="mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+                  className="mb-4 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700"
                 >
                   {error}
                 </div>
@@ -868,26 +415,16 @@ export default function SignupPage() {
 
               {/* STEP 1: ACCOUNT */}
               {step === 0 && (
-                <div>
-                  <div className="mb-7">
-                    <h3 className="text-xl font-extrabold text-[#172033]">
-                      Create your account
-                    </h3>
-                    <p className="mt-2 text-sm text-gray-500">
-                      First, let's get to know you.
-                    </p>
-                  </div>
-
-                  <div className="grid gap-5 sm:grid-cols-2">
-
+                <div className="space-y-3">
+                  <div className="grid gap-3 sm:grid-cols-2">
                     <Field label="First name" required icon={User}>
                       <input
                         autoComplete="given-name"
                         required
                         value={account.firstName}
                         onChange={(e) => updateAccount("firstName", e.target.value)}
-                        placeholder="First name"
-                        className="signup-input"
+                        placeholder="e.g. Chinedu"
+                        className="auth-input-icon"
                       />
                     </Field>
 
@@ -897,14 +434,13 @@ export default function SignupPage() {
                         required
                         value={account.lastName}
                         onChange={(e) => updateAccount("lastName", e.target.value)}
-                        placeholder="Last name"
-                        className="signup-input"
+                        placeholder="e.g. Okafor"
+                        className="auth-input-icon"
                       />
                     </Field>
-
                   </div>
 
-                  <div className="mt-5">
+                  <div className="grid gap-3 sm:grid-cols-2">
                     <Field label="Email address" required icon={Mail}>
                       <input
                         type="email"
@@ -912,13 +448,11 @@ export default function SignupPage() {
                         required
                         value={account.email}
                         onChange={(e) => updateAccount("email", e.target.value)}
-                        placeholder="you@example.com"
-                        className="signup-input"
+                        placeholder="you@company.com"
+                        className="auth-input-icon"
                       />
                     </Field>
-                  </div>
 
-                  <div className="mt-5">
                     <Field label="Phone number" icon={Phone}>
                       <input
                         type="tel"
@@ -926,61 +460,60 @@ export default function SignupPage() {
                         value={account.phone}
                         onChange={(e) => updateAccount("phone", e.target.value)}
                         placeholder="+234 801 234 5678"
-                        className="signup-input"
+                        className="auth-input-icon"
                       />
                     </Field>
                   </div>
 
-                  <div className="mt-5">
+                  <div className="grid gap-3 sm:grid-cols-2">
                     <Field label="Password" required icon={Lock}>
-                      <div className="relative">
-                        <input
-                          type={showPassword ? "text" : "password"}
-                          autoComplete="new-password"
-                          required
-                          value={account.password}
-                          onChange={(e) => updateAccount("password", e.target.value)}
-                          placeholder="Create a strong password"
-                          className="signup-input pr-12"
-                        />
-
-                        <button
-                          type="button"
-                          onClick={() => setShowPassword(!showPassword)}
-                          aria-label={showPassword ? "Hide password" : "Show password"}
-                          className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#5145CD]"
-                        >
-                          {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
-                        </button>
-                      </div>
-                      <p className="mt-2 text-xs text-gray-400">
-                        Use at least 8 characters.
-                      </p>
+                      <input
+                        type={showPassword ? "text" : "password"}
+                        autoComplete="new-password"
+                        required
+                        value={account.password}
+                        onChange={(e) => updateAccount("password", e.target.value)}
+                        placeholder="Min. 8 characters"
+                        className="auth-input-icon pr-10"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword(!showPassword)}
+                        aria-label={showPassword ? "Hide password" : "Show password"}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#5145CD]"
+                      >
+                        {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
+                      </button>
                     </Field>
-                  </div>
 
-                  <div className="mt-5">
                     <Field label="Confirm password" required icon={Lock}>
-                      <div className="relative">
-                        <input
-                          type={showConfirmPassword ? "text" : "password"}
-                          autoComplete="new-password"
-                          required
-                          value={account.confirmPassword}
-                          onChange={(e) => updateAccount("confirmPassword", e.target.value)}
-                          placeholder="Confirm your password"
-                          className="signup-input pr-12"
-                        />
-
-                        <button
-                          type="button"
-                          onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                          aria-label={showConfirmPassword ? "Hide password" : "Show password"}
-                          className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#5145CD]"
-                        >
-                          {showConfirmPassword ? <EyeOff size={19} /> : <Eye size={19} />}
-                        </button>
-                      </div>
+                      <input
+                        type={showConfirmPassword ? "text" : "password"}
+                        autoComplete="new-password"
+                        required
+                        value={account.confirmPassword}
+                        onChange={(e) =>
+                          updateAccount("confirmPassword", e.target.value)
+                        }
+                        placeholder="Re-enter password"
+                        className="auth-input-icon pr-10"
+                      />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setShowConfirmPassword(!showConfirmPassword)
+                        }
+                        aria-label={
+                          showConfirmPassword ? "Hide password" : "Show password"
+                        }
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#5145CD]"
+                      >
+                        {showConfirmPassword ? (
+                          <EyeOff size={15} />
+                        ) : (
+                          <Eye size={15} />
+                        )}
+                      </button>
                     </Field>
                   </div>
                 </div>
@@ -988,173 +521,125 @@ export default function SignupPage() {
 
               {/* STEP 2: BUSINESS */}
               {step === 1 && (
-                <div>
-                  <div className="mb-7">
-                    <h3 className="text-xl font-extrabold text-[#172033]">
-                      Tell us about your business
-                    </h3>
-                    <p className="mt-2 text-sm text-gray-500">
-                      Customize your Storler workspace.
-                    </p>
-                  </div>
-
-                  <div className="mb-6 rounded-xl bg-indigo-50 p-5">
-                    <div className="flex items-center gap-3">
-                      <div className="rounded-xl bg-white p-3 text-[#5145CD]">
-                        <Building2 size={24} />
-                      </div>
-                      <div>
-                        <p className="font-bold text-[#172033]">
-                          Business profile
-                        </p>
-                        <p className="text-xs text-gray-500">
-                          You can manage your settings later.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
+                <div className="space-y-3.5">
                   <Field label="Business name" required icon={Store}>
                     <input
                       required
                       value={business.name}
                       onChange={(e) => updateBusiness("name", e.target.value)}
-                      placeholder="e.g. ABC Supermarket"
-                      className="signup-input"
+                      placeholder="e.g. PrimeMart Superstore"
+                      className="auth-input-icon"
                     />
                   </Field>
 
-                  <div className="mt-6">
+                  <div className="grid gap-3 sm:grid-cols-2">
                     <Field label="Business category" required icon={Building2}>
                       <select
                         value={business.category}
-                        onChange={(e) => updateBusiness("category", e.target.value)}
-                        className="signup-input"
+                        onChange={(e) =>
+                          updateBusiness("category", e.target.value)
+                        }
+                        className="auth-input-icon"
                       >
                         <option value="retail">Retail Shop</option>
                         <option value="supermarket">Supermarket</option>
                         <option value="wholesale">Wholesale</option>
-                        <option value="pharmacy">Pharmacy</option>
-                        <option value="fashion">Fashion</option>
+                        <option value="pharmacy">Pharmacy & Healthcare</option>
+                        <option value="fashion">Fashion & Lifestyle</option>
                         <option value="electronics">Electronics</option>
                         <option value="distributor">Distributor</option>
                         <option value="other">Other</option>
                       </select>
                     </Field>
-                  </div>
 
-                  <div className="mt-6">
-                    <Field label="Business currency" required icon={Building2}>
+                    <Field label="Currency" required icon={Building2}>
                       <select
                         value={business.currency}
-                        onChange={(e) => updateBusiness("currency", e.target.value)}
-                        className="signup-input"
+                        onChange={(e) =>
+                          updateBusiness("currency", e.target.value)
+                        }
+                        className="auth-input-icon"
                       >
                         <option value="NGN">Nigerian Naira (₦)</option>
                         <option value="USD">US Dollar ($)</option>
                         <option value="GBP">British Pound (£)</option>
                         <option value="EUR">Euro (€)</option>
-                        <option value="KES">Kenyan Shilling</option>
-                        <option value="GHS">Ghanaian Cedi</option>
+                        <option value="KES">Kenyan Shilling (KSh)</option>
+                        <option value="GHS">Ghanaian Cedi (₵)</option>
                       </select>
                     </Field>
+                  </div>
+
+                  <div className="rounded-lg bg-indigo-50/70 px-3.5 py-2.5 text-xs text-gray-600">
+                    You can customize logos, brand colours, tax rates, and add
+                    more branches anytime in settings.
                   </div>
                 </div>
               )}
 
               {/* STEP 3: STORE */}
               {step === 2 && (
-                <div>
-                  <div className="mb-7">
-                    <h3 className="text-xl font-extrabold text-[#172033]">
-                      Set up your first store
-                    </h3>
-                    <p className="mt-2 text-sm text-gray-500">
-                      Add the first location for {business.name}.
-                    </p>
-                  </div>
-
-                  <div className="mb-6 rounded-xl bg-indigo-50 p-5">
-                    <div className="flex items-center gap-3">
-                      <div className="rounded-xl bg-white p-3 text-[#5145CD]">
-                        <MapPin size={23} />
-                      </div>
-                      <div>
-                        <p className="font-bold text-[#172033]">
-                          First store location
-                        </p>
-                        <p className="text-xs text-gray-500">
-                          You can add more stores later.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="grid gap-5 sm:grid-cols-2">
-
+                <div className="space-y-3">
+                  <div className="grid gap-3 sm:grid-cols-2">
                     <Field label="Store name" required icon={Store}>
                       <input
                         value={store.name}
                         onChange={(e) => updateStore("name", e.target.value)}
                         placeholder="Main Store"
-                        className="signup-input"
+                        className="auth-input-icon"
                       />
                     </Field>
 
                     <Field label="Store code" icon={Building2}>
                       <input
                         value={store.code}
-                        onChange={(e) => updateStore("code", e.target.value.toUpperCase())}
+                        onChange={(e) =>
+                          updateStore("code", e.target.value.toUpperCase())
+                        }
                         placeholder="MAIN"
-                        className="signup-input uppercase"
+                        className="auth-input-icon uppercase"
                       />
                     </Field>
-
                   </div>
 
-                  <div className="mt-5">
+                  <div className="grid gap-3 sm:grid-cols-2">
                     <Field label="Store phone" icon={Phone}>
                       <input
                         type="tel"
                         value={store.phone}
                         onChange={(e) => updateStore("phone", e.target.value)}
-                        placeholder="Store contact number"
-                        className="signup-input"
+                        placeholder="+234 801 234 5678"
+                        className="auth-input-icon"
                       />
                     </Field>
-                  </div>
 
-                  <div className="mt-5">
                     <Field label="Store email" icon={Mail}>
                       <input
                         type="email"
                         value={store.email}
                         onChange={(e) => updateStore("email", e.target.value)}
-                        placeholder="store@example.com"
-                        className="signup-input"
+                        placeholder="store@company.com"
+                        className="auth-input-icon"
                       />
                     </Field>
                   </div>
 
-                  <div className="mt-6">
-                    <Field label="Street address" icon={MapPin}>
-                      <input
-                        value={store.street}
-                        onChange={(e) => updateStore("street", e.target.value)}
-                        placeholder="Enter street address"
-                        className="signup-input"
-                      />
-                    </Field>
-                  </div>
+                  <Field label="Street address" icon={MapPin}>
+                    <input
+                      value={store.street}
+                      onChange={(e) => updateStore("street", e.target.value)}
+                      placeholder="14 Admiralty Way, Lekki"
+                      className="auth-input-icon"
+                    />
+                  </Field>
 
-                  <div className="mt-5 grid gap-5 sm:grid-cols-2">
-
+                  <div className="grid gap-3 sm:grid-cols-3">
                     <Field label="City">
                       <input
                         value={store.city}
                         onChange={(e) => updateStore("city", e.target.value)}
-                        placeholder="City"
-                        className="signup-input"
+                        placeholder="Lagos"
+                        className="auth-input-plain"
                       />
                     </Field>
 
@@ -1162,29 +647,25 @@ export default function SignupPage() {
                       <input
                         value={store.state}
                         onChange={(e) => updateStore("state", e.target.value)}
-                        placeholder="State"
-                        className="signup-input"
+                        placeholder="Lagos"
+                        className="auth-input-plain"
                       />
                     </Field>
 
-                  </div>
-
-                  <div className="mt-5">
                     <Field label="Country">
                       <input
                         value={store.country}
                         onChange={(e) => updateStore("country", e.target.value)}
-                        placeholder="Country"
-                        className="signup-input"
+                        placeholder="Nigeria"
+                        className="auth-input-plain"
                       />
                     </Field>
                   </div>
                 </div>
               )}
 
-              {/* NAVIGATION BUTTONS */}
-              <div className="mt-9 flex items-center justify-between gap-4 border-t border-gray-100 pt-7">
-
+              {/* ACTIONS */}
+              <div className="mt-5 flex items-center justify-between gap-3 border-t border-gray-100 pt-4">
                 {step > 0 ? (
                   <button
                     type="button"
@@ -1193,17 +674,18 @@ export default function SignupPage() {
                       setStep((prev) => prev - 1);
                     }}
                     disabled={loading}
-                    className="inline-flex items-center gap-2 rounded-xl border border-gray-200 px-5 py-3.5 text-sm font-bold text-gray-700 transition hover:border-[#5145CD] hover:text-[#5145CD] disabled:opacity-50"
+                    className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-gray-200 px-4 text-xs font-bold text-gray-700 transition hover:border-[#5145CD] hover:text-[#5145CD] disabled:opacity-50"
                   >
-                    <ArrowLeft size={17} />
+                    <ArrowLeft size={15} />
                     Back
                   </button>
                 ) : (
                   <Link
                     href="/login"
-                    className="text-sm font-semibold text-gray-500 transition hover:text-[#5145CD]"
+                    className="text-xs font-semibold text-gray-500 transition hover:text-[#5145CD]"
                   >
-                    Already registered?
+                    Already have an account?{" "}
+                    <span className="font-bold text-[#5145CD]">Sign in</span>
                   </Link>
                 )}
 
@@ -1211,103 +693,80 @@ export default function SignupPage() {
                   type="button"
                   onClick={next}
                   disabled={loading}
-                  className="inline-flex items-center justify-center gap-3 rounded-xl bg-[#5145CD] px-7 py-4 text-sm font-bold text-white shadow-lg shadow-indigo-200 transition hover:-translate-y-0.5 hover:bg-[#4035B5] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#5145CD] px-5 text-xs font-bold text-white shadow-md shadow-indigo-200 transition hover:bg-[#4035B5] disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
                 >
                   {loading
-                    ? "Creating your account..."
+                    ? "Creating..."
                     : step === 2
                     ? "Create my business"
-                    : "Continue"
-                  }
-
-                  {!loading && <ArrowRight size={18} />}
+                    : "Continue"}
+                  {!loading && <ArrowRight size={15} />}
                 </button>
-
               </div>
-
             </div>
-
-            {/* FOOTER */}
-            <div className="mt-7 flex flex-col items-center justify-between gap-4 text-center text-xs text-gray-400 sm:flex-row">
-
-              <p>
-                © {new Date().getFullYear()} Storler.
-              </p>
-
-              <p className="flex items-center gap-2">
-                <ShieldCheck size={15} />
-                Your information is protected.
-              </p>
-
-              <Link href="/privacy" className="hover:text-[#5145CD]">
-                Privacy policy
-              </Link>
-
-            </div>
-
           </div>
         </section>
       </div>
 
-      {/* INPUT STYLES */}
+      {/* INPUT STYLES — generous left padding when icon is present so placeholders never overlap */}
       <style jsx global>{`
-        .signup-input {
+        .auth-input-icon,
+        .auth-input-plain {
           width: 100%;
-          min-height: 50px;
+          height: 40px;
           border: 1px solid #e5e7eb;
-          border-radius: 12px;
-          background: white;
-          padding: 13px 15px;
-          font-size: 14px;
+          border-radius: 8px;
+          background: #ffffff;
+          font-size: 13.5px;
           color: #172033;
           outline: none;
-          transition: all 0.2s ease;
+          transition: border-color 0.15s ease, box-shadow 0.15s ease;
         }
-
-        .signup-input::placeholder {
+        .auth-input-icon {
+          padding: 0 12px 0 38px;
+        }
+        .auth-input-plain {
+          padding: 0 12px;
+        }
+        .auth-input-icon::placeholder,
+        .auth-input-plain::placeholder {
           color: #9ca3af;
+          opacity: 1;
         }
-
-        .signup-input:focus {
-          border-color: #5145CD;
-          box-shadow: 0 0 0 4px rgba(81, 69, 205, 0.10);
-        }
-
-        .signup-input:disabled {
-          opacity: 0.6;
-          cursor: not-allowed;
+        .auth-input-icon:focus,
+        .auth-input-plain:focus {
+          border-color: #5145cd;
+          box-shadow: 0 0 0 3px rgba(81, 69, 205, 0.12);
         }
       `}</style>
-
     </main>
   );
 }
-
-// ========================================
-// REUSABLE FORM FIELD
-// ========================================
 
 function Field({
   label,
   children,
   required = false,
   icon: Icon,
-}: any) {
+}: {
+  label: string;
+  children: React.ReactNode;
+  required?: boolean;
+  icon?: any;
+}) {
   return (
     <div className="w-full">
-      <label className="mb-2 block text-sm font-bold text-gray-700">
+      <label className="mb-1 block text-xs font-bold text-gray-700">
         {label}
-        {required && <span className="ml-1 text-red-500">*</span>}
+        {required && <span className="ml-0.5 text-red-500">*</span>}
       </label>
-
       <div className="relative">
         {Icon && (
           <Icon
-            size={17}
-            className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+            size={15}
+            className="pointer-events-none absolute left-3 top-1/2 z-10 -translate-y-1/2 text-gray-400"
           />
         )}
-
         {children}
       </div>
     </div>

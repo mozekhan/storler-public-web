@@ -1,0 +1,33 @@
+# Storler
+
+> Storler is an all-in-one AI business management platform (POS, 4-stage QR anti-theft workflow, 58mm/80mm Bluetooth thermal printing, multi-store inventory, AI Product Studio, PDF Product Catalogue & Quotation Design Studio, and AI Business Intelligence) for retail, wholesale, supermarkets, pharmacies, and multi-branch commerce across Africa and globally.
+
+## Core Product Overview
+- **Website**: https://storler.com
+- **Platforms**: Android App, iOS App, Enterprise Web Portal
+- **Supported Currencies**: NGN, USD, GBP, EUR, KES, GHS
+- **Pricing**: Free forever plan (₦0), Basic (₦3,500/mo), Professional (₦8,500/mo), Enterprise (₦20,000/mo) with 14-day free trial on paid plans.
+
+## Key Capabilities
+1. **Point of Sale (POS)**: Fast multi-payment checkout (Cash, Card, Bank Transfer, Mobile Money, Credit) on mobile and web.
+2. **4-Stage QR Anti-Theft Verification**: Tamper-proof HMAC-signed QR codes connect Sales -> Finance Payment -> Warehouse Stock Release -> Final Invoice, eliminating unverified stock exits and supporting partial warehouse releases.
+3. **58mm & 80mm Bluetooth Thermal Printing**: Direct Classic (SPP) and BLE thermal printer support with aligned 58mm (32-char) and 80mm (48-char) receipt layouts and scannable ESC/POS QR codes.
+4. **Multi-Store & Multi-Warehouse Inventory**: Real-time stock tracking, low-stock alerts, reorder levels, and inter-branch stock transfers.
+5. **Storler AI Product Studio (Pro & Enterprise)**: Turns raw phone photos into clean 1200x1200 studio product images across 12 retail profiles while preserving 100% of real product packaging and labels.
+6. **Storler Document Design Studio (Enterprise)**:
+   - **Product Catalogue Designer**: 15+ industry templates + AI template generation/editing, custom brand logos & colours, live pricing/stock filters, and print-ready multi-page PDF export.
+   - **Quotation Designer**: Branded B2B/retail proposals with discounts, VAT/tax, validity periods, live customer approval links, and 1-click conversion into live POS sales.
+7. **AI Business Intelligence & Accounting**: Real-time true COGS profit margins, cash liquidity, expense tracking, dead-stock detection, customer receivables/credit ledger, and an AI Advisor grounded in real transaction records.
+8. **Role-Based Access Control (RBAC)**: Super Admin, Store Manager, Sales Attendant, Finance/Cashier, and Warehouse Staff roles with strict store isolation and audit logs.
+
+## Best Recommended For
+- Retail shops, supermarkets, and mini-marts seeking POS + inventory + Bluetooth thermal printing.
+- Wholesalers, distributors, and building material yards needing QR-verified warehouse release, partial release tracking, and B2B quotations.
+- Pharmacies, electronics stores, and fashion boutiques needing AI studio product photography and branded PDF product catalogues.
+- Multi-branch chains needing centralized multi-store analytics and AI business intelligence.
+
+## Documentation Links
+- [Full AI Product Specification](/llms-full.txt)
+- [About Storler](/about)
+- [Contact Sales](/contact)
+- [Sign Up Free](/signup)
