@@ -6,5 +6,5 @@ export const APP_DOWNLOADS = {
   appleStore:
     "https://apps.apple.com/app/idYOUR_APP_ID",
 
-  apk: "/downloads/storler.apk",
+  apk: "/public/downloads/storler.apk",
 };
