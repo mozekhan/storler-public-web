@@ -5,18 +5,18 @@ import { useState } from "react";
 import {
   Menu,
   X,
-  Sparkles,
   ArrowRight,
   ChevronRight,
   Download,
 } from "lucide-react";
+import { StorlerLogo } from "@/components/StorlerLogo";
 
 const links = [
   { href: "/#features", label: "Features" },
-  { href: "/#how-it-works", label: "How it works" },
+  { href: "/#pricing-engine", label: "Pricing Engine" },
   { href: "/#industries", label: "Industries" },
-  { href: "/#pricing", label: "Pricing" },
-  { href: "/#faq", label: "FAQ" },
+  { href: "/#pricing", label: "Plans" },
+  { href: "/resources", label: "Resources" },
 ];
 
 export function PublicNav() {
@@ -29,20 +29,9 @@ export function PublicNav() {
         <Link
           href="/"
           onClick={() => setOpen(false)}
-          className="flex items-center gap-2.5"
+          className="flex items-center"
         >
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#5145CD] text-white shadow-sm shadow-indigo-200">
-            <Sparkles size={17} />
-          </div>
-
-          <div className="leading-none">
-            <span className="block text-lg font-extrabold tracking-tight text-[#172033]">
-              storler<span className="text-[#5145CD]">.</span>
-            </span>
-            <span className="block text-[9px] font-semibold tracking-widest text-gray-400">
-              AI BUSINESS OS
-            </span>
-          </div>
+          <StorlerLogo variant="icon" size={34} showWordmark subtitle="AI BUSINESS OS" theme="light" />
         </Link>
 
         {/* DESKTOP NAVIGATION */}

@@ -1,12 +1,12 @@
 import Link from "next/link";
 import {
-  Sparkles,
   ArrowUpRight,
   Download,
   Play,
   Smartphone,
 } from "lucide-react";
 import { APP_DOWNLOADS } from "@/lib/app-downloads";
+import { StorlerLogo } from "@/components/StorlerLogo";
 
 export function PublicFooter() {
   return (
@@ -15,13 +15,8 @@ export function PublicFooter() {
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-5">
           {/* BRAND */}
           <div className="lg:col-span-2">
-            <Link href="/" className="inline-flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#5145CD] text-white">
-                <Sparkles size={18} />
-              </div>
-              <span className="text-xl font-extrabold tracking-tight text-white">
-                storler<span className="text-indigo-400">.</span>
-              </span>
+            <Link href="/" className="inline-flex items-center">
+              <StorlerLogo variant="icon" size={38} showWordmark subtitle="AI BUSINESS OS" theme="dark" />
             </Link>
 
             <p className="mt-3 max-w-sm text-xs leading-6 text-gray-400">
@@ -70,10 +65,10 @@ export function PublicFooter() {
             </h3>
             <ul className="space-y-2 text-xs text-gray-400">
               <li><a href="/#features" className="transition hover:text-indigo-300">Features</a></li>
-              <li><a href="/#how-it-works" className="transition hover:text-indigo-300">How it works</a></li>
+              <li><a href="/#pricing-engine" className="transition hover:text-indigo-300">Universal Pricing Engine</a></li>
               <li><a href="/#industries" className="transition hover:text-indigo-300">Industries</a></li>
-              <li><a href="/#pricing" className="transition hover:text-indigo-300">Pricing</a></li>
-              <li><a href="/#faq" className="transition hover:text-indigo-300">FAQ</a></li>
+              <li><a href="/#pricing" className="transition hover:text-indigo-300">Subscription Plans</a></li>
+              <li><Link href="/resources" className="transition hover:text-indigo-300">Resources &amp; User Manual</Link></li>
             </ul>
           </div>
 
@@ -100,6 +95,7 @@ export function PublicFooter() {
               <li><Link href="/signup" className="transition hover:text-indigo-300">Create free account</Link></li>
               <li><Link href="/login" className="transition hover:text-indigo-300">Sign in</Link></li>
               <li><a href="/#download" className="transition hover:text-indigo-300">Mobile app</a></li>
+              <li><a href="/docs/Storler-User-Manual.pdf" download="Storler-User-Manual.pdf" className="transition hover:text-emerald-300">Download User Manual (PDF)</a></li>
             </ul>
 
             <Link

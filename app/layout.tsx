@@ -6,6 +6,18 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://storler.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: [
+      { url: "/storler-brand-assets/png/favicon.ico" },
+      { url: "/storler-brand-assets/png/storler-icon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/storler-brand-assets/png/storler-icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: [
+      { url: "/storler-brand-assets/png/storler-icon-180.png", sizes: "180x180", type: "image/png" },
+    ],
+    shortcut: "/storler-brand-assets/png/favicon.ico",
+  },
   alternates: {
     canonical: "/",
   },

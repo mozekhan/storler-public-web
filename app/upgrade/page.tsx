@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useState, Suspense } from "react";
+import { useEffect, useState, Suspense, useCallback } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
-  Sparkles,
   Smartphone,
   Crown,
   Download,
@@ -13,19 +12,63 @@ import {
   ArrowLeft,
   ShieldCheck,
   Globe,
+  RefreshCw,
+  Building2,
 } from "lucide-react";
+import { StorlerLogo } from "@/components/StorlerLogo";
+import { APP_DOWNLOADS } from "@/lib/app-downloads";
+import { api } from "@/lib/api";
 
-const PLAY_STORE_URL = process.env.NEXT_PUBLIC_PLAY_STORE_URL || "";
-const APP_STORE_URL = process.env.NEXT_PUBLIC_APP_STORE_URL || "";
-const DIRECT_APK_URL = process.env.NEXT_PUBLIC_DIRECT_APK_URL || "";
 const UPGRADE_URL = process.env.NEXT_PUBLIC_UPGRADE_URL || "/#pricing";
+const ENTERPRISE_URL =
+  process.env.NEXT_PUBLIC_ENTERPRISE_URL || "http://localhost:3001";
 
 function UpgradeContent() {
   const searchParams = useSearchParams();
   const [userName, setUserName] = useState("");
   const [businessName, setBusinessName] = useState("");
-  const [planCode, setPlanCode] = useState(searchParams.get("plan") || "FREE");
-  const [subStatus, setSubStatus] = useState(searchParams.get("status") || "ACTIVE");
+  const [planCode, setPlanCode] = useState(
+    (searchParams.get("plan") || "FREE").toUpperCase()
+  );
+  const [subStatus, setSubStatus] = useState(
+    (searchParams.get("status") || "ACTIVE").toUpperCase()
+  );
+  const [businesses, setBusinesses] = useState<any[]>([]);
+  const [activeBusinessId, setActiveBusinessId] = useState("");
+  const [checking, setChecking] = useState(false);
+  const [switching, setSwitching] = useState(false);
+
+  const recheckSubscription = useCallback(async (bizId?: string) => {
+    const token =
+      typeof window !== "undefined" ? localStorage.getItem("accessToken") : null;
+    if (!token) return;
+    setChecking(true);
+    try {
+      const targetBiz = bizId || localStorage.getItem("activeBusinessId") || "";
+      const res = await api.get("/subscriptions/current", {
+        headers: targetBiz ? { "x-business-id": targetBiz } : undefined,
+      });
+      const d = res.data?.data || {};
+      const sub = d.subscription || {};
+      const plan = d.plan || {};
+      const code = String(plan.code || sub.planCode || "FREE").toUpperCase();
+      const st = String(sub.status || "ACTIVE").toUpperCase();
+      setPlanCode(code);
+      setSubStatus(st);
+      const isEnterpriseActive =
+        ["ACTIVE", "TRIAL", "PAST_DUE"].includes(st) &&
+        (plan.features?.enterpriseDashboard === true ||
+          code === "ENTERPRISE" ||
+          code.startsWith("ENTERPRISE"));
+      if (isEnterpriseActive) {
+        window.location.href = ENTERPRISE_URL;
+      }
+    } catch {
+      // stay on gate page
+    } finally {
+      setChecking(false);
+    }
+  }, []);
 
   useEffect(() => {
     try {
@@ -38,219 +81,268 @@ function UpgradeContent() {
       const rawSub = localStorage.getItem("storlerSubscription");
       if (rawSub) {
         const parsed = JSON.parse(rawSub);
-        if (parsed.planCode) setPlanCode(parsed.planCode);
-        if (parsed.status) setSubStatus(parsed.status);
+        if (parsed.planCode) setPlanCode(String(parsed.planCode).toUpperCase());
+        if (parsed.status) setSubStatus(String(parsed.status).toUpperCase());
+      }
+      const savedBizId = localStorage.getItem("activeBusinessId") || "";
+      setActiveBusinessId(savedBizId);
+
+      const token = localStorage.getItem("accessToken");
+      if (token) {
+        api
+          .get("/businesses")
+          .then((res) => {
+            const list =
+              res.data?.data?.businesses ||
+              (Array.isArray(res.data?.data) ? res.data.data : []);
+            setBusinesses(list);
+            if (!savedBizId && list[0]?._id) {
+              setActiveBusinessId(list[0]._id);
+            }
+          })
+          .catch(() => {});
       }
     } catch {}
   }, []);
 
-  const isExpired = subStatus === "EXPIRED" || subStatus === "NONE";
+  const handleSwitchBusiness = async (nextBizId: string) => {
+    if (!nextBizId || nextBizId === activeBusinessId) return;
+    setSwitching(true);
+    try {
+      await api.post("/users/switch-business", { businessId: nextBizId });
+      localStorage.setItem("activeBusinessId", nextBizId);
+      setActiveBusinessId(nextBizId);
+      const found = businesses.find((b) => String(b._id) === String(nextBizId));
+      if (found?.name) setBusinessName(found.name);
+      await recheckSubscription(nextBizId);
+    } catch {
+      // keep current state
+    } finally {
+      setSwitching(false);
+    }
+  };
 
-  const renderDownloadButton = (
+  const isExpired = subStatus === "EXPIRED" || subStatus === "CANCELLED";
+
+  const renderDownloadBtn = (
     label: string,
     sublabel: string,
-    href: string,
-    variant: "dark" | "indigo" | "outline"
-  ) => {
-    const baseClasses =
-      variant === "indigo"
-        ? "bg-[#5145CD] text-white hover:bg-[#4035B5] shadow-md shadow-indigo-200"
-        : variant === "dark"
-        ? "bg-[#17152F] text-white hover:bg-[#242147]"
-        : "border-2 border-indigo-200 bg-indigo-50/70 text-[#4035B5] hover:bg-indigo-100";
-
-    if (!href) {
-      return (
-        <button
-          type="button"
-          onClick={() =>
-            alert(
-              `${label} link is not configured yet. Please check back shortly or contact Storler support.`
-            )
-          }
-          className={`flex w-full items-center justify-between rounded-xl px-4 py-3.5 text-left transition ${baseClasses}`}
+    url: string,
+    { primary = false, isApk = false }: { primary?: boolean; isApk?: boolean } = {}
+  ) => (
+    <a
+      href={url}
+      download={isApk ? "storler.apk" : undefined}
+      target={isApk ? undefined : "_blank"}
+      rel={isApk ? undefined : "noopener noreferrer"}
+      className={`flex items-center justify-between gap-3 rounded-xl px-4 py-3.5 transition ${
+        primary
+          ? "bg-[#5145CD] text-white hover:bg-[#4035B5] shadow-md shadow-indigo-200"
+          : "border border-gray-200 bg-white text-gray-900 hover:border-indigo-300 hover:bg-indigo-50/40"
+      }`}
+    >
+      <div className="flex items-center gap-3">
+        <div
+          className={`flex h-9 w-9 items-center justify-center rounded-lg ${
+            primary ? "bg-white/15" : "bg-indigo-50 text-[#5145CD]"
+          }`}
         >
-          <div className="flex items-center gap-3">
-            <Download size={18} className="shrink-0" />
-            <div>
-              <div className="text-sm font-bold leading-tight">{label}</div>
-              <div className="text-[11px] opacity-80">{sublabel}</div>
-            </div>
-          </div>
-          <ArrowRight size={16} className="shrink-0 opacity-80" />
-        </button>
-      );
-    }
-
-    return (
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`flex w-full items-center justify-between rounded-xl px-4 py-3.5 text-left transition ${baseClasses}`}
-      >
-        <div className="flex items-center gap-3">
-          <Download size={18} className="shrink-0" />
-          <div>
-            <div className="text-sm font-bold leading-tight">{label}</div>
-            <div className="text-[11px] opacity-80">{sublabel}</div>
-          </div>
+          <Download size={17} />
         </div>
-        <ArrowRight size={16} className="shrink-0 opacity-80" />
-      </a>
-    );
-  };
+        <div className="text-left">
+          <div className="text-sm font-bold leading-tight">{label}</div>
+          <div className="text-[11px] opacity-80">{sublabel}</div>
+        </div>
+      </div>
+      <ArrowRight size={15} className="shrink-0 opacity-80" />
+    </a>
+  );
 
   return (
     <main className="min-h-screen bg-[#F7F7FF] text-[#172033]">
-      {/* Top Bar */}
-      <header className="border-b border-indigo-100/80 bg-white/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-          <Link href="/" className="inline-flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#5145CD] text-white">
-              <Sparkles size={18} />
-            </div>
-            <span className="text-xl font-extrabold tracking-tight">
-              storler<span className="text-[#5145CD]">.</span>
-            </span>
+      {/* Single Clean Gate Header */}
+      <header className="border-b border-indigo-100/80 bg-white/95 backdrop-blur">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-5 py-3.5">
+          <Link href="/" className="inline-flex items-center">
+            <StorlerLogo
+              variant="icon"
+              size={34}
+              showWordmark
+              subtitle="AI BUSINESS OS"
+              theme="light"
+            />
           </Link>
 
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-600 hover:text-[#5145CD]"
-          >
-            <ArrowLeft size={14} />
-            Back to website
-          </Link>
+          <div className="flex items-center gap-2.5">
+            {businesses.length > 1 && (
+              <div className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50/60 px-2.5 py-1.5">
+                <Building2 size={14} className="text-[#5145CD] shrink-0" />
+                <select
+                  aria-label="Switch business"
+                  disabled={switching}
+                  value={activeBusinessId}
+                  onChange={(e) => handleSwitchBusiness(e.target.value)}
+                  className="bg-transparent text-xs font-semibold text-gray-800 focus:outline-none cursor-pointer"
+                >
+                  {businesses.map((b) => (
+                    <option key={b._id} value={b._id}>
+                      {b.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50"
+            >
+              <ArrowLeft size={13} />
+              Back to website
+            </Link>
+          </div>
         </div>
       </header>
 
       <div className="mx-auto max-w-5xl px-5 py-10 sm:py-14">
         {/* Hero Notice */}
-        <div className="text-center max-w-2xl mx-auto">
+        <div className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#5145CD]">
             <Globe size={13} />
-            Current Plan: {planCode} {isExpired ? "(Expired)" : ""}
+            Current Plan: {planCode} {isExpired ? `(${subStatus})` : ""}
           </span>
 
-          <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
+          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
             {userName ? `Hi ${userName}, ` : ""}
             {isExpired
-              ? "Renew or upgrade to unlock the Enterprise Web Portal"
-              : "The Enterprise Web Portal requires an Enterprise plan"}
+              ? "Your Enterprise subscription has expired"
+              : "Enterprise Web Portal requires an Enterprise Plan"}
           </h1>
 
           <p className="mt-3 text-sm leading-6 text-gray-600 sm:text-base">
             {businessName ? (
               <>
-                Your workspace <strong>{businessName}</strong> is currently on the{" "}
-                <strong>{planCode}</strong> plan.{" "}
+                Your workspace <strong>{businessName}</strong> is currently on
+                the <strong>{planCode}</strong> plan.{" "}
               </>
             ) : null}
-            Upgrade to <strong>Storler Enterprise</strong> to manage your business from the full Web Portal, or download the{" "}
-            <strong>Storler Mobile App</strong> to run your POS, inventory, sales, and receipts on the go.
+            Upgrade to <strong>Storler Enterprise</strong> to unlock the
+            multi-store Web Dashboard, Accounting, Procurement, Catalogues &amp;
+            Quotations—or download the <strong>Storler Mobile App</strong> to
+            operate your business on your current plan.
           </p>
+
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => recheckSubscription()}
+              disabled={checking || switching}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#5145CD] hover:bg-indigo-50 disabled:opacity-60 cursor-pointer"
+            >
+              <RefreshCw
+                size={13}
+                className={checking || switching ? "animate-spin" : ""}
+              />
+              {checking || switching
+                ? "Checking subscription…"
+                : "Already upgraded? Refresh status"}
+            </button>
+          </div>
         </div>
 
-        {/* Two Action Cards */}
+        {/* Two Action Cards matching Enterprise Upgrade */}
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           {/* Card 1: Upgrade to Enterprise */}
-          <section className="flex flex-col justify-between rounded-2xl border-2 border-[#5145CD]/25 bg-white p-6 shadow-lg shadow-indigo-100/50 sm:p-8">
+          <div className="flex flex-col justify-between rounded-2xl border border-indigo-200 bg-gradient-to-br from-[#17152F] to-[#262052] p-6 text-white shadow-xl sm:p-8">
             <div>
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-[#5145CD]">
-                <Crown size={22} />
+              <div className="inline-flex items-center gap-2 rounded-full bg-amber-400/20 px-3 py-1 text-xs font-bold text-amber-300">
+                <Crown size={14} />
+                Recommended for Multi-Store Teams
               </div>
-
-              <h2 className="mt-4 text-xl font-extrabold text-[#172033]">
+              <h2 className="mt-4 text-2xl font-extrabold">
                 Upgrade to Storler Enterprise
               </h2>
-              <p className="mt-2 text-sm text-gray-600 leading-relaxed">
-                Unlock full desktop & web portal control built for multi-branch operations and growing organizations.
+              <p className="mt-2 text-xs leading-6 text-indigo-100 sm:text-sm">
+                Unlock unlimited stores, warehouses, staff RBAC, Universal
+                Pricing Engine, PDF Catalogues &amp; Quotations, AI Product
+                Studio, and the Enterprise Web Portal.
               </p>
 
-              <ul className="mt-5 space-y-2.5 text-sm text-gray-700">
+              <ul className="mt-5 space-y-2.5 text-xs text-indigo-100 sm:text-sm">
                 {[
-                  "Full Enterprise Web Portal access across all browsers",
-                  "Unlimited businesses, stores, products, staff & warehouses",
-                  "Product Catalogue Builder & PDF Export",
-                  "Quotation Management & 1-click Convert to Sale",
-                  "AI Business Intelligence, Forecasts & Custom Templates",
-                  "500 AI Product Studio image enhancements / month",
-                ].map((feature) => (
-                  <li key={feature} className="flex items-start gap-2.5">
+                  "Full Enterprise Web Dashboard for owners & admins",
+                  "Universal Pricing Engine (custom lists, tiers, contracts & approvals)",
+                  "Multi-store & multi-warehouse management with transfers",
+                  "Double-entry Accounting, Procurement & AI Business Intelligence",
+                  "Branded PDF Catalogues, Quotations & 500 AI Studio enhancements/mo",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2">
                     <CheckCircle2
-                      size={17}
-                      className="mt-0.5 shrink-0 text-emerald-600"
+                      size={15}
+                      className="mt-0.5 shrink-0 text-emerald-400"
                     />
-                    <span>{feature}</span>
+                    <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="mt-7 pt-5 border-t border-gray-100">
+            <div className="mt-7">
               <Link
                 href={UPGRADE_URL}
-                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#5145CD] px-5 text-sm font-bold text-white shadow-md shadow-indigo-200 transition hover:bg-[#4035B5]"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3.5 text-sm font-bold text-slate-950 shadow-md transition hover:bg-emerald-400"
               >
+                <Crown size={16} />
                 Upgrade to Enterprise Plan
                 <ArrowRight size={16} />
               </Link>
-              <p className="mt-2.5 text-center text-[11px] text-gray-500 flex items-center justify-center gap-1">
-                <ShieldCheck size={13} className="text-emerald-600" />
-                Instant activation · All your existing data stays intact
-              </p>
             </div>
-          </section>
+          </div>
 
-          {/* Card 2: Download Mobile App */}
-          <section className="flex flex-col justify-between rounded-2xl border border-gray-200 bg-white p-6 shadow-lg shadow-slate-100/70 sm:p-8">
+          {/* Card 2: Download Mobile App (Live Links) */}
+          <div className="flex flex-col justify-between rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
             <div>
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
-                <Smartphone size={22} />
+              <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
+                <Smartphone size={14} />
+                Included on Your {planCode} Plan
               </div>
-
-              <h2 className="mt-4 text-xl font-extrabold text-[#172033]">
-                Operate with the Storler Mobile App
+              <h2 className="mt-4 text-2xl font-extrabold text-gray-900">
+                Operate on the Storler Mobile App
               </h2>
-              <p className="mt-2 text-sm text-gray-600 leading-relaxed">
-                Your <strong>{planCode}</strong> plan works seamlessly on the Storler Mobile App — manage sales, POS receipts, Bluetooth printing, inventory, and customers right from your phone.
+              <p className="mt-2 text-xs leading-6 text-gray-600 sm:text-sm">
+                All Free, Basic, and Pro plans run smoothly on the Storler
+                Mobile App—including mobile POS checkout, QR verification,
+                Bluetooth thermal printing, inventory, and reports.
               </p>
 
               <div className="mt-6 space-y-3">
-                {renderDownloadButton(
-                  "Download on Google Play",
-                  "Official Android App",
-                  PLAY_STORE_URL,
-                  "dark"
+                {renderDownloadBtn(
+                  "Download Direct Android APK",
+                  "Install directly on Android right now",
+                  APP_DOWNLOADS.apk,
+                  { primary: true, isApk: true }
                 )}
-                {renderDownloadButton(
-                  "Download on App Store",
-                  "Official iOS App for iPhone & iPad",
-                  APP_STORE_URL,
-                  "indigo"
+                {renderDownloadBtn(
+                  "Google Play Store",
+                  "For Android phones & tablets",
+                  APP_DOWNLOADS.googlePlay
                 )}
-                {renderDownloadButton(
-                  "Direct Android APK Download",
-                  "Install directly without Play Store",
-                  DIRECT_APK_URL,
-                  "outline"
+                {renderDownloadBtn(
+                  "Apple App Store",
+                  "For iPhone & iPad",
+                  APP_DOWNLOADS.appleStore
                 )}
               </div>
             </div>
 
-            <div className="mt-7 pt-5 border-t border-gray-100 text-center">
-              <p className="text-xs text-gray-500">
-                Signed in with the wrong account?{" "}
-                <Link
-                  href="/login"
-                  className="font-bold text-[#5145CD] hover:underline"
-                >
-                  Switch account
-                </Link>
-              </p>
+            <div className="mt-6 flex items-center gap-2 rounded-xl bg-slate-50 px-3.5 py-2.5 text-xs text-slate-600">
+              <ShieldCheck size={15} className="shrink-0 text-emerald-600" />
+              <span>
+                Your business data and transactions stay synced securely across
+                devices.
+              </span>
             </div>
-          </section>
+          </div>
         </div>
       </div>
     </main>
@@ -261,8 +353,8 @@ export default function UpgradePage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#F7F7FF] text-sm text-gray-500">
-          Loading...
+        <div className="flex min-h-screen items-center justify-center bg-[#F7F7FF]">
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#5145CD] border-t-transparent" />
         </div>
       }
     >

@@ -1,10 +1,10 @@
 
 export const APP_DOWNLOADS = {
   googlePlay:
-    "https://play.google.com/store/apps/details?id=YOUR_PACKAGE_NAME",
-
+    process.env.NEXT_PUBLIC_ANDROID_PLAY_URL ||
+    "https://play.google.com/store/apps/details?id=com.storler",
   appleStore:
-    "https://apps.apple.com/app/idYOUR_APP_ID",
-
-  apk: "/public/downloads/storler.apk",
+    process.env.NEXT_PUBLIC_IOS_APP_URL ||
+    "https://apps.apple.com/app/storler",
+  apk: process.env.NEXT_PUBLIC_APK_DOWNLOAD_URL || "/downloads/storler.apk",
 };

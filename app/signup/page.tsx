@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { StorlerLogo } from "@/components/StorlerLogo";
 import {
   Check,
   CheckCircle2,
@@ -270,13 +271,8 @@ export default function SignupPage() {
           <div className="pointer-events-none absolute -bottom-32 -left-32 h-72 w-72 rounded-full bg-purple-500/20 blur-[90px]" />
 
           <div className="relative z-10 flex items-center justify-between">
-            <Link href="/" className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#5145CD]">
-                <Sparkles size={18} />
-              </div>
-              <span className="text-xl font-extrabold tracking-tight">
-                storler<span className="text-indigo-400">.</span>
-              </span>
+            <Link href="/" className="flex items-center">
+              <StorlerLogo variant="icon" size={38} showWordmark theme="dark" />
             </Link>
 
             <Link
@@ -348,13 +344,8 @@ export default function SignupPage() {
           <div className="w-full max-w-[540px]">
             {/* Mobile Brand */}
             <div className="mb-4 flex items-center justify-between lg:hidden">
-              <Link href="/" className="flex items-center gap-2">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#5145CD] text-white">
-                  <Sparkles size={16} />
-                </div>
-                <span className="text-lg font-extrabold text-[#172033]">
-                  storler<span className="text-[#5145CD]">.</span>
-                </span>
+              <Link href="/" className="flex items-center">
+                <StorlerLogo variant="icon" size={34} showWordmark theme="light" />
               </Link>
               <Link
                 href="/login"

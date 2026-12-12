@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { StorlerLogo } from "@/components/StorlerLogo";
 import {
   Sparkles,
   Eye,
@@ -87,13 +88,8 @@ export default function LoginPage() {
 
           {/* Brand */}
           <div className="relative z-10 flex items-center justify-between">
-            <Link href="/" className="inline-flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#5145CD]">
-                <Sparkles size={18} />
-              </div>
-              <span className="text-xl font-extrabold tracking-tight">
-                storler<span className="text-indigo-400">.</span>
-              </span>
+            <Link href="/" className="inline-flex items-center">
+              <StorlerLogo variant="icon" size={38} showWordmark theme="dark" />
             </Link>
 
             <Link
@@ -174,13 +170,8 @@ export default function LoginPage() {
           <div className="w-full max-w-[400px]">
             {/* Mobile Brand */}
             <div className="mb-6 flex items-center justify-between lg:hidden">
-              <Link href="/" className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#5145CD] text-white">
-                  <Sparkles size={18} />
-                </div>
-                <span className="text-xl font-extrabold text-[#172033]">
-                  storler<span className="text-[#5145CD]">.</span>
-                </span>
+              <Link href="/" className="flex items-center">
+                <StorlerLogo variant="icon" size={36} showWordmark theme="light" />
               </Link>
               <Link
                 href="/"

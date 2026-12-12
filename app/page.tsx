@@ -327,13 +327,30 @@ export default function HomePage() {
             list.push(
               lims.stores === -1
                 ? "Unlimited stores & warehouses"
-                : `Up to ${lims.stores ?? 1} store${lims.stores === 1 ? "" : "s"}`
+                : `Up to ${lims.stores ?? 1} store${lims.stores === 1 ? "" : "s"}${lims.warehouses ? ` & ${lims.warehouses} warehouse${lims.warehouses === 1 ? "" : "s"}` : ""}`
             );
             list.push(
               lims.products === -1
                 ? "Unlimited products"
                 : `Up to ${lims.products ?? 30} products`
             );
+            list.push(
+              lims.staff === -1
+                ? "Unlimited staff & granular RBAC"
+                : `Up to ${lims.staff ?? 1} staff account${lims.staff === 1 ? "" : "s"}`
+            );
+            list.push(
+              lims.customers === -1
+                ? "Unlimited customers & groups"
+                : `Up to ${lims.customers ?? 30} customers`
+            );
+            if (feats.customPricing) {
+              list.push("Universal Pricing Engine (Multi-List, Quantity Tiers, Agreements & Approvals)");
+            } else {
+              list.push("Standard Fixed Product Pricing (POS)");
+            }
+            if (feats.warehouseManagement)
+              list.push("Multi-Warehouse Release Queue & Stock Transfers");
             if (feats.aiProductStudio) {
               const q = lims.aiEnhancementsPerMonth;
               list.push(
@@ -343,12 +360,14 @@ export default function HomePage() {
               );
             }
             if (feats.productCatalogue)
-              list.push("Document Design Studio (15+ PDF Catalogues & AI)");
+              list.push("Document Design Studio (PDF Catalogues & Share Links)");
             if (feats.quotationManagement)
-              list.push("Quotation Designer & 1-Click Sale Conversion");
+              list.push("Quotation Designer & Sale Conversion");
             if (feats.advancedReports)
-              list.push("AI Business Intelligence & Financial Suite");
-            if (feats.apiAccess) list.push("Enterprise Web Portal & API access");
+              list.push("AI Business Intelligence & Advanced Reports");
+            if (feats.enterpriseDashboard)
+              list.push("Enterprise Web Dashboard");
+            if (feats.apiAccess) list.push("API Access & Priority Support");
             return {
               code: p.code,
               name: p.name || fb?.name || p.code,
@@ -946,6 +965,117 @@ export default function HomePage() {
       </section>
 
       {/* ============================================================
+          UNIVERSAL PRICING ENGINE SHOWCASE
+         ============================================================ */}
+      <section
+        id="pricing-engine"
+        className="scroll-mt-16 border-t border-gray-100 bg-[#F7F7FF] py-14 lg:py-20"
+      >
+        <div className="container-wide">
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#5145CD]">
+              Universal Pricing Engine
+            </span>
+            <h2 className="mt-3 text-2xl font-extrabold text-[#172033] sm:text-3xl">
+              One pricing engine for retail, wholesale, tiers, contracts &amp; bargaining.
+            </h2>
+            <p className="mt-3 text-sm leading-6 text-gray-600">
+              Never force every business into a single fixed price. Configure business-wide defaults,
+              override individual products, enforce minimum selling floors, and preserve immutable
+              pricing snapshots on every transaction and receipt.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                title: "Fixed & Floor-Protected Pricing",
+                desc: "Standard retail prices with optional minimum selling prices, cost-floor blocks, and margin protection.",
+              },
+              {
+                title: "Retail, Wholesale & Custom Price Lists",
+                desc: "Create unlimited named price lists—Retail, Wholesale, Distributor, Corporate, or VIP—with instant switching.",
+              },
+              {
+                title: "Quantity & Tiered Volume Pricing",
+                desc: "Automatically drop unit prices as order quantities cross brackets (e.g. 1–4, 5–9, 10–49, 50+ units).",
+              },
+              {
+                title: "Customer-Specific & Contract Pricing",
+                desc: "Assign price lists, group discounts, or date-bound contract agreements that auto-apply on customer selection.",
+              },
+              {
+                title: "Controlled Negotiation & Approvals",
+                desc: "Enable or disable bargaining, cap staff discounts by role, and issue single-use manager approval tokens.",
+              },
+              {
+                title: "Variants, Units & Packaging",
+                desc: "Price bottles, packs, boxes, cartons, or sizes independently while deducting base inventory atomically.",
+              },
+              {
+                title: "Scheduled Promotions & Stacking",
+                desc: "Run time-bound percentage or fixed discounts with deterministic stacking policies (Priority, Best Price, or Stack All).",
+              },
+              {
+                title: "Business Defaults & Product Overrides",
+                desc: "Set store/business defaults once and override only the specific products that need custom rules.",
+              },
+              {
+                title: "Centralized Accuracy & Snapshots",
+                desc: "Every sale, quotation, and receipt records an immutable pricing snapshot so future price edits never alter history.",
+              },
+            ].map((cap) => (
+              <div
+                key={cap.title}
+                className="rounded-2xl border border-indigo-100 bg-white p-5 shadow-xs transition hover:border-indigo-200 hover:shadow-md"
+              >
+                <h3 className="text-sm font-bold text-[#172033]">{cap.title}</h3>
+                <p className="mt-1.5 text-xs leading-5 text-gray-600">{cap.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8 grid items-center gap-6 rounded-2xl border border-indigo-100 bg-white p-6 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                Built for Real-World Commerce
+              </p>
+              <h3 className="mt-1 text-lg font-extrabold text-[#172033]">
+                Retail shops · Supermarkets · Wholesalers · Distributors · Pharmacies · Warehouses
+              </h3>
+              <p className="mt-2 text-xs leading-6 text-gray-600 sm:text-sm">
+                Whether you sell single bottles over the counter, cartons to distributors, or negotiated
+                bulk orders to corporate accounts, Storler calculates the exact authoritative price on
+                the backend and syncs settings instantly to every mobile POS terminal.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <a
+                  href="/#pricing"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#5145CD] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#4035B5]"
+                >
+                  Compare Plan Entitlements
+                </a>
+                <a
+                  href="/docs/Storler-User-Manual.pdf"
+                  download="Storler-User-Manual.pdf"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-4 py-2 text-xs font-bold text-[#5145CD] transition hover:bg-indigo-100"
+                >
+                  Download the Storler User Manual (PDF)
+                </a>
+              </div>
+            </div>
+            <div className="lg:col-span-5">
+              <img
+                src="/images/storler-sales.png"
+                alt="Storler Mobile POS applying Universal Pricing Engine rules"
+                className="mx-auto max-h-64 w-auto rounded-xl border border-gray-200 shadow-md"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
           PRICING
          ============================================================ */}
       <section id="pricing" className="scroll-mt-16 bg-white py-12 lg:py-16">
@@ -1027,6 +1157,13 @@ export default function HomePage() {
             >
               <Smartphone size={16} />
               App Store
+            </a>
+            <a
+              href="/docs/Storler-User-Manual.pdf"
+              download="Storler-User-Manual.pdf"
+              className="inline-flex items-center gap-2 rounded-lg border border-emerald-400/40 bg-emerald-500/20 px-4 py-2.5 text-xs font-bold text-emerald-100 transition hover:bg-emerald-500/30"
+            >
+              Download User Manual (PDF)
             </a>
             <a
               href={APP_DOWNLOADS.apk}
