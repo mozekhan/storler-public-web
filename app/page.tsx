@@ -489,31 +489,30 @@ export default function HomePage() {
           </div>
 
           {/* HERO SLIDESHOW PREVIEW */}
-          <div className="relative mx-auto w-full max-w-[520px]">
-            <div className="pointer-events-none absolute inset-8 rounded-full bg-[#5145CD]/15 blur-[70px]" />
+          <div className="relative mx-auto w-full max-w-[560px]">
+            <div className="pointer-events-none absolute inset-6 rounded-full bg-[#5145CD]/15 blur-[70px]" />
             <div className="relative aspect-[5/4] w-full overflow-hidden">
               <div className="hero-slide hero-slide-one">
                 <img
-                  src="/images/storler-dashboard.png"
-                  alt="Storler multi-store business dashboard and real-time analytics"
+                  src="/images/hero-dashboard.png"
+                  alt="Storler mobile dashboard, live sales analytics, and AI Business Adviser"
                   className="h-full w-full object-contain"
                 />
               </div>
               <div className="hero-slide hero-slide-two">
                 <img
-                  src="/images/storler-inventory.png"
-                  alt="Storler multi-branch inventory and stock alert management"
+                  src="/images/hero-pos.png"
+                  alt="Storler POS checkout, 4-stage QR receipt verification, and warehouse release queue"
                   className="h-full w-full object-contain"
                 />
               </div>
               <div className="hero-slide hero-slide-three">
                 <img
-                  src="/images/storler-sales.png"
-                  alt="Storler POS checkout, QR receipt verification, and thermal printing"
+                  src="/images/hero-inventory.png"
+                  alt="Storler multi-store inventory, Universal Pricing Engine, and Document Design Studio"
                   className="h-full w-full object-contain"
                 />
               </div>
-              <div className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_center,transparent_58%,#F7F7FF_100%)]" />
             </div>
 
             <div className="absolute -left-4 top-8 z-20 hidden items-center gap-2.5 rounded-xl border border-gray-100 bg-white px-3.5 py-2.5 shadow-lg sm:flex">
@@ -1066,9 +1065,9 @@ export default function HomePage() {
             </div>
             <div className="lg:col-span-5">
               <img
-                src="/images/storler-sales.png"
-                alt="Storler Mobile POS applying Universal Pricing Engine rules"
-                className="mx-auto max-h-64 w-auto rounded-xl border border-gray-200 shadow-md"
+                src="/images/pricing-engine-showcase.png"
+                alt="Storler Universal Pricing Engine settings paired with live Mobile POS cart evaluation"
+                className="mx-auto w-full max-w-[440px] h-auto rounded-2xl shadow-md"
               />
             </div>
           </div>
@@ -1109,6 +1108,77 @@ export default function HomePage() {
                 features={p.featuresList}
                 cta={p.cta}
               />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+          INSIDE THE STORLER MOBILE APP — REAL SCREENSHOT SHOWCASE
+         ============================================================ */}
+      <section className="border-t border-gray-100 bg-[#F7F7FF] py-14 lg:py-18">
+        <div className="container-wide">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#5145CD]">
+              Inside the Mobile App
+            </span>
+            <h2 className="mt-2 text-2xl font-extrabold text-[#172033] sm:text-3xl">
+              Built for speed on every shop floor and warehouse.
+            </h2>
+            <p className="mt-2 text-sm text-gray-600">
+              Real screens from the Storler Mobile App—from live KPIs and POS checkout to
+              Universal Pricing, QR receipts, warehouse release, and Document Design Studio.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                src: "/images/showcase-dashboard.png",
+                title: "Live Business Dashboard",
+                caption: "Track daily sales, monthly revenue, low stock, and switch stores in one tap.",
+              },
+              {
+                src: "/images/showcase-pos.png",
+                title: "Mobile POS & Live Cart",
+                caption: "Select customers, switch price lists, calculate tax & discounts, and generate Sales QRs.",
+              },
+              {
+                src: "/images/showcase-pricing.png",
+                title: "Universal Pricing Engine",
+                caption: "Control negotiation limits, discount stacking, rounding, and floor protection with contextual help.",
+              },
+              {
+                src: "/images/showcase-warehouse.png",
+                title: "Warehouse Release Queue",
+                caption: "Scan payment QRs, track partial releases, and guarantee zero unverified stock exits.",
+              },
+              {
+                src: "/images/showcase-receipt.png",
+                title: "4-Stage QR Receipts",
+                caption: "Verify every stage with cryptographic QR codes and print on 58mm/80mm Bluetooth printers.",
+              },
+              {
+                src: "/images/showcase-studio.png",
+                title: "Document Design Studio",
+                caption: "Generate branded PDF quotations and product catalogues right from your phone.",
+              },
+            ].map((shot) => (
+              <div
+                key={shot.title}
+                className="flex flex-col items-center rounded-2xl border border-indigo-100 bg-white p-5 text-center shadow-xs transition hover:border-indigo-200 hover:shadow-md"
+              >
+                <div className="w-full max-w-[230px]">
+                  <img
+                    src={shot.src}
+                    alt={shot.title}
+                    loading="lazy"
+                    className="mx-auto h-auto w-full object-contain"
+                  />
+                </div>
+                <h3 className="mt-3 text-sm font-bold text-[#172033]">{shot.title}</h3>
+                <p className="mt-1 text-xs leading-5 text-gray-600">{shot.caption}</p>
+              </div>
             ))}
           </div>
         </div>

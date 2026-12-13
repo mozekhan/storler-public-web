@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     url: siteUrl,
     images: [
       {
-        url: "/images/storler-dashboard.png",
+        url: "/images/hero-dashboard.png",
         width: 1200,
         height: 630,
         alt: "Storler AI Business Management Platform Dashboard",
@@ -80,7 +80,7 @@ export const metadata: Metadata = {
     title: "Storler — AI Business OS for Retail, Wholesale & Multi-Branch Commerce",
     description:
       "POS, QR-verified warehouse release, 58mm/80mm Bluetooth thermal printing, AI Product Studio, PDF Catalogues, Quotations & AI BI.",
-    images: ["/images/storler-dashboard.png"],
+    images: ["/images/hero-dashboard.png"],
   },
 };
 
