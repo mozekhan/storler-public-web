@@ -40,3 +40,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+
+# Ignore Android installation files
+public/downloads/*.apk
+*.apk
+*.aab
