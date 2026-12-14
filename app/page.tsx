@@ -309,6 +309,7 @@ const FAQS = [
 
 export default function HomePage() {
   const [studioTab, setStudioTab] = useState<"after" | "before">("after");
+  const [studioSample, setStudioSample] = useState<1 | 2>(1);
   const [studioStyle, setStudioStyle] = useState("AUTO STUDIO");
   const [catalogueTpl, setCatalogueTpl] = useState("CLASSIC BUSINESS");
   const [livePlans, setLivePlans] = useState<any[]>(FALLBACK_PLANS);
@@ -729,18 +730,18 @@ export default function HomePage() {
             </div>
 
             <div className="rounded-2xl border border-indigo-100 bg-white p-5 shadow-md">
-              <div className="mb-3 flex items-center justify-between">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-gray-500">
-                  Studio Preview · {studioStyle}
+                  Studio Preview · Sample {studioSample}
                 </span>
                 <div className="inline-flex rounded-lg bg-gray-100 p-0.5 text-[11px] font-bold">
                   <button
                     type="button"
                     onClick={() => setStudioTab("before")}
-                    className={`rounded-md px-2.5 py-1 ${
+                    className={`rounded-md px-2.5 py-1 transition cursor-pointer ${
                       studioTab === "before"
                         ? "bg-white text-gray-900 shadow-xs"
-                        : "text-gray-500"
+                        : "text-gray-500 hover:text-gray-800"
                     }`}
                   >
                     Before
@@ -748,40 +749,82 @@ export default function HomePage() {
                   <button
                     type="button"
                     onClick={() => setStudioTab("after")}
-                    className={`rounded-md px-2.5 py-1 ${
+                    className={`rounded-md px-2.5 py-1 transition cursor-pointer ${
                       studioTab === "after"
                         ? "bg-[#5145CD] text-white shadow-xs"
-                        : "text-gray-500"
+                        : "text-gray-500 hover:text-gray-800"
                     }`}
                   >
-                    AI Studio
+                    After (AI Studio)
                   </button>
                 </div>
               </div>
 
               <div
-                className={`flex h-48 flex-col items-center justify-center rounded-xl border p-4 text-center transition ${
+                className={`relative overflow-hidden rounded-xl border transition ${
                   studioTab === "after"
-                    ? "border-indigo-200 bg-gradient-to-b from-white to-indigo-50/60"
-                    : "border-dashed border-gray-300 bg-amber-50/40"
+                    ? "border-indigo-200 bg-gradient-to-b from-white to-indigo-50/40"
+                    : "border-gray-200 bg-slate-50"
                 }`}
               >
-                <Camera
-                  size={30}
-                  className={
-                    studioTab === "after" ? "text-[#5145CD]" : "text-gray-400"
+                <span
+                  className={`absolute left-3 top-3 z-10 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider shadow-xs ${
+                    studioTab === "after"
+                      ? "bg-[#5145CD] text-white"
+                      : "bg-slate-900/80 text-white"
+                  }`}
+                >
+                  {studioTab === "after" ? `AI Enhanced · ${studioStyle}` : "Original Phone Photo"}
+                </span>
+                <img
+                  src={
+                    studioTab === "after"
+                      ? `/images/Storler%20After%20${studioSample}.png`
+                      : `/images/Storler%20Before%20${studioSample}.png`
                   }
+                  alt={
+                    studioTab === "after"
+                      ? `Storler AI Product Studio enhanced result — Sample ${studioSample}`
+                      : `Original raw product photo before Storler AI enhancement — Sample ${studioSample}`
+                  }
+                  className="mx-auto h-64 w-full object-contain p-2 sm:h-72"
                 />
-                <p className="mt-2.5 text-sm font-bold text-[#172033]">
-                  {studioTab === "after"
-                    ? `1200×1200 ${studioStyle} Render`
-                    : "Raw Countertop Mobile Photo"}
-                </p>
-                <p className="mt-1 max-w-xs text-xs text-gray-500">
-                  {studioTab === "after"
-                    ? "Clutter removed · Balanced studio light · Soft pedestal shadow · Real packaging preserved"
-                    : "Uneven shelf lighting and busy background analyzed automatically before enhancement"}
-                </p>
+              </div>
+
+              {/* Sample 1 & Sample 2 Real Transformation Switcher */}
+              <div className="mt-3 grid grid-cols-2 gap-2.5">
+                {([1, 2] as const).map((num) => {
+                  const active = studioSample === num;
+                  return (
+                    <button
+                      key={num}
+                      type="button"
+                      onClick={() => setStudioSample(num)}
+                      className={`flex items-center gap-2.5 rounded-xl border p-2 text-left transition cursor-pointer ${
+                        active
+                          ? "border-[#5145CD] bg-indigo-50/60 ring-1 ring-[#5145CD]/30"
+                          : "border-gray-200 bg-white hover:border-indigo-200"
+                      }`}
+                    >
+                      <div className="flex shrink-0 -space-x-2">
+                        <img
+                          src={`/images/Storler%20Before%20${num}.png`}
+                          alt={`Sample ${num} before`}
+                          className="h-10 w-10 rounded-lg border border-white object-cover shadow-xs"
+                        />
+                        <img
+                          src={`/images/Storler%20After%20${num}.png`}
+                          alt={`Sample ${num} after`}
+                          className="h-10 w-10 rounded-lg border border-white object-cover shadow-xs"
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold text-[#172033]">Sample {num}</p>
+                        <p className="truncate text-[10px] text-gray-500">Before → AI Studio</p>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>

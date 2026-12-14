@@ -19,7 +19,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <PublicNav />
-      <div>{children}</div>
+      <div className="pt-14">{children}</div>
       <PublicFooter />
     </>
   );

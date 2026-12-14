@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Menu,
   X,
@@ -21,9 +21,43 @@ const links = [
 
 export function PublicNav() {
   const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const scrollStopTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    const onScroll = () => {
+      if (open) {
+        setHidden(false);
+        return;
+      }
+      if (window.scrollY <= 24) {
+        setHidden(false);
+        if (scrollStopTimer.current) clearTimeout(scrollStopTimer.current);
+        return;
+      }
+
+      setHidden(true);
+      if (scrollStopTimer.current) clearTimeout(scrollStopTimer.current);
+      scrollStopTimer.current = setTimeout(() => {
+        setHidden(false);
+      }, 220);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (scrollStopTimer.current) clearTimeout(scrollStopTimer.current);
+    };
+  }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-gray-100 bg-white/95 backdrop-blur-md">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 border-b border-gray-100 bg-white/95 backdrop-blur-md transition-all duration-300 ease-out will-change-transform ${
+        hidden && !open
+          ? "-translate-y-full opacity-0 pointer-events-none"
+          : "translate-y-0 opacity-100"
+      }`}
+    >
       <div className="container-wide flex h-14 items-center justify-between">
         {/* BRAND */}
         <Link
