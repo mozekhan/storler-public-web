@@ -115,7 +115,7 @@ const CORE_FEATURES = [
     title: "Fast Point of Sale (POS)",
     tag: "Core",
     description:
-      "Record cash, card, bank transfer, mobile money, and credit sales in seconds on Android, iOS, or Web with automatic totals, tax, and change calculation.",
+      "Record cash, card, bank transfer, mobile money, and credit sales in seconds on Android and iOS with automatic totals, tax, and change calculation.",
   },
   {
     icon: QrCode,
@@ -313,6 +313,8 @@ export default function HomePage() {
   const [studioStyle, setStudioStyle] = useState("AUTO STUDIO");
   const [catalogueTpl, setCatalogueTpl] = useState("CLASSIC BUSINESS");
   const [livePlans, setLivePlans] = useState<any[]>(FALLBACK_PLANS);
+  const [rawPlans, setRawPlans] = useState<any[]>([]);
+  const [currency, setCurrency] = useState<"NGN" | "USD">("NGN");
 
   useEffect(() => {
     api
@@ -382,11 +384,12 @@ export default function HomePage() {
                       .replace("monthly", "per month")
                       .replace("yearly", "per year"),
               description: p.description || fb?.description || "",
-              highlighted: p.code === "PRO",
+              highlighted: typeof p.isHighlighted === "boolean" ? p.isHighlighted : p.code === "PRO",
               featuresList: list.length >= 3 ? list : fb?.featuresList || [],
-              cta: fb?.cta || "Get started",
+              cta: p.ctaLabel || fb?.cta || "Get started",
             };
           });
+          setRawPlans(rows);
           setLivePlans(mapped);
         }
       })
@@ -1133,15 +1136,44 @@ export default function HomePage() {
               Every paid plan includes a 14-day free trial. Upgrade or cancel
               anytime.
             </p>
+            <div className="mt-4 inline-flex items-center rounded-full border border-gray-200 bg-gray-50 p-1 text-xs font-bold">
+              <button
+                type="button"
+                onClick={() => setCurrency("NGN")}
+                className={`rounded-full px-3.5 py-1 transition cursor-pointer ${
+                  currency === "NGN"
+                    ? "bg-[#5145CD] text-white shadow-xs"
+                    : "text-gray-600 hover:text-gray-900"
+                }`}
+              >
+                NGN (₦)
+              </button>
+              <button
+                type="button"
+                onClick={() => setCurrency("USD")}
+                className={`rounded-full px-3.5 py-1 transition cursor-pointer ${
+                  currency === "USD"
+                    ? "bg-[#5145CD] text-white shadow-xs"
+                    : "text-gray-600 hover:text-gray-900"
+                }`}
+              >
+                USD ($)
+              </button>
+            </div>
           </div>
 
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {livePlans.map((p) => (
               <PricingCard
                 key={p.code}
+                code={p.code}
                 name={p.name}
                 price={
-                  p.priceNGN === 0
+                  currency === "USD"
+                    ? p.priceUSD === 0
+                      ? "$0"
+                      : `$${Number(p.priceUSD).toLocaleString()}`
+                    : p.priceNGN === 0
                     ? "₦0"
                     : `₦${Number(p.priceNGN).toLocaleString()}`
                 }
@@ -1153,6 +1185,72 @@ export default function HomePage() {
               />
             ))}
           </div>
+
+          {/* Dynamic Side-by-Side Feature & Limit Comparison Matrix */}
+          {rawPlans.length > 0 && (
+            <div className="mt-10 rounded-2xl border border-gray-200 bg-white p-5 shadow-xs overflow-x-auto">
+              <h3 className="text-sm font-extrabold text-[#172033] mb-4">
+                Compare Plans Side-by-Side
+              </h3>
+              <table className="w-full min-w-[600px] text-xs border-collapse">
+                <thead>
+                  <tr className="border-b border-gray-200 bg-gray-50/80">
+                    <th className="py-2.5 px-3 text-left font-bold text-gray-700">Limit / Feature</th>
+                    {rawPlans.map((p: any) => (
+                      <th key={p.code} className="py-2.5 px-3 text-center font-bold text-[#172033]">
+                        {p.name || p.code}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-100">
+                  {[
+                    { key: "businesses", label: "Businesses" },
+                    { key: "stores", label: "Stores" },
+                    { key: "products", label: "Products" },
+                    { key: "staff", label: "Staff Members" },
+                    { key: "customers", label: "Customers" },
+                    { key: "aiEnhancementsPerMonth", label: "AI Product Studio / Month" },
+                  ].map((row) => (
+                    <tr key={row.key}>
+                      <td className="py-2 px-3 font-medium text-gray-700">{row.label}</td>
+                      {rawPlans.map((p: any) => {
+                        const v = p.limits?.[row.key];
+                        return (
+                          <td key={p.code} className="py-2 px-3 text-center font-semibold text-gray-800">
+                            {v === -1 ? "Unlimited" : v === 0 || v == null ? "—" : v}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  ))}
+                  {[
+                    { key: "warehouseManagement", label: "Warehouse & Stock Release" },
+                    { key: "advancedReports", label: "Advanced BI Reports & Exports" },
+                    { key: "customPricing", label: "Universal Pricing Engine" },
+                    { key: "customProductFields", label: "Custom Product Fields" },
+                    { key: "aiProductStudio", label: "AI Product Studio" },
+                    { key: "enterpriseDashboard", label: "Enterprise Web Portal" },
+                    { key: "productCatalogue", label: "Branded PDF Catalogues" },
+                    { key: "quotationManagement", label: "Quotations & Sale Conversion" },
+                  ].map((row) => (
+                    <tr key={row.key}>
+                      <td className="py-2 px-3 font-medium text-gray-700">{row.label}</td>
+                      {rawPlans.map((p: any) => (
+                        <td key={p.code} className="py-2 px-3 text-center">
+                          {p.features?.[row.key] ? (
+                            <Check size={15} className="inline text-emerald-600" />
+                          ) : (
+                            <span className="text-gray-300">—</span>
+                          )}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </div>
       </section>
 
@@ -1353,6 +1451,7 @@ export default function HomePage() {
 }
 
 function PricingCard({
+  code,
   name,
   price,
   period,
@@ -1403,7 +1502,7 @@ function PricingCard({
       </ul>
 
       <Link
-        href="/signup"
+        href={code ? `/signup?plan=${encodeURIComponent(code)}` : "/signup"}
         className={`inline-flex w-full items-center justify-center gap-1.5 rounded-lg px-4 py-2.5 text-xs font-bold transition ${
           highlighted
             ? "bg-[#5145CD] text-white shadow-sm shadow-indigo-200 hover:bg-[#4035B5]"

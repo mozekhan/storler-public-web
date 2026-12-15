@@ -36,6 +36,18 @@ function UpgradeContent() {
   const [businesses, setBusinesses] = useState<any[]>([]);
   const [activeBusinessId, setActiveBusinessId] = useState("");
   const [checking, setChecking] = useState(false);
+  const [entPlan, setEntPlan] = useState<any>(null);
+
+  useEffect(() => {
+    api
+      .get("/public/plans")
+      .then((res) => {
+        const rows = Array.isArray(res.data?.data) ? res.data.data : [];
+        const found = rows.find((p: any) => String(p.code || "").toUpperCase() === "ENTERPRISE");
+        if (found) setEntPlan(found);
+      })
+      .catch(() => {});
+  }, []);
   const [switching, setSwitching] = useState(false);
 
   const recheckSubscription = useCallback(async (bizId?: string) => {
@@ -260,12 +272,19 @@ function UpgradeContent() {
                 Recommended for Multi-Store Teams
               </div>
               <h2 className="mt-4 text-2xl font-extrabold">
-                Upgrade to Storler Enterprise
+                Upgrade to {entPlan?.name || "Storler Enterprise"}
               </h2>
+              {entPlan?.priceNGN ? (
+                <p className="mt-1 text-lg font-extrabold text-emerald-400">
+                  ₦{Number(entPlan.priceNGN).toLocaleString()}
+                  <span className="text-xs font-medium text-indigo-200">
+                    /{String(entPlan.interval || "month").toLowerCase()}
+                  </span>
+                </p>
+              ) : null}
               <p className="mt-2 text-xs leading-6 text-indigo-100 sm:text-sm">
-                Unlock unlimited stores, warehouses, staff RBAC, Universal
-                Pricing Engine, PDF Catalogues &amp; Quotations, AI Product
-                Studio, and the Enterprise Web Portal.
+                {entPlan?.description ||
+                  "Unlock unlimited stores, warehouses, staff RBAC, Universal Pricing Engine, PDF Catalogues & Quotations, AI Product Studio, and the Enterprise Web Portal."}
               </p>
 
               <ul className="mt-5 space-y-2.5 text-xs text-indigo-100 sm:text-sm">
@@ -274,7 +293,11 @@ function UpgradeContent() {
                   "Universal Pricing Engine (custom lists, tiers, contracts & approvals)",
                   "Multi-store & multi-warehouse management with transfers",
                   "Double-entry Accounting, Procurement & AI Business Intelligence",
-                  "Branded PDF Catalogues, Quotations & 500 AI Studio enhancements/mo",
+                  `Branded PDF Catalogues, Quotations & ${
+                    entPlan?.limits?.aiEnhancementsPerMonth === -1
+                      ? "Unlimited"
+                      : entPlan?.limits?.aiEnhancementsPerMonth || 500
+                  } AI Studio enhancements/mo`,
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2">
                     <CheckCircle2

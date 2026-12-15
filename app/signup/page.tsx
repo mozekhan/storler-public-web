@@ -140,15 +140,16 @@ export default function SignupPage() {
         { headers: { Authorization: `Bearer ${accessToken}` } }
       );
 
-      const biz = bizRes.data.data;
-      if (biz?._id) {
-        localStorage.setItem("activeBusinessId", biz._id);
+      // Backend returns { business, membership, subscription }
+      const biz = bizRes.data?.data?.business || bizRes.data?.data;
+      if (!biz?._id) {
+        throw new Error("Business creation succeeded but no business ID was returned.");
       }
+      localStorage.setItem("activeBusinessId", biz._id);
 
       await api.post(
-        "/stores",
+        `/businesses/${biz._id}/stores`,
         {
-          businessId: biz._id,
           name: store.name || "Main Store",
           code: store.code || "MAIN",
           phone: store.phone,
@@ -160,8 +161,27 @@ export default function SignupPage() {
             country: store.country,
           },
         },
-        { headers: { Authorization: `Bearer ${accessToken}` } }
+        {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            "x-business-id": biz._id,
+          },
+        }
       );
+
+      // Mark onboarding completed on both User & Business so mobile login goes straight to Dashboard
+      await api
+        .post(
+          `/businesses/${biz._id}/complete-onboarding`,
+          {},
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+              "x-business-id": biz._id,
+            },
+          }
+        )
+        .catch(() => {});
 
       setDone(true);
     } catch (err: any) {
