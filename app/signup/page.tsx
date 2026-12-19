@@ -41,6 +41,7 @@ export default function SignupPage() {
   const [done, setDone] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
 
   const [account, setAccount] = useState({
     firstName: "",
@@ -99,6 +100,10 @@ export default function SignupPage() {
         setError("Passwords do not match.");
         return;
       }
+      if (!acceptedTerms) {
+        setError("Please accept the Terms of Service and Privacy Policy to continue.");
+        return;
+      }
     }
 
     if (step === 1 && !business.name.trim()) {
@@ -125,6 +130,8 @@ export default function SignupPage() {
         email: account.email,
         phone: account.phone,
         password: account.password,
+        acceptedTerms: true,
+        acceptedPrivacy: true,
       });
 
       const { accessToken } = regRes.data.data;
@@ -527,6 +534,39 @@ export default function SignupPage() {
                       </button>
                     </Field>
                   </div>
+
+                  <label className="mt-2 flex items-start gap-2.5 rounded-xl border border-gray-200/80 bg-[#F7F7FF]/60 p-3 text-xs text-gray-600 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={acceptedTerms}
+                      onChange={(e) => {
+                        setAcceptedTerms(e.target.checked);
+                        if (e.target.checked && error) setError(null);
+                      }}
+                      className="mt-0.5 h-4 w-4 shrink-0 rounded border-gray-300 text-[#5145CD] focus:ring-[#5145CD]"
+                    />
+                    <span className="leading-5">
+                      I agree to Storler&apos;s{" "}
+                      <Link
+                        href="/terms"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-[#5145CD] underline hover:text-[#4035B5]"
+                      >
+                        Terms of Service
+                      </Link>{" "}
+                      and{" "}
+                      <Link
+                        href="/privacy"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-[#5145CD] underline hover:text-[#4035B5]"
+                      >
+                        Privacy Policy
+                      </Link>
+                      .
+                    </span>
+                  </label>
                 </div>
               )}
 
