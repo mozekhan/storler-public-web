@@ -1,0 +1,551 @@
+{
+  "meta": {
+    "title": "Storler Complete User Manual",
+    "subtitle": "Your Business. Every Operation. One Platform.",
+    "version": "3.0",
+    "updatedDate": "December 2026",
+    "website": "https://storler.com",
+    "supportEmail": "support@storler.com"
+  },
+  "chapters": [
+    {
+      "number": 1,
+      "id": "introduction",
+      "title": "Introduction to Storler",
+      "summary": "What Storler is, who it is built for, and how its mobile app and web portal connect every department of your business.",
+      "screenshot": "/demo-screens/01-dashboard.jpg",
+      "screenshotCaption": "Storler Home Dashboard showing Business Snapshot and Quick Actions.",
+      "paragraphs": [
+        "Storler is a complete business management platform designed for retail shops, supermarkets, wholesalers, distributors, pharmacies, warehouses, and multi-store businesses. Instead of using separate tools for sales, stock counts, receipts, expenses, and staff oversight, Storler brings every daily operation into one connected system.",
+        "Storler works across two connected surfaces: the Storler Mobile App (Android and iOS) for fast shop-floor sales, barcode scanning, Bluetooth thermal printing, warehouse release, and on-the-go management, and the Enterprise Web Portal (for Enterprise subscribers) for wide-screen multi-branch analytics, accounting, and bulk management."
+      ],
+      "stepsTitle": "How Storler's Modules Work Together",
+      "steps": [
+        "Dashboard: Shows today's sales, transaction counts, monthly revenue, low-stock alerts, and quick shortcuts for your active store.",
+        "Products & Barcodes: Store every item you sell with SKU, category, price, image, and an automatically generated unique barcode.",
+        "Inventory: Tracks how many units are in stock, reserved for pending pickups, low, or out of stock.",
+        "Sales / Mobile POS: Lets sales staff scan barcodes or search products to build a cart and create a sale.",
+        "Payments: Lets cashiers confirm Cash, Card, Bank Transfer, or Mobile Money payments and record verified payment status.",
+        "Warehouse: Lets warehouse staff verify paid orders, release goods (in full or partially), and automatically deduct stock.",
+        "Customers, Suppliers & Expenses: Keep customer balances, supplier records, and daily store expenses organized.",
+        "Staff, Stores, Reports & Subscriptions: Control staff permissions, switch between branches, review reports, export data (Pro & Enterprise), and manage your subscription plan."
+      ],
+      "tip": "Even if you have never used business software before, start by creating your first 5 products and running one test sale from POS to Payment to Warehouse Release. Everything in Storler follows that simple, connected flow."
+    },
+    {
+      "number": 2,
+      "id": "account-onboarding",
+      "title": "Creating an Account and Onboarding",
+      "summary": "Step-by-step instructions to register on storler.com, verify your email, create your business profile, and set up your first store.",
+      "screenshot": "/demo-screens/11-stores-list.jpg",
+      "screenshotCaption": "Your configured business stores appear ready for operations after onboarding.",
+      "paragraphs": [
+        "Setting up Storler takes about two minutes. You can sign up on storler.com or directly in the Storler Mobile App — both use the exact same account and business data."
+      ],
+      "stepsTitle": "Step-by-Step Account Setup",
+      "steps": [
+        "Visit https://storler.com and select Get Started or Create Account.",
+        "Enter your first name, last name, email address, and optional phone number.",
+        "Create a strong password (at least 8 characters) and confirm it. Use the eye icon to check your password if needed.",
+        "Read and accept the Terms of Service and Privacy Policy, then continue.",
+        "Enter your Business Profile details: Business Name, Business Category (e.g., Retail, Supermarket, Wholesale, Pharmacy), and Currency (NGN, USD, GBP, EUR, KES, or GHS).",
+        "Configure your first physical Store: enter the Store Name (e.g., Main Branch), Store Code (auto-generated or custom), and optional address, phone, and email.",
+        "Complete onboarding to land on your dashboard. Check your email inbox and click the verification link to confirm your address for security and billing alerts.",
+        "Log in on the Storler Mobile App with the same email and password — your business and store are already linked."
+      ],
+      "troubleshooting": [
+        "Email already registered: Use Sign In instead, or tap Forgot Password if you do not remember your password.",
+        "Verification email not received: Check your Spam or Promotions folder, then tap Resend Verification Email from your Profile banner.",
+        "Stuck on onboarding: Use the Back to Login option on the onboarding screen to sign in fresh."
+      ]
+    },
+    {
+      "number": 3,
+      "id": "dashboard",
+      "title": "Understanding the Dashboard",
+      "summary": "Learn what every card, indicator, and shortcut on the Storler Home screen means.",
+      "screenshot": "/demo-screens/01b-quick-actions.jpg",
+      "screenshotCaption": "Home Dashboard Quick Actions tailored to your staff role.",
+      "paragraphs": [
+        "The Dashboard is your daily control center. Every number displayed on the Home screen belongs strictly to the currently selected Active Store so you never mix up branch totals."
+      ],
+      "stepsTitle": "Key Dashboard Elements",
+      "steps": [
+        "Active Store Pill (Top Header): Shows which store you are currently viewing. Owners and multi-store staff can tap it to switch branches.",
+        "Notifications Bell: Opens real-time alerts for new sales, payments, low-stock warnings, and staff updates.",
+        "Business Snapshot Cards: Display Today's Sales, Transactions count, Monthly Revenue, and Low Stock alerts.",
+        "Quick Actions Grid: Gives one-tap access to Products, Transactions, Receipts, Inventory, Expenses, Reports, Staff, and Stores. Items you do not have permission to use are hidden cleanly.",
+        "Bottom Navigation Tabs: Jump directly between Home, Scan (QR Scanner), Sales (POS), Finance, Warehouse, and Profile."
+      ],
+      "tip": "Pull down from the top of the Home screen at any time to refresh your numbers immediately."
+    },
+    {
+      "number": 4,
+      "id": "business-store-management",
+      "title": "Business and Store Management",
+      "summary": "Create stores, switch active stores, edit branch details, and understand how business-level and store-level data are separated.",
+      "screenshot": "/demo-screens/11b-store-switcher.jpg",
+      "screenshotCaption": "Switch Store modal with search, branch code, and active store indicator.",
+      "paragraphs": [
+        "In Storler, your Business is your company (e.g., Storler Demo Ltd) and your Stores are your physical shops, outlets, or warehouses (e.g., Main Store - Lagos, Branch Store - Abuja).",
+        "Some records — such as your product catalogue definitions, staff list, and subscription plan — belong to your Business. Operational records — such as stock quantities, sales, pending payments, and warehouse releases — are scoped to your Active Store."
+      ],
+      "stepsTitle": "Managing and Switching Stores",
+      "steps": [
+        "Open Stores from Home Quick Actions or Profile → Stores to view all branches.",
+        "To add a new store (within your plan limit: 1 on Free/Basic, up to 3 on Pro, Unlimited on Enterprise), tap the + button, enter the Store Name, Code, and Address, and save.",
+        "To edit store details (address, phone, email, or status), tap the store card and select Edit.",
+        "To switch your active store, tap the store pill in the top header (or Profile → Current Store), search for the branch, and tap it.",
+        "Once switched, your Dashboard, Inventory, Sales POS, Transactions, and Receipts automatically update to show only that store's data."
+      ],
+      "tip": "Always check the Active Store pill at the top of the screen before recording a sale or adjusting inventory if you manage more than one branch."
+    },
+    {
+      "number": 5,
+      "id": "product-management",
+      "title": "Product Management",
+      "summary": "Create, edit, organize, search, and filter your products with required and optional fields clearly explained.",
+      "screenshot": "/demo-screens/02-products-list.jpg",
+      "screenshotCaption": "Products screen showing search bar, category chips, SKUs, and live stock counts.",
+      "paragraphs": [
+        "A Product record represents an item your business sells. Basic product creation and basic product editing are included on every subscription plan, including Free and Basic."
+      ],
+      "stepsTitle": "How to Create Your First Product",
+      "steps": [
+        "Open Products from the Home screen and tap the + button.",
+        "Enter the required fields: SKU (a short unique item code, e.g., GRC-001), Product Name, Category (pick an existing category or create a new one), and Unit Price.",
+        "Optionally add a Subcategory, Description, Cost Price, Tax Rate (%), Initial Stock Quantity, and a Product Photo.",
+        "If you are on Pro or Enterprise, you can also configure Custom Product Fields or a Product-Specific Pricing Model.",
+        "Tap Save Product. Storler saves the product, initializes its stock in your active store, and automatically generates a unique barcode identifier."
+      ],
+      "tip": "Use clear, consistent SKUs (like BEV-001 for beverages or ELX-012 for electronics) so staff can search items quickly even without a barcode scanner."
+    },
+    {
+      "number": 6,
+      "id": "barcode-scanning",
+      "title": "Barcode Management and Scanning",
+      "summary": "Understand automatic Code 128 barcode generation, camera scanning into POS or Inventory, manual entry, and printing individual or batch labels.",
+      "screenshot": "/demo-screens/02b-product-barcode.jpg",
+      "screenshotCaption": "Product Detail screen showing auto-generated Code 128 barcode and Print Label button.",
+      "paragraphs": [
+        "Every product you create in Storler automatically receives a unique Code 128 barcode identifier. Automatic barcode generation is included on ALL plans (Free, Basic, Pro, and Enterprise). Advanced barcode configuration and selection settings are available on Pro and Enterprise plans."
+      ],
+      "stepsTitle": "Scanning Products & Printing Barcode Labels",
+      "steps": [
+        "View a product's barcode: Open Products and tap any product to see its unique Code 128 barcode preview.",
+        "Scan to add to cart (POS): Open the Sales tab, tap the barcode icon, allow camera access, and point at the product label. Continuous mode lets you scan multiple items in a row.",
+        "Scan to view details or adjust stock: Tap the barcode icon from the Products list or Inventory screen to jump straight to that item.",
+        "Manual fallback: If a label is torn or unreadable, tap Manual inside the scanner to type the barcode, or use the normal product search bar.",
+        "Print a single label: On the Product Detail screen, tap Print Label, pick your label size (40×30mm, 50×30mm, 50×40mm, 60×40mm, or A4 24-up sheet) and quantity, then print or export PDF.",
+        "Batch-print labels: Open Bulk Barcode Labels from Products, select multiple items, set quantities per product, and export or print all labels in one sheet."
+      ],
+      "tip": "Barcode label printing (adhesive product stickers) is separate from transaction receipt printing (58mm/80mm customer receipts)."
+    },
+    {
+      "number": 7,
+      "id": "product-pricing",
+      "title": "Product Pricing",
+      "summary": "Understand standard fixed pricing and Pro/Enterprise Universal Pricing models including retail, wholesale, tiered, and negotiable pricing.",
+      "screenshot": "/demo-screens/11c-pricing-engine.jpg",
+      "screenshotCaption": "Universal Pricing Engine settings for default pricing method, negotiation mode, and discount rules.",
+      "paragraphs": [
+        "On Free and Basic plans, products use clean, straightforward Fixed Pricing based on each product's Unit Price. On Professional (Pro) and Enterprise plans, Storler unlocks the Universal Pricing Engine so you can support retail, wholesale, negotiable/bargain, and bulk quantity-tiered pricing."
+      ],
+      "stepsTitle": "Configuring Pricing Models (Pro & Enterprise)",
+      "steps": [
+        "Open Profile → Pricing Engine & Approvals.",
+        "Under Settings, choose your Business Default Pricing Method (Fixed, Negotiable, Multi-Price Lists, Quantity Tiered, or Hybrid), Negotiation Mode, Discount Stacking Policy, and Rounding Mode.",
+        "Under Lists, create Custom Price Lists such as Wholesale, Distributor, or VIP by typing a name and tapping Add.",
+        "Individual products default to Inherit Business pricing, or you can override a specific product's pricing model on its edit screen.",
+        "During POS checkout, authorized staff can switch the active Price List or request manager approval for negotiated discounts."
+      ],
+      "tip": "If your team sells at one fixed price per item, you do not need to change any advanced pricing settings — Storler applies each product's Unit Price automatically."
+    },
+    {
+      "number": 8,
+      "id": "inventory-management",
+      "title": "Inventory Management",
+      "summary": "Monitor live stock levels, perform Add, Remove, or Set Exact stock adjustments, and review stock movement history.",
+      "screenshot": "/demo-screens/04c-adjust-stock.jpg",
+      "screenshotCaption": "Adjust Stock screen with + Add Stock, − Remove Stock, = Set Exact modes and required reason chips.",
+      "paragraphs": [
+        "Inventory tracks the exact quantity of each product available in your active store. Accurate inventory prevents overselling and shows you when to restock."
+      ],
+      "stepsTitle": "How to Check and Adjust Stock",
+      "steps": [
+        "Open Inventory from the Home screen to see Total Items, Low Stock, and Out of Stock counters.",
+        "Tap any product (or scan its barcode) to view Current Stock, Reserved Stock (waiting for warehouse release), Available Stock, and Reorder Point.",
+        "Tap Adjust Stock and choose one of three modes: + Add Stock (new deliveries), − Remove Stock (damages/expiry), or = Set Exact (after a physical stock count).",
+        "Enter the quantity and select a required Reason (Restock, Stock Count Correction, Damaged Goods, Expired, Customer Return, or custom notes).",
+        "Tap Confirm Adjustment. Storler updates the live count immediately and records the change in the item's Stock Movement History."
+      ],
+      "tip": "Never delete and recreate a product to fix a wrong stock count — use the = Set Exact adjustment mode so your sales history and audit trail remain intact."
+    },
+    {
+      "number": 9,
+      "id": "sales-mobile-pos",
+      "title": "Sales and Mobile POS",
+      "summary": "Complete guide to selling with your phone or tablet using manual product selection, barcode scanning, and cart editing.",
+      "screenshot": "/demo-screens/05-mobile-pos.jpg",
+      "screenshotCaption": "Mobile POS New Sale screen with Customer selector, Price List, inline quantity stepper, and Create Sale CTA.",
+      "paragraphs": [
+        "Storler's Mobile POS turns any Android or iOS smartphone or tablet into a checkout counter. You can mix barcode scanning and manual product selection freely in the same sale."
+      ],
+      "stepsTitle": "Selling Manually or with Barcode Scanning",
+      "steps": [
+        "Tap the Sales tab at the bottom of the app to start a new sale in your active store.",
+        "To add products manually: tap + Add Items, search or browse by category, and tap products to add them to your cart.",
+        "To add products by barcode: tap the barcode scanner icon, grant camera permission if prompted, and scan each product label in continuous mode. Tap Done when finished.",
+        "Edit your cart: use the − and + stepper buttons (or tap the quantity) to change quantities, or tap the trash icon to remove an item.",
+        "Optionally select a Customer and (on Pro+) choose a Price List such as Retail or Wholesale.",
+        "Review the Subtotal, Tax, Discount, and Total at the bottom.",
+        "Tap Create Sale & Generate QR. Storler saves the sale and produces a signed Sales QR receipt ready for payment."
+      ],
+      "tip": "If an item is out of stock in your active store, Storler will warn you during checkout so you do not sell unavailable inventory."
+    },
+    {
+      "number": 10,
+      "id": "payment-workflow",
+      "title": "Payment Workflow",
+      "summary": "Record Cash, Card, Bank Transfer, or Mobile Money payments and verify completed payment status before releasing goods.",
+      "screenshot": "/demo-screens/06b-process-payment.jpg",
+      "screenshotCaption": "Process Payment modal supporting Cash, Card, Transfer, and Mobile Money.",
+      "paragraphs": [
+        "Storler clearly separates creating a sale from confirming payment. Initiating a payment or awaiting a bank transfer does NOT mean payment is verified — always confirm funds have cleared before marking a payment Completed."
+      ],
+      "stepsTitle": "How to Process and Verify a Payment",
+      "steps": [
+        "Open the Finance tab (or tap Scan to scan the customer's Sales QR receipt).",
+        "Under Pending Payments, tap the sale awaiting payment.",
+        "Choose the verified payment method: Cash, Card, Transfer, or Mobile Money (Credit sales are also tracked with balance due).",
+        "Enter the amount received (for Cash, Storler calculates change automatically) and optional transfer/card reference.",
+        "Tap Confirm Payment. Once verified, the payment status changes from PENDING to COMPLETED and Storler generates the Payment QR.",
+        "Open Payments History anytime to filter by method or status (Completed, Pending, Failed, Refunded) and inspect linked receipts."
+      ],
+      "tip": "Never instruct warehouse staff to release goods while a transaction is still Pending. Wait until the payment status shows Completed."
+    },
+    {
+      "number": 11,
+      "id": "warehouse-release",
+      "title": "Warehouse Release Workflow",
+      "summary": "Follow Storler's 4-stage QR-verified workflow connecting Sales, Payment Verification, Warehouse Stock Release, and Final Invoice.",
+      "screenshot": "/demo-screens/07-warehouse-queue.jpg",
+      "screenshotCaption": "Warehouse Release Queue showing Paid orders ready for release and Partial releases.",
+      "paragraphs": [
+        "Storler's Warehouse Release workflow connects sales and payments directly to physical stock dispatch. It is available across ALL subscription plans (subject to each staff member's assigned role permissions)."
+      ],
+      "stepsTitle": "The Connected 4-Stage Transaction Flow",
+      "steps": [
+        "Stage 1 — Sales QR: Sales staff creates the sale in Mobile POS and issues the Sales QR.",
+        "Stage 2 — Payment Verified (Payment QR): Cashier confirms payment in Finance. Only PAID transactions enter the Warehouse Release Queue.",
+        "Stage 3 — Warehouse Release: Warehouse staff opens the Warehouse tab, scans the Payment QR (or selects the Paid order in the Release Queue), verifies each item and quantity, and taps Confirm Release.",
+        "Partial Release (Optional): If a customer collects only part of their order today, enter the quantity released now. Storler marks the order PARTIALLY_RELEASED and tracks remaining items for pickup later.",
+        "Stage 4 — Final Invoice & Inventory Update: Once all items are released, Storler deducts stock, completes the transaction, and generates the Final Invoice receipt."
+      ],
+      "troubleshooting": [
+        "Order not showing in Warehouse Queue: Check whether Finance has confirmed payment yet — unpaid (PENDING) sales cannot be released.",
+        "Insufficient stock warning: Verify you are on the correct Active Store and check if stock needs to be restocked or adjusted first."
+      ]
+    },
+    {
+      "number": 12,
+      "id": "customers-suppliers",
+      "title": "Customers and Suppliers",
+      "summary": "Maintain your customer directory, link sales to customers, and manage supplier information.",
+      "screenshot": "/demo-screens/14-quotations.jpg",
+      "screenshotCaption": "Customers link directly to POS sales, credit balances, and quotations.",
+      "paragraphs": [
+        "Keeping customer and supplier records inside Storler lets you track repeat buyers, assign customer pricing groups (on Pro+), and keep supplier contact records organized."
+      ],
+      "stepsTitle": "Managing Customers & Suppliers",
+      "steps": [
+        "Open Profile → Customers to view your customer directory.",
+        "Tap + Add to create a customer with Full Name, Phone, Email, Customer Group, and optional Assigned Price List.",
+        "Search customers by name or phone number during POS checkout to attach a sale to their profile.",
+        "Manage suppliers and purchase records from the Enterprise Web Portal or authorized procurement views."
+      ],
+      "tip": "Linking regular wholesale buyers to a Customer record makes repeat orders and quotations much faster."
+    },
+    {
+      "number": 13,
+      "id": "quotations-invoices",
+      "title": "Quotations and Invoices",
+      "summary": "Create branded quotations with terms and bank payment details, export PDFs, and convert accepted quotes into live sales.",
+      "screenshot": "/demo-screens/14-quotations.jpg",
+      "screenshotCaption": "Quotations screen with status badges, PDF export, Share, and Convert to Sale.",
+      "paragraphs": [
+        "On Enterprise plans, Storler includes a full Business Documents suite for Branded Product Catalogues and Quotations. Invoices are automatically generated at the end of every completed transaction."
+      ],
+      "stepsTitle": "Creating and Converting a Quotation (Enterprise)",
+      "steps": [
+        "Open Profile → Business Documents → Quotations.",
+        "Tap + New Quotation, enter Customer Name and optional Phone, and select the products and quantities.",
+        "Optionally add a Delivery Fee, Notes, Terms & Conditions, and your Bank Payment Details.",
+        "Pick a built-in or custom Document Design Studio template and save.",
+        "Tap PDF or Share to send the quotation to your customer.",
+        "When the customer approves, tap Convert to Sale to turn the quotation directly into an official Storler Sales Transaction."
+      ],
+      "tip": "You can also generate branded PDF Product Catalogues under Business Documents → Product Catalogues and share them directly with wholesale customers."
+    },
+    {
+      "number": 14,
+      "id": "receipts-printers",
+      "title": "Receipts and Printer Configuration",
+      "summary": "Configure 58mm/80mm Bluetooth thermal printers, print A4 PDF receipts, share PNG/PDF receipts, and troubleshoot common printer issues.",
+      "screenshot": "/demo-screens/08c-bluetooth-printer.jpg",
+      "screenshotCaption": "Bluetooth Thermal Printer setup modal with 58mm/80mm width, Auto-Connect, Test Print, and Diagnostics.",
+      "paragraphs": [
+        "Storler supports three ways to deliver transaction receipts: Bluetooth Thermal Printers (58mm and 80mm), System Print / A4 PDF export, and sharing as PDF or PNG image. Note that transaction receipt printing uses ESC/POS thermal receipt printers, whereas product barcode stickers use label printers or A4 label sheets."
+      ],
+      "stepsTitle": "Connecting a Bluetooth Thermal Printer",
+      "steps": [
+        "Turn on your Bluetooth thermal printer and make sure paper is loaded with the thermal side facing the print head.",
+        "Pair the printer in your phone's Bluetooth settings first (common PINs are 0000 or 1234).",
+        "Open any receipt in Storler → Preview → Print via Bluetooth to open the Bluetooth Thermal Printer modal.",
+        "Grant Bluetooth permissions when prompted (Android 12+ requires Bluetooth Scan & Connect; older Android requires Location permission).",
+        "Select your Paper Size: 58mm (compact portable printers) or 80mm (desktop counter printers). Enable Auto-Connect if desired.",
+        "Tap your printer under Available Printers. Storler automatically detects compatible ESC/POS profiles (Generic ESC/POS, Datecs DPP-250, and TSC TSPL2).",
+        "Tap Test Print (or Diagnostics) to verify text alignment and QR code printing before serving customers.",
+        "For A4 printers or digital sharing, tap System Print / AirPrint, PDF, or Share (choose PDF or PNG Image)."
+      ],
+      "troubleshooting": [
+        "Printer not found: Confirm the printer is powered on, paired in phone Bluetooth settings, and within 3 meters. Tap Refresh / Scan.",
+        "Blank receipt prints: The thermal paper roll is likely inserted upside down — flip the roll and run Test Print.",
+        "Text cut off or misaligned columns: Switch the Paper Size toggle between 58mm and 80mm to match your physical roll width.",
+        "Printer disconnects frequently: Check battery level, disable battery optimization for Storler, and use Diagnostics → Pure ESC/POS fallback."
+      ]
+    },
+    {
+      "number": 15,
+      "id": "staff-permissions",
+      "title": "Staff and Permissions",
+      "summary": "Add team members, assign department roles, understand restricted actions, and manage plan staff limits.",
+      "screenshot": "/demo-screens/09-staff-list.jpg",
+      "screenshotCaption": "Staff directory showing role filter chips and active status indicators.",
+      "paragraphs": [
+        "Storler uses Role-Based Access Control (RBAC) so every employee sees only the screens and actions they need. The Business Owner has full control across all stores. Store Admins manage operations for their assigned store, while Sales, Finance, and Warehouse Managers and Staff handle their respective departments.",
+        "Staff limits depend on your subscription plan — and the Business Owner account is always excluded from the staff quota: Free allows 1 staff, Basic allows up to 3 eligible staff, Professional allows up to 10 staff, and Enterprise allows unlimited staff."
+      ],
+      "stepsTitle": "Adding and Managing Staff",
+      "steps": [
+        "Open Staff from the Home screen (or Admin Dashboard → Staff Management).",
+        "Check your live Staff Members usage bar at the top (for example, 1 / 3 on Basic).",
+        "Tap the + button, enter First Name, Last Name, Email, Phone, and an initial Password (at least 8 characters).",
+        "Select the staff member's Role (e.g., Sales Attendant, Finance Cashier, Warehouse Staff, Manager, or Admin) and Assigned Store.",
+        "Tap Create Staff and share the login email and temporary password securely with your team member.",
+        "To update a role, deactivate an account temporarily, or permanently delete a departing staff member, tap their name in the Staff list."
+      ],
+      "tip": "If a staff member taps a restricted action on a shared screen, Storler shows a friendly Not Allowed explanation instead of crashing or showing confusing error codes."
+    },
+    {
+      "number": 16,
+      "id": "multi-store-realtime",
+      "title": "Multiple Stores and Real-Time Updates",
+      "summary": "How multi-branch data isolation works and how authorized mobile and web devices stay synchronized.",
+      "screenshot": "/demo-screens/11-stores-list.jpg",
+      "screenshotCaption": "Multi-store overview comparing staff, products, and revenue per branch.",
+      "paragraphs": [
+        "When you operate multiple stores (on Pro or Enterprise), Storler keeps each store's inventory, sales, and cash registers strictly isolated while letting owners switch between stores in seconds.",
+        "Storler uses live WebSocket (Socket.IO) synchronization so when an authorized staff member updates a product, adjusts stock, records a sale, confirms a payment, or updates pricing, other connected sessions in that business refresh automatically."
+      ],
+      "stepsTitle": "Working Smoothly Across Devices & Networks",
+      "steps": [
+        "Ensure all devices are signed into the same Business and have selected the intended Active Store.",
+        "When internet connectivity drops temporarily, wait until your connection returns and pull down to refresh any list.",
+        "Storler automatically reconnects its live sync channel when your device regains network access."
+      ],
+      "tip": "Keep one active store selected per physical counter device so cashiers and warehouse staff always process orders for the right branch."
+    },
+    {
+      "number": 17,
+      "id": "expenses-finance",
+      "title": "Expenses and Financial Records",
+      "summary": "Record daily operating expenses by category and track financial history alongside sales and payments.",
+      "screenshot": "/demo-screens/13-expenses.jpg",
+      "screenshotCaption": "Expenses screen showing category filters, totals, and individual expense cards.",
+      "paragraphs": [
+        "Tracking business expenses inside Storler gives you accurate profit and cash-flow visibility instead of looking only at gross sales."
+      ],
+      "stepsTitle": "Recording an Expense",
+      "steps": [
+        "Open Expenses from Home Quick Actions or Profile → Expenses.",
+        "Tap the + button to add a new expense.",
+        "Select the Category (Rent, Utilities, Salaries, Supplies, Marketing, Transport, Maintenance, Taxes, or Other).",
+        "Enter the Description, Amount, and Payment Method (Cash, Transfer, Card, Mobile Money, Credit, or Other), plus optional Reference and Notes.",
+        "Tap Save. Your store's expense total and Profit & Loss report update automatically."
+      ],
+      "tip": "Record small daily petty-cash expenses (like transport or supplies) at the end of each shift so your monthly Profit & Loss statement stays accurate."
+    },
+    {
+      "number": 18,
+      "id": "reports-data-export",
+      "title": "Reports, Analytics and Data Export",
+      "summary": "Explore Business Intelligence reports, the AI Business Adviser, and Full Business/Store Data Export (PDF, Excel, CSV).",
+      "screenshot": "/demo-screens/12-data-export.jpg",
+      "screenshotCaption": "Business Data Export screen with Entire Business/Active Store scope, Excel, PDF, CSV, and 8 data modules.",
+      "paragraphs": [
+        "Storler's Reports & Business Intelligence hub turns your daily sales, expenses, payments, and stock records into actionable dashboards — including Executive Overview, Business Health, Sales Analytics, Profit & Loss, Cash Flow, Balance Sheet, Inventory & Reorder, and the AI Business Adviser.",
+        "Full Business & Store Data Export (in PDF, Excel .xlsx, and CSV formats) is available exclusively on Professional (Pro) and Enterprise plans."
+      ],
+      "stepsTitle": "How to Export Your Business Data (Pro & Enterprise)",
+      "steps": [
+        "On Mobile: Open Profile → System Settings → Business Data Export. On Enterprise Web: Open Data Exports from the left sidebar.",
+        "Choose your Export Scope: Entire Business (all stores & records) or Active Store only.",
+        "Choose your Export Format: Excel (.xlsx) with separate worksheets per module, formatted PDF report, or UTF-8 CSV.",
+        "Select the Data Modules to include (Business Profile & Stores, Products & Barcodes, Inventory, Sales, Payments, Customers & Suppliers, Expenses & Quotations, Staff & Roles).",
+        "Tap Generate Export to download or share your file."
+      ],
+      "tip": "If you are on Free or Basic, tapping Business Data Export shows a clear preview and lets you upgrade to Pro or Enterprise whenever you need full backups."
+    },
+    {
+      "number": 19,
+      "id": "subscriptions-upgrading",
+      "title": "Subscription Plans and Upgrading",
+      "summary": "Compare Free, Basic, Professional, and Enterprise plans, check live usage limits, and upgrade seamlessly.",
+      "screenshot": "/demo-screens/17-subscription.jpg",
+      "screenshotCaption": "Subscription overview displaying active plan, renewal date, and live Plan Usage & Limits.",
+      "paragraphs": [
+        "Storler offers four transparent plans: Free (₦0/mo), Basic (₦3,500/mo — up to 3 eligible staff & 500 products), Professional (₦8,500/mo — up to 3 stores, 10 staff, unlimited products, advanced pricing, barcode configuration, AI Studio & full data exports), and Enterprise (from ₦20,000/mo — unlimited stores/staff, Enterprise Web Portal, Catalogues, Quotations & AI Design Studio).",
+        "When you tap a feature belonging to a higher plan or reach a plan limit, Storler opens a helpful Upgrade Modal recommending the minimum plan required — never a confusing error."
+      ],
+      "stepsTitle": "Checking Usage & Upgrading Your Plan",
+      "steps": [
+        "Open Profile → Subscription to view your current plan, renewal date, and live usage bars (Stores, Products, Staff, AI Studio).",
+        "Tap Manage Plans or Compare to review all four plans side by side.",
+        "Select the plan that fits your business and complete checkout securely to unlock new limits immediately."
+      ],
+      "tip": "All paid plans include a 14-day trial so you can evaluate advanced tools before committing."
+    },
+    {
+      "number": 20,
+      "id": "settings-account",
+      "title": "Settings and Account Management",
+      "summary": "Manage your profile, business settings, notification preferences, password, and account security.",
+      "screenshot": "/demo-screens/01-dashboard.jpg",
+      "screenshotCaption": "Access Profile, Business Settings, Notifications, and Subscription directly from the Profile tab.",
+      "paragraphs": [
+        "Everything related to your personal account and business configuration lives cleanly under the Profile tab."
+      ],
+      "stepsTitle": "Available Settings",
+      "steps": [
+        "Current Business & Current Store Switchers: Switch active business or branch.",
+        "System Settings (Owners & Admins): Update business name, currency, timezone, contact details, store tax rate, and access Business Data Export.",
+        "Notification Preferences: Toggle Push, Email, and In-App alerts for sales, inventory, approvals, and billing.",
+        "Change Password: Update your password anytime from Profile → Change Password.",
+        "Help & Support: Submit and track private support tickets directly with the Storler support team.",
+        "Sign Out & Danger Zone: Sign out safely anytime. Business owners can permanently delete their account under Danger Zone after backing up their data."
+      ],
+      "tip": "Always export or back up your business records before making permanent account changes."
+    },
+    {
+      "number": 21,
+      "id": "notifications-troubleshooting",
+      "title": "Notifications and Troubleshooting",
+      "summary": "Stay informed with real-time alerts and resolve common login, camera, network, or sync issues quickly.",
+      "screenshot": "/demo-screens/18-notifications.jpg",
+      "screenshotCaption": "Notifications center showing real-time transaction payment and completion alerts.",
+      "paragraphs": [
+        "Storler sends in-app, push, and email notifications for key events such as completed sales, confirmed payments, low-stock alerts, price override approvals, and subscription reminders."
+      ],
+      "stepsTitle": "Quick Troubleshooting Checklist",
+      "steps": [
+        "Not receiving push notifications: Open Profile → Notification Preferences, enable Mobile Push Notifications, and verify notifications are allowed in your phone's Settings.",
+        "Camera barcode scanner won't open: Grant Camera permission in phone settings, tap Retry Camera, or use the Manual entry button inside the scanner.",
+        "Network error / slow loading: Confirm Wi-Fi or mobile data is active, then pull down to refresh the screen.",
+        "Can't see a menu or button: Check your assigned staff role — Storler hides actions outside your permissions, or shows a Plan badge if an upgrade is required.",
+        "Login issues: Use the Show/Hide Password eye icon to verify your password, or use Forgot Password to reset it."
+      ],
+      "tip": "If an issue persists, open Profile → Help & Support to send a private support ticket directly to our team."
+    },
+    {
+      "number": 22,
+      "id": "faq",
+      "title": "Frequently Asked Questions",
+      "summary": "Direct, practical answers to the most common questions new Storler users ask.",
+      "paragraphs": [
+        "Below are answers to the questions business owners and staff ask most frequently when getting started with Storler."
+      ],
+      "faqs": [
+        {
+          "q": "How do I create my first product?",
+          "a": "Open Products → tap + → enter SKU, Product Name, Category, and Unit Price → tap Save. Storler automatically generates a unique barcode for the item."
+        },
+        {
+          "q": "How do I add products to a sale?",
+          "a": "Open the Sales tab, tap + Add Items to search manually, or tap the barcode icon to scan product labels directly into the cart."
+        },
+        {
+          "q": "Can I scan products using my phone?",
+          "a": "Yes. Your phone's camera scans Code 128, EAN-13, EAN-8, UPC, Code 39, and QR codes directly inside Sales POS, Products, and Inventory."
+        },
+        {
+          "q": "How do I print barcode labels?",
+          "a": "Open any product and tap Print Label, or open Bulk Barcode Labels to print multiple products at once on 40×30mm, 50×30mm, 50×40mm, 60×40mm, or A4 24-up sheets."
+        },
+        {
+          "q": "How do I connect a thermal printer?",
+          "a": "Pair your 58mm or 80mm Bluetooth printer in your phone's Bluetooth settings, then open any receipt in Storler → Preview → Print via Bluetooth, select your paper width, and run Test Print."
+        },
+        {
+          "q": "How do I confirm a payment?",
+          "a": "Open the Finance tab, tap the pending sale (or scan its Sales QR), choose the verified payment method (Cash, Card, Transfer, Mobile Money), and tap Confirm Payment."
+        },
+        {
+          "q": "How do I release products from the warehouse?",
+          "a": "After Finance confirms payment, open the Warehouse tab, scan the Payment QR or tap the Paid order in the Release Queue, verify item quantities, and tap Confirm Release."
+        },
+        {
+          "q": "How do I change stores?",
+          "a": "Tap the Active Store pill at the top of the screen (or Profile → Current Store) and select the branch you want to work in."
+        },
+        {
+          "q": "How do I add staff?",
+          "a": "Open Staff → tap + → enter name, email, password, role, and store → tap Create Staff. Basic supports up to 3 eligible staff (excluding the owner), Pro up to 10, and Enterprise unlimited."
+        },
+        {
+          "q": "Why is a feature locked?",
+          "a": "Features marked with a Pro or Enterprise badge require that plan tier. Tapping the badge shows what the feature does and the minimum plan needed to unlock it."
+        },
+        {
+          "q": "Which plan supports business data export?",
+          "a": "Full business and store data export in PDF, Excel (.xlsx), and CSV formats is available exclusively on Professional (Pro) and Enterprise plans."
+        },
+        {
+          "q": "Why is a product unavailable during checkout?",
+          "a": "Either the product is out of stock in your currently selected Active Store, or it has been marked inactive. Check Inventory or verify your Active Store."
+        },
+        {
+          "q": "What happens when my internet connection fails?",
+          "a": "Wait until your connection is restored and pull down to refresh. Storler automatically reconnects real-time synchronization once you are back online."
+        }
+      ]
+    },
+    {
+      "number": 23,
+      "id": "glossary",
+      "title": "Glossary",
+      "summary": "Simple, plain-English explanations of common business and Storler terms.",
+      "paragraphs": [
+        "Use this quick reference whenever you encounter an unfamiliar retail, inventory, or software term."
+      ],
+      "glossary": [
+        { "term": "SKU", "def": "Stock Keeping Unit — a short, unique code you assign to each product (e.g., GRC-002) for fast searching and tracking." },
+        { "term": "Barcode", "def": "A machine-readable pattern of bars (Code 128 in Storler) printed on a product label so your phone camera can identify the item instantly." },
+        { "term": "Inventory", "def": "The tracked quantity of products currently in stock, reserved for pickup, or available for sale in a specific store." },
+        { "term": "Stock Adjustment", "def": "A recorded change to a product's stock level (Add, Remove, or Set Exact) accompanied by an audit reason such as Restock or Damaged Goods." },
+        { "term": "POS (Point of Sale)", "def": "The screen where sales staff scan or select products, review totals, and create a customer sale." },
+        { "term": "Transaction", "def": "The complete official record of a sale from checkout through payment verification, warehouse release, and final invoice." },
+        { "term": "Payment Verification", "def": "Confirming that a customer's Cash, Card, Bank Transfer, or Mobile Money payment has genuinely succeeded before goods are released." },
+        { "term": "Warehouse Release", "def": "The verified dispatch step where warehouse staff hand over paid goods (in full or partially) and Storler deducts stock." },
+        { "term": "Receipt", "def": "A printable or shareable proof of sale, payment, or release containing transaction details and a verification QR code." },
+        { "term": "Invoice", "def": "The final official billing document issued once a transaction is paid and released." },
+        { "term": "Quotation", "def": "A formal price offer prepared for a customer before a sale is finalized, which can be converted into a live sale on Enterprise plans." },
+        { "term": "Business", "def": "Your top-level company account in Storler that owns your stores, products, staff, and subscription." },
+        { "term": "Store", "def": "An individual physical shop, branch, or warehouse location inside your business with its own isolated inventory and sales." },
+        { "term": "Staff Role", "def": "A permission profile (such as Sales Attendant, Finance Cashier, Warehouse Staff, Manager, or Admin) that controls what a user can see and do." },
+        { "term": "Subscription Entitlement", "def": "The set of features and usage limits (stores, products, staff, exports) included in your active Storler plan." },
+        { "term": "Real-Time Synchronization", "def": "Live updates that automatically refresh authorized mobile and web sessions when changes happen in your business." }
+      ]
+    }
+  ]
+}

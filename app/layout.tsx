@@ -23,25 +23,24 @@ export const metadata: Metadata = {
   },
   title: {
     default:
-      "Storler — AI Business OS: POS, QR Inventory, Thermal Printing, Catalogues & BI",
+      "Storler — Your Business. Every Operation. One Platform.",
     template: "%s | Storler",
   },
   description:
-    "Storler is the all-in-one AI business management platform for retail, wholesale, supermarkets, pharmacies, and multi-branch chains. Includes POS, 4-stage QR anti-theft verification, 58mm/80mm Bluetooth thermal printing, multi-store inventory, AI Product Studio, 15+ PDF Catalogue & Quotation Design Studio, and AI Business Intelligence.",
+    "Run your entire business from one platform. Manage products, automatic barcodes, inventory, mobile POS, payment verification, warehouse release, staff, multiple stores, reports, and business data exports on mobile and web.",
   keywords: [
     "Storler",
-    "POS software Nigeria",
-    "POS system Africa",
-    "multi-store inventory management software",
-    "QR code receipt verification POS",
-    "Bluetooth thermal printer POS app 58mm 80mm",
-    "AI product photography studio for retail",
-    "PDF product catalogue generator",
-    "quotation management software with POS conversion",
-    "wholesale and distributor ERP",
-    "supermarket POS and warehouse release system",
-    "AI business intelligence for retail",
-    "store management app Android iOS",
+    "business management software",
+    "inventory management software",
+    "POS software",
+    "retail management system",
+    "warehouse management software",
+    "barcode inventory system",
+    "multi-store management software",
+    "sales and inventory software",
+    "business management app",
+    "Bluetooth thermal printer POS 58mm 80mm A4",
+    "PDF Excel CSV business data export",
   ],
   authors: [{ name: "Storler", url: siteUrl }],
   creator: "Storler",
@@ -58,10 +57,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title:
-      "Storler — Run Your Entire Retail & Wholesale Business. Smarter With AI.",
+    title: "Storler — Run Your Entire Business From One Platform.",
     description:
-      "POS, 4-Stage QR Security, 58mm/80mm Bluetooth Thermal Printing, Multi-Store Inventory, AI Product Studio, PDF Catalogues, Quotations & AI BI in one platform.",
+      "Your Business. Every Operation. One Platform. Products, barcodes, inventory, mobile POS, verified payments, warehouse release, multi-store oversight, reports & data exports.",
     type: "website",
     locale: "en_US",
     siteName: "Storler",
@@ -71,15 +69,15 @@ export const metadata: Metadata = {
         url: "/images/hero-dashboard.png",
         width: 1200,
         height: 630,
-        alt: "Storler AI Business Management Platform Dashboard",
+        alt: "Storler Business Management Platform Dashboard",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Storler — AI Business OS for Retail, Wholesale & Multi-Branch Commerce",
+    title: "Storler — Your Business. Every Operation. One Platform.",
     description:
-      "POS, QR-verified warehouse release, 58mm/80mm Bluetooth thermal printing, AI Product Studio, PDF Catalogues, Quotations & AI BI.",
+      "Products, automatic barcodes, mobile POS, verified payments, warehouse release, multi-store inventory, reports & PDF/Excel/CSV exports.",
     images: ["/images/hero-dashboard.png"],
   },
 };
@@ -94,9 +92,9 @@ export default function RootLayout({
     "@type": "Organization",
     name: "Storler",
     url: siteUrl,
-    logo: `${siteUrl}/images/storler-dashboard.png`,
+    logo: `${siteUrl}/storler-brand-assets/png/storler-icon-512.png`,
     description:
-      "All-in-one AI business management SaaS platform for retail, wholesale, pharmacies, supermarkets, and multi-branch commerce.",
+      "Your Business. Every Operation. One Platform. Complete business management SaaS for retail, supermarkets, wholesalers, distributors, pharmacies, warehouses, and multi-store enterprises.",
     sameAs: [],
   };
 

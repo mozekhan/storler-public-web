@@ -3,10 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { StorlerLogo } from "@/components/StorlerLogo";
+import PasswordInput from "@/components/PasswordInput";
 import {
   Sparkles,
-  Eye,
-  EyeOff,
   Mail,
   Lock,
   ArrowRight,
@@ -22,7 +21,6 @@ import { api } from "@/lib/api";
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -238,30 +236,16 @@ export default function LoginPage() {
                   >
                     Password
                   </label>
-                  <div className="relative">
-                    <Lock
-                      size={16}
-                      className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"
-                    />
-                    <input
-                      id="password"
-                      type={showPassword ? "text" : "password"}
-                      autoComplete="current-password"
-                      required
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      placeholder="Enter your password"
-                      className="h-10 w-full rounded-lg border border-gray-200 bg-white pl-10 pr-10 text-sm text-[#172033] outline-none transition placeholder:text-gray-400 focus:border-[#5145CD] focus:ring-3 focus:ring-indigo-100"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword(!showPassword)}
-                      aria-label={showPassword ? "Hide password" : "Show password"}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 transition hover:text-[#5145CD]"
-                    >
-                      {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-                    </button>
-                  </div>
+                  <PasswordInput
+                    id="password"
+                    autoComplete="current-password"
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Enter your password"
+                    leftIcon={<Lock size={16} />}
+                    className="h-10 w-full rounded-lg border border-gray-200 bg-white pl-10 text-sm text-[#172033] outline-none transition placeholder:text-gray-400 focus:border-[#5145CD] focus:ring-3 focus:ring-indigo-100"
+                  />
                 </div>
 
                 <button

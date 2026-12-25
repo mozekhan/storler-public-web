@@ -12,11 +12,12 @@ import {
 import { StorlerLogo } from "@/components/StorlerLogo";
 
 const links = [
-  { href: "/#features", label: "Features" },
-  { href: "/#pricing-engine", label: "Pricing Engine" },
-  { href: "/#industries", label: "Industries" },
-  { href: "/#pricing", label: "Plans" },
-  { href: "/resources", label: "Resources" },
+  { href: "/features", label: "Features" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/demo", label: "Product Demo" },
+  { href: "/manual", label: "User Manual" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export function PublicNav() {
@@ -65,19 +66,19 @@ export function PublicNav() {
           onClick={() => setOpen(false)}
           className="flex items-center"
         >
-          <StorlerLogo variant="icon" size={34} showWordmark subtitle="AI BUSINESS OS" theme="light" />
+          <StorlerLogo variant="icon" size={34} showWordmark subtitle="ONE PLATFORM" theme="light" />
         </Link>
 
         {/* DESKTOP NAVIGATION */}
         <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex">
           {links.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               className="text-xs font-semibold text-gray-600 transition-colors hover:text-[#5145CD]"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
 
           <a
@@ -95,14 +96,14 @@ export function PublicNav() {
             href="/login"
             className="text-xs font-bold text-gray-700 transition hover:text-[#5145CD]"
           >
-            Sign in
+            Login
           </Link>
 
           <Link
             href="/signup"
             className="inline-flex items-center gap-1.5 rounded-lg bg-[#5145CD] px-4 py-2 text-xs font-bold text-white shadow-sm shadow-indigo-200 transition hover:bg-[#4035B5]"
           >
-            Start free
+            Get Started
             <ArrowRight size={14} />
           </Link>
         </div>
@@ -124,7 +125,7 @@ export function PublicNav() {
         <div className="border-t border-gray-100 bg-white shadow-lg md:hidden">
           <div className="container-wide space-y-1 py-3">
             {links.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
@@ -132,7 +133,7 @@ export function PublicNav() {
               >
                 {item.label}
                 <ChevronRight size={14} />
-              </a>
+              </Link>
             ))}
 
             <a

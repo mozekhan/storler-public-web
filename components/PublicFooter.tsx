@@ -16,14 +16,14 @@ export function PublicFooter() {
           {/* BRAND */}
           <div className="lg:col-span-2">
             <Link href="/" className="inline-flex items-center">
-              <StorlerLogo variant="icon" size={38} showWordmark subtitle="AI BUSINESS OS" theme="dark" />
+              <StorlerLogo variant="icon" size={38} showWordmark subtitle="ONE PLATFORM" theme="dark" />
             </Link>
 
             <p className="mt-3 max-w-sm text-xs leading-6 text-gray-400">
-              All-in-one AI business management platform for retail, wholesale,
-              and multi-branch commerce — uniting POS, QR-verified warehouse
-              release, thermal printing, AI Product Studio, Document Design
-              Studio, and real-time BI.
+              Your Business. Every Operation. One Platform. Manage products,
+              barcodes, inventory, mobile POS, verified payments, warehouse
+              release, staff, multiple stores, reports, and data exports from
+              one connected platform.
             </p>
 
             <div className="mt-4 flex flex-wrap gap-2.5">
@@ -64,11 +64,11 @@ export function PublicFooter() {
               Product
             </h3>
             <ul className="space-y-2 text-xs text-gray-400">
-              <li><a href="/#features" className="transition hover:text-indigo-300">Features</a></li>
-              <li><a href="/#pricing-engine" className="transition hover:text-indigo-300">Universal Pricing Engine</a></li>
-              <li><a href="/#industries" className="transition hover:text-indigo-300">Industries</a></li>
-              <li><a href="/#pricing" className="transition hover:text-indigo-300">Subscription Plans</a></li>
-              <li><Link href="/resources" className="transition hover:text-indigo-300">Resources &amp; User Manual</Link></li>
+              <li><Link href="/features" className="transition hover:text-indigo-300">Features</Link></li>
+              <li><Link href="/pricing" className="transition hover:text-indigo-300">Pricing &amp; Plans</Link></li>
+              <li><Link href="/demo" className="transition hover:text-indigo-300">Interactive App Demo</Link></li>
+              <li><Link href="/manual" className="transition hover:text-indigo-300">User Manual (Web)</Link></li>
+              <li><Link href="/resources" className="transition hover:text-indigo-300">Resources</Link></li>
             </ul>
           </div>
 
@@ -110,7 +110,7 @@ export function PublicFooter() {
 
         <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-5 text-[11px] text-gray-500 sm:flex-row">
           <p>© {new Date().getFullYear()} Storler. All rights reserved.</p>
-          <p>POS · QR Verification · Multi-Store Inventory · AI Studio · Catalogues · Quotations · BI</p>
+          <p>Your Business. Every Operation. One Platform. · Products · Barcodes · Mobile POS · Warehouse · Reports · Exports</p>
         </div>
       </div>
     </footer>

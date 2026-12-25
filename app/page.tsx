@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import api from "@/lib/api";
 import { APP_DOWNLOADS } from "@/lib/app-downloads";
+import PricingSection from "@/components/PricingSection";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -410,20 +411,19 @@ export default function HomePage() {
           <div className="relative z-10">
             <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-white px-3 py-1 text-[11px] font-bold text-[#5145CD] shadow-xs">
               <Sparkles size={13} />
-              POS · 4-Stage QR Security · AI Studio · Catalogues · Quotations · BI
+              Your Business. Every Operation. One Platform.
             </div>
 
-            <h1 className="max-w-xl text-3xl font-extrabold leading-[1.14] tracking-tight text-[#172033] sm:text-4xl lg:text-[40px]">
-              Run your entire retail &amp; wholesale business.{" "}
-              <span className="text-[#5145CD]">Smarter with AI.</span>
+            <h1 className="max-w-xl text-3xl font-extrabold leading-[1.14] tracking-tight text-[#172033] sm:text-4xl lg:text-[42px]">
+              Run Your Entire Business{" "}
+              <span className="text-[#5145CD]">From One Platform.</span>
             </h1>
 
             <p className="mt-3.5 max-w-lg text-sm leading-6 text-gray-600 sm:text-[15px]">
-              Storler unites fast Point of Sale, tamper-proof QR payment &amp;
-              warehouse release verification, 58mm/80mm Bluetooth thermal
-              printing, multi-branch inventory, AI Product Studio, branded PDF
-              catalogues &amp; quotations, and real-time AI Business Intelligence
-              in one connected mobile + web platform.
+              Manage products, track inventory, process sales, receive payments,
+              release warehouse goods, manage your team and monitor business
+              performance — all from Storler&apos;s connected mobile and web
+              platform.
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -431,17 +431,25 @@ export default function HomePage() {
                 href="/signup"
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#5145CD] px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-indigo-200 transition hover:bg-[#4035B5]"
               >
-                Start free forever
+                Get Started
                 <ArrowRight size={16} />
               </Link>
 
-              <a
-                href="#how-it-works"
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-gray-700 transition hover:border-[#5145CD] hover:text-[#5145CD]"
+              <Link
+                href="/demo"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-indigo-200 bg-white px-5 py-2.5 text-sm font-semibold text-[#5145CD] transition hover:bg-indigo-50"
               >
-                See how it works
+                Watch Product Demo
+                <Play size={14} />
+              </Link>
+
+              <Link
+                href="/features"
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:border-[#5145CD] hover:text-[#5145CD]"
+              >
+                Explore Features
                 <ArrowUpRight size={15} />
-              </a>
+              </Link>
             </div>
 
             <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-gray-500">
@@ -1121,7 +1129,7 @@ export default function HomePage() {
       </section>
 
       {/* ============================================================
-          PRICING
+          PRICING — Canonical Backend-Aligned Plans & Comparison
          ============================================================ */}
       <section id="pricing" className="scroll-mt-16 bg-white py-12 lg:py-16">
         <div className="container-wide">
@@ -1133,124 +1141,13 @@ export default function HomePage() {
               Start free. Scale without limits.
             </h2>
             <p className="mt-2 text-sm text-gray-500">
-              Every paid plan includes a 14-day free trial. Upgrade or cancel
-              anytime.
+              Every paid plan includes a 14-day free trial.{" "}
+              <Link href="/pricing" className="font-semibold text-[#5145CD] hover:underline">
+                View full pricing &amp; FAQs →
+              </Link>
             </p>
-            <div className="mt-4 inline-flex items-center rounded-full border border-gray-200 bg-gray-50 p-1 text-xs font-bold">
-              <button
-                type="button"
-                onClick={() => setCurrency("NGN")}
-                className={`rounded-full px-3.5 py-1 transition cursor-pointer ${
-                  currency === "NGN"
-                    ? "bg-[#5145CD] text-white shadow-xs"
-                    : "text-gray-600 hover:text-gray-900"
-                }`}
-              >
-                NGN (₦)
-              </button>
-              <button
-                type="button"
-                onClick={() => setCurrency("USD")}
-                className={`rounded-full px-3.5 py-1 transition cursor-pointer ${
-                  currency === "USD"
-                    ? "bg-[#5145CD] text-white shadow-xs"
-                    : "text-gray-600 hover:text-gray-900"
-                }`}
-              >
-                USD ($)
-              </button>
-            </div>
           </div>
-
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-            {livePlans.map((p) => (
-              <PricingCard
-                key={p.code}
-                code={p.code}
-                name={p.name}
-                price={
-                  currency === "USD"
-                    ? p.priceUSD === 0
-                      ? "$0"
-                      : `$${Number(p.priceUSD).toLocaleString()}`
-                    : p.priceNGN === 0
-                    ? "₦0"
-                    : `₦${Number(p.priceNGN).toLocaleString()}`
-                }
-                period={p.interval}
-                description={p.description}
-                highlighted={Boolean(p.highlighted)}
-                features={p.featuresList}
-                cta={p.cta}
-              />
-            ))}
-          </div>
-
-          {/* Dynamic Side-by-Side Feature & Limit Comparison Matrix */}
-          {rawPlans.length > 0 && (
-            <div className="mt-10 rounded-2xl border border-gray-200 bg-white p-5 shadow-xs overflow-x-auto">
-              <h3 className="text-sm font-extrabold text-[#172033] mb-4">
-                Compare Plans Side-by-Side
-              </h3>
-              <table className="w-full min-w-[600px] text-xs border-collapse">
-                <thead>
-                  <tr className="border-b border-gray-200 bg-gray-50/80">
-                    <th className="py-2.5 px-3 text-left font-bold text-gray-700">Limit / Feature</th>
-                    {rawPlans.map((p: any) => (
-                      <th key={p.code} className="py-2.5 px-3 text-center font-bold text-[#172033]">
-                        {p.name || p.code}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-100">
-                  {[
-                    { key: "businesses", label: "Businesses" },
-                    { key: "stores", label: "Stores" },
-                    { key: "products", label: "Products" },
-                    { key: "staff", label: "Staff Members" },
-                    { key: "customers", label: "Customers" },
-                    { key: "aiEnhancementsPerMonth", label: "AI Product Studio / Month" },
-                  ].map((row) => (
-                    <tr key={row.key}>
-                      <td className="py-2 px-3 font-medium text-gray-700">{row.label}</td>
-                      {rawPlans.map((p: any) => {
-                        const v = p.limits?.[row.key];
-                        return (
-                          <td key={p.code} className="py-2 px-3 text-center font-semibold text-gray-800">
-                            {v === -1 ? "Unlimited" : v === 0 || v == null ? "—" : v}
-                          </td>
-                        );
-                      })}
-                    </tr>
-                  ))}
-                  {[
-                    { key: "warehouseManagement", label: "Warehouse & Stock Release" },
-                    { key: "advancedReports", label: "Advanced BI Reports & Exports" },
-                    { key: "customPricing", label: "Universal Pricing Engine" },
-                    { key: "customProductFields", label: "Custom Product Fields" },
-                    { key: "aiProductStudio", label: "AI Product Studio" },
-                    { key: "enterpriseDashboard", label: "Enterprise Web Portal" },
-                    { key: "productCatalogue", label: "Branded PDF Catalogues" },
-                    { key: "quotationManagement", label: "Quotations & Sale Conversion" },
-                  ].map((row) => (
-                    <tr key={row.key}>
-                      <td className="py-2 px-3 font-medium text-gray-700">{row.label}</td>
-                      {rawPlans.map((p: any) => (
-                        <td key={p.code} className="py-2 px-3 text-center">
-                          {p.features?.[row.key] ? (
-                            <Check size={15} className="inline text-emerald-600" />
-                          ) : (
-                            <span className="text-gray-300">—</span>
-                          )}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
+          <PricingSection showFaq={false} />
         </div>
       </section>
 
@@ -1267,9 +1164,23 @@ export default function HomePage() {
               Built for speed on every shop floor and warehouse.
             </h2>
             <p className="mt-2 text-sm text-gray-600">
-              Real screens from the Storler Mobile App—from live KPIs and POS checkout to
-              Universal Pricing, QR receipts, warehouse release, and Document Design Studio.
+              Real screens from the Storler Mobile App — including automatic barcodes,
+              Mobile POS, Universal Pricing, QR receipts, warehouse release, and Business Data Export.
             </p>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href="/demo"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#5145CD] px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#4035B5]"
+              >
+                <Play size={14} fill="white" /> Launch 12-Chapter Interactive Demo
+              </Link>
+              <Link
+                href="/manual"
+                className="inline-flex items-center gap-2 rounded-xl border border-indigo-200 bg-white px-5 py-2.5 text-xs font-bold text-[#5145CD] hover:bg-indigo-50"
+              >
+                Read Complete User Manual
+              </Link>
+            </div>
           </div>
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { StorlerLogo } from "@/components/StorlerLogo";
+import PasswordInput from "@/components/PasswordInput";
 import {
   Check,
   CheckCircle2,
@@ -15,8 +16,6 @@ import {
   Mail,
   Phone,
   Lock,
-  Eye,
-  EyeOff,
   Building2,
   ShieldCheck,
   Download,
@@ -39,8 +38,6 @@ export default function SignupPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [acceptedTerms, setAcceptedTerms] = useState(false);
 
   const [account, setAccount] = useState({
@@ -484,29 +481,21 @@ export default function SignupPage() {
                   </div>
 
                   <div className="grid gap-3 sm:grid-cols-2">
-                    <Field label="Password" required icon={Lock}>
-                      <input
-                        type={showPassword ? "text" : "password"}
+                    <Field label="Password" required>
+                      <PasswordInput
                         autoComplete="new-password"
                         required
                         value={account.password}
                         onChange={(e) => updateAccount("password", e.target.value)}
                         placeholder="Min. 8 characters"
-                        className="auth-input-icon pr-10"
+                        leftIcon={<Lock size={15} />}
+                        iconSize={15}
+                        className="auth-input-icon"
                       />
-                      <button
-                        type="button"
-                        onClick={() => setShowPassword(!showPassword)}
-                        aria-label={showPassword ? "Hide password" : "Show password"}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#5145CD]"
-                      >
-                        {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
-                      </button>
                     </Field>
 
-                    <Field label="Confirm password" required icon={Lock}>
-                      <input
-                        type={showConfirmPassword ? "text" : "password"}
+                    <Field label="Confirm password" required>
+                      <PasswordInput
                         autoComplete="new-password"
                         required
                         value={account.confirmPassword}
@@ -514,24 +503,10 @@ export default function SignupPage() {
                           updateAccount("confirmPassword", e.target.value)
                         }
                         placeholder="Re-enter password"
-                        className="auth-input-icon pr-10"
+                        leftIcon={<Lock size={15} />}
+                        iconSize={15}
+                        className="auth-input-icon"
                       />
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setShowConfirmPassword(!showConfirmPassword)
-                        }
-                        aria-label={
-                          showConfirmPassword ? "Hide password" : "Show password"
-                        }
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#5145CD]"
-                      >
-                        {showConfirmPassword ? (
-                          <EyeOff size={15} />
-                        ) : (
-                          <Eye size={15} />
-                        )}
-                      </button>
                     </Field>
                   </div>
 

@@ -65,17 +65,25 @@ export default function ResourcesPage() {
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
               <div className="max-w-xl">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3 py-1 text-[11px] font-bold text-emerald-200">
-                  COMPLETE ILLUSTRATED PDF GUIDE · v2.0
+                  COMPLETE 23-CHAPTER ILLUSTRATED GUIDE · v3.0
                 </span>
                 <h2 className="mt-3 text-xl font-extrabold sm:text-2xl">
-                  Download the Storler User Manual
+                  Storler Complete User Manual (Web &amp; PDF)
                 </h2>
                 <p className="mt-2 text-xs leading-6 text-indigo-100 sm:text-sm">
-                  Learn how to set up your business, manage products and inventory, configure pricing,
-                  process sales, manage your team, and get the most out of Storler.
+                  Beginner-friendly step-by-step instructions covering onboarding, products, automatic
+                  barcodes, Mobile POS, payment verification, warehouse release, Bluetooth printers,
+                  staff permissions, reports, and business data exports.
                 </p>
               </div>
-              <div className="shrink-0">
+              <div className="flex flex-wrap shrink-0 gap-2.5">
+                <Link
+                  href="/manual"
+                  className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-[#17152F] shadow-md transition hover:bg-indigo-50"
+                >
+                  <BookOpen size={17} />
+                  Read Online
+                </Link>
                 <a
                   href={MANUAL_URL}
                   download="Storler-User-Manual.pdf"
@@ -84,8 +92,14 @@ export default function ResourcesPage() {
                   className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 shadow-md transition hover:bg-emerald-400"
                 >
                   <Download size={17} />
-                  {checking ? "Preparing PDF…" : "Download User Manual (PDF)"}
+                  {checking ? "Preparing PDF…" : "Download PDF"}
                 </a>
+                <Link
+                  href="/demo"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/20"
+                >
+                  Interactive Demo <ArrowRight size={15} />
+                </Link>
               </div>
             </div>
             {downloadError && (
