@@ -1,5 +1,6 @@
 import "./globals.css";
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { PublicShell } from "@/components/PublicShell";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://storler.com";
@@ -197,6 +198,7 @@ export default function RootLayout({
       </head>
       <body>
         <PublicShell>{children}</PublicShell>
+        <Analytics />
       </body>
     </html>
   );

@@ -1,4 +1,3 @@
-
 {
   "name": "storler-public-web",
   "version": "0.1.0",
@@ -10,12 +9,13 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
+    "axios": "^1.7.9",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.469.0",
     "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0",
-    "axios": "^1.7.9",
-    "lucide-react": "^0.469.0",
-    "clsx": "^2.1.1"
+    "react-dom": "19.3.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.3",
