@@ -82,6 +82,7 @@ export function PublicFooter() {
               <li><Link href="/contact" className="transition hover:text-indigo-300">Contact sales</Link></li>
               <li><Link href="/privacy" className="transition hover:text-indigo-300">Privacy policy</Link></li>
               <li><Link href="/terms" className="transition hover:text-indigo-300">Terms of service</Link></li>
+              <li><Link href="/delete-account" className="transition hover:text-indigo-300">Delete account</Link></li>
               <li><a href="/llms.txt" className="transition hover:text-indigo-300">AI Documentation (llms.txt)</a></li>
             </ul>
           </div>

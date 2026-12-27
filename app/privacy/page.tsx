@@ -143,6 +143,13 @@ export default function PrivacyPage() {
             className="font-semibold text-[#5145CD] hover:underline"
           >
             Contact Storler
+          </Link>{" "}
+          or{" "}
+          <Link
+            href="/delete-account"
+            className="font-semibold text-[#5145CD] hover:underline"
+          >
+            request account deletion
           </Link>
           .
         </p>
