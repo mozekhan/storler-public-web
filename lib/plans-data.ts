@@ -386,6 +386,117 @@ export const PLAN_COMPARISON_ROWS: ComparisonRow[] = [
   },
 ];
 
+export type BillingPeriodCode = "MONTHLY" | "QUARTERLY" | "SEMI_ANNUAL" | "YEARLY";
+
+export interface BillingPeriodDefinition {
+  code: BillingPeriodCode;
+  label: string;
+  shortLabel: string;
+  badge: string;
+  months: number;
+  discountPercent: number;
+}
+
+export const BILLING_PERIODS: BillingPeriodDefinition[] = [
+  {
+    code: "MONTHLY",
+    label: "Monthly",
+    shortLabel: "1 Month",
+    badge: "Pay monthly",
+    months: 1,
+    discountPercent: 0,
+  },
+  {
+    code: "QUARTERLY",
+    label: "3 Months",
+    shortLabel: "3 Months",
+    badge: "Save 5%",
+    months: 3,
+    discountPercent: 5,
+  },
+  {
+    code: "SEMI_ANNUAL",
+    label: "6 Months",
+    shortLabel: "6 Months",
+    badge: "Save 10%",
+    months: 6,
+    discountPercent: 10,
+  },
+  {
+    code: "YEARLY",
+    label: "Yearly",
+    shortLabel: "12 Months",
+    badge: "Save 15%",
+    months: 12,
+    discountPercent: 15,
+  },
+];
+
+export interface CalculatedBillingOption {
+  billingPeriod: BillingPeriodCode;
+  label: string;
+  shortLabel: string;
+  badge: string;
+  months: number;
+  discountPercent: number;
+  baseMonthlyPrice: number;
+  grossAmount: number;
+  discountAmount: number;
+  totalAmount: number;
+  equivalentMonthlyPrice: number;
+  currency: "NGN" | "USD";
+}
+
+function roundCurrency(val: number, currency: "NGN" | "USD"): number {
+  return currency === "NGN" ? Math.round(val) : Math.round(val * 100) / 100;
+}
+
+export function calculatePlanBillingOption(
+  plan: PlanDefinition,
+  periodCode: BillingPeriodCode,
+  currency: "NGN" | "USD",
+): CalculatedBillingOption {
+  const def = BILLING_PERIODS.find((p) => p.code === periodCode) || BILLING_PERIODS[0];
+  const base = currency === "NGN" ? plan.priceNGN : plan.priceUSD;
+  const grossAmount = roundCurrency(base * def.months, currency);
+  const totalAmount = roundCurrency(base * def.months * (1 - def.discountPercent / 100), currency);
+  const discountAmount = roundCurrency(grossAmount - totalAmount, currency);
+  const equivalentMonthlyPrice = roundCurrency(totalAmount / def.months, currency);
+
+  return {
+    billingPeriod: def.code,
+    label: def.label,
+    shortLabel: def.shortLabel,
+    badge: def.badge,
+    months: def.months,
+    discountPercent: def.discountPercent,
+    baseMonthlyPrice: roundCurrency(base, currency),
+    grossAmount,
+    discountAmount,
+    totalAmount,
+    equivalentMonthlyPrice,
+    currency,
+  };
+}
+
+export function getAllPlanBillingOptions(
+  plan: PlanDefinition,
+  currency: "NGN" | "USD",
+): CalculatedBillingOption[] {
+  if (plan.code === "FREE" || plan.priceNGN <= 0) return [];
+  return BILLING_PERIODS.map((p) => calculatePlanBillingOption(plan, p.code, currency));
+}
+
+export function formatMoneyAmount(amount: number, currency: "NGN" | "USD"): string {
+  if (currency === "NGN") {
+    return `₦${Math.round(amount).toLocaleString("en-NG")}`;
+  }
+  return `$${amount.toLocaleString("en-US", {
+    minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
+    maximumFractionDigits: 2,
+  })}`;
+}
+
 export function formatPlanPrice(plan: PlanDefinition, currency: "NGN" | "USD") {
   const amount = currency === "NGN" ? plan.priceNGN : plan.priceUSD;
   if (amount === 0) return currency === "NGN" ? "₦0" : "$0";

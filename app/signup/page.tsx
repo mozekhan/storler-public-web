@@ -1,9 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { StorlerLogo } from "@/components/StorlerLogo";
 import PasswordInput from "@/components/PasswordInput";
+import {
+  CANONICAL_PLANS,
+  BillingPeriodCode,
+  calculatePlanBillingOption,
+  formatMoneyAmount,
+} from "@/lib/plans-data";
 import {
   Check,
   CheckCircle2,
@@ -34,6 +41,46 @@ const STEPS = [
 ];
 
 export default function SignupPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#F7F7FF]" />}>
+      <SignupContent />
+    </Suspense>
+  );
+}
+
+function SignupContent() {
+  const searchParams = useSearchParams();
+  const requestedPlanCode = (searchParams.get("plan") || "").toUpperCase();
+  const requestedPeriodRaw = (searchParams.get("period") || "MONTHLY").toUpperCase();
+  const validPeriods: BillingPeriodCode[] = ["MONTHLY", "QUARTERLY", "SEMI_ANNUAL", "YEARLY"];
+  const selectedPeriod: BillingPeriodCode = validPeriods.includes(
+    requestedPeriodRaw as BillingPeriodCode,
+  )
+    ? (requestedPeriodRaw as BillingPeriodCode)
+    : "MONTHLY";
+  const selectedPlanObj =
+    CANONICAL_PLANS.find((p) => p.code === requestedPlanCode && p.code !== "FREE") || null;
+  const selectedBillingQuote = selectedPlanObj
+    ? calculatePlanBillingOption(selectedPlanObj, selectedPeriod, "NGN")
+    : null;
+
+  useEffect(() => {
+    if (selectedPlanObj && selectedBillingQuote) {
+      try {
+        localStorage.setItem(
+          "storlerPendingPlanSelection",
+          JSON.stringify({
+            planCode: selectedPlanObj.code,
+            billingPeriod: selectedBillingQuote.billingPeriod,
+            totalAmountNGN: selectedBillingQuote.totalAmount,
+          }),
+        );
+      } catch {
+        // ignore storage errors
+      }
+    }
+  }, [selectedPlanObj, selectedBillingQuote]);
+
   const [step, setStep] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -416,6 +463,31 @@ export default function SignupPage() {
                 })}
               </div>
             </div>
+
+            {/* Selected Plan & Billing Period Banner (when arriving from /pricing) */}
+            {selectedPlanObj && selectedBillingQuote && (
+              <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-200 bg-indigo-50/70 px-4 py-2.5 text-xs">
+                <div>
+                  <span className="font-extrabold text-[#5145CD]">
+                    Selected: {selectedPlanObj.shortName} ({selectedBillingQuote.label}
+                    {selectedBillingQuote.discountPercent > 0
+                      ? ` · Save ${selectedBillingQuote.discountPercent}%`
+                      : ""}
+                    )
+                  </span>
+                  <div className="text-[11px] text-gray-600">
+                    {formatMoneyAmount(selectedBillingQuote.totalAmount, "NGN")} total (
+                    {formatMoneyAmount(selectedBillingQuote.equivalentMonthlyPrice, "NGN")}/month)
+                  </div>
+                </div>
+                <Link
+                  href="/pricing"
+                  className="font-bold text-[#5145CD] hover:underline"
+                >
+                  Change
+                </Link>
+              </div>
+            )}
 
             {/* FORM CARD */}
             <div className="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-lg shadow-indigo-100/40 sm:p-6">
